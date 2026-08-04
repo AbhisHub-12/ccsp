@@ -188,10 +188,6 @@ A quick-reference glossary of core terms across all five SY0-701 domains, writte
 
 **Salting** — Adding a unique random value to each password before hashing it, so identical passwords produce different hashes. It defends against precomputed attacks like rainbow tables.
 
-**Social Engineering** — Manipulating people into revealing information or performing actions that compromise security, rather than attacking technology directly. Phishing, pretexting, and impersonation are common examples.
-
-**Symmetric Encryption** — Encryption that uses the same secret key to both encrypt and decrypt data. It is fast and efficient but requires a secure way to share the key between parties.
-
 **SAML (Security Assertion Markup Language)** — An XML-based standard for exchanging authentication and authorization data between an identity provider and a service provider. It is a common enabler of single sign-on for web applications.
 
 **SASE (Secure Access Service Edge)** — A cloud-delivered model that combines networking (like SD-WAN) and security services (like secure web gateway, CASB, and zero trust) into one platform. It secures users and devices wherever they connect from.
@@ -212,13 +208,19 @@ A quick-reference glossary of core terms across all five SY0-701 domains, writte
 
 **SOAR (Security Orchestration, Automation, and Response)** — A platform that automates and coordinates security tasks and incident response using predefined playbooks. It reduces manual work and speeds up responses to common threats.
 
+**Social Engineering** — Manipulating people into revealing information or performing actions that compromise security, rather than attacking technology directly. Phishing, pretexting, and impersonation are common examples.
+
 **SQLi (SQL Injection)** — An attack that inserts malicious SQL code into an application's input to manipulate its database. It can let attackers read, modify, or delete data, and is prevented with parameterized queries.
 
 **SSO (Single Sign-On)** — An authentication scheme that lets a user log in once and access multiple applications without signing in again. It improves user experience and centralizes authentication control.
 
 **Standard** — A mandatory requirement that specifies how a policy must be implemented, such as "use AES-256 for encryption." Standards make policies enforceable and consistent.
 
+**Symmetric Encryption** — Encryption that uses the same secret key to both encrypt and decrypt data. It is fast and efficient but requires a secure way to share the key between parties.
+
 ## T
+
+**TACACS+ (Terminal Access Controller Access-Control System Plus)** — A protocol that provides centralized authentication, authorization, and accounting, commonly used for administering network devices. It separates these three functions and encrypts the full session payload.
 
 **Threat Actor** — Any individual or group that carries out or intends to carry out malicious activity against systems or data. Types include nation-states, organized crime, hacktivists, insiders, and script kiddies.
 
