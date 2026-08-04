@@ -9,7 +9,15 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+1.2+fundamental+security+concepts) [Search "Security+ SY0-701 1.2 fundamental security concepts" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+1.2+fundamental+security+concepts) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 1.2** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/the-cia-triad-sy0-701/)
+>
+> - [The CIA Triad — 1.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/the-cia-triad-sy0-701/)
+> - [Non-repudiation — 1.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/non-repudiation-sy0-701/)
+> - [Authentication, Authorization, and Accounting — 1.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/authentication-authorization-and-accounting-sy0-701/)
+> - [Gap Analysis — 1.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/gap-analysis-sy0-701/)
+> - [Zero Trust — 1.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-trust-sy0-701/)
+> - [Physical Security — 1.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/physical-security-sy0-701/)
+> - [Deception and Disruption — 1.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/)
 
 ---
 
@@ -29,6 +37,8 @@ None of this requires a technical background yet. Every term below is defined th
 
 ### The CIA Triad
 
+> 📺 **Watch this topic —** [The CIA Triad (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/the-cia-triad-sy0-701/)
+
 The **CIA triad** is the three-part goal of all information security. (No relation to the spy agency — it's an acronym.)
 
 | Letter | Property | Plain meaning | Broken when… | Example control |
@@ -43,11 +53,15 @@ The **CIA triad** is the three-part goal of all information security. (No relati
 
 ### Non-repudiation
 
+> 📺 **Watch this topic —** [Non-repudiation (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/non-repudiation-sy0-701/)
+
 **Non-repudiation** means someone *cannot credibly deny* that they performed an action. If you sign a contract with a witnessed pen signature, you can't later claim "that wasn't me." In the digital world, we get non-repudiation from **digital signatures** — a signature created with a private key that only you hold. Because only your key could have produced it, you can't repudiate (deny) it.
 
 > 💡 **Tip:** Non-repudiation depends on both **integrity** (the message wasn't altered) and **authentication** (we know who signed). A digital signature provides all three at once.
 
 ### AAA — Authentication, Authorization, Accounting
+
+> 📺 **Watch this topic —** [Authentication, Authorization, and Accounting (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/authentication-authorization-and-accounting-sy0-701/)
 
 **AAA** is the framework for controlling and tracking access. The three A's happen in order:
 
@@ -100,6 +114,8 @@ Once identity is proven, an **authorization model** decides *what* the identity 
 
 ### Gap Analysis
 
+> 📺 **Watch this topic —** [Gap Analysis (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/gap-analysis-sy0-701/)
+
 A **gap analysis** compares **where you are now** (your current security state) against **where you need to be** (a target, such as a compliance standard or a security framework). The difference is the **gap** — and closing those gaps becomes your action plan.
 
 1. Pick a benchmark (e.g. NIST CSF, ISO 27001, or your own policy).
@@ -110,6 +126,8 @@ A **gap analysis** compares **where you are now** (your current security state) 
 > 💡 **Tip:** Gap analysis is *not* a one-time event. You re-run it as standards evolve and as your systems change.
 
 ### Zero Trust
+
+> 📺 **Watch this topic —** [Zero Trust (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-trust-sy0-701/)
 
 Traditional security trusted anyone *inside* the network — like a castle with a strong wall but no locks on the inside doors. **Zero Trust** throws that out. Its motto is **"never trust, always verify."** Every request is authenticated and authorized, every time, regardless of where it comes from. Zero Trust splits the work into two "planes":
 
@@ -128,6 +146,8 @@ Supporting concepts you'll see alongside these: the **implicit trust zone** (the
 > 🔑 **Key idea:** The **control plane decides**; the **data plane enforces**. Keep those two roles separate in your head and Zero Trust questions become easy.
 
 ### Physical Security
+
+> 📺 **Watch this topic —** [Physical Security (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/physical-security-sy0-701/)
 
 Digital controls are useless if someone can walk in and steal the server. **Physical security** protects the building and hardware.
 
@@ -154,6 +174,8 @@ Digital controls are useless if someone can walk in and steal the server. **Phys
 > ⚠️ **Warning:** An access control vestibule (sometimes called a *mantrap*) is specifically the countermeasure for **tailgating/piggybacking**. Expect a scenario question on this.
 
 ### Deception & Disruption Technology
+
+> 📺 **Watch this topic —** [Deception and Disruption (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/)
 
 These are traps: fake assets that have no legitimate use, so *any* interaction is almost certainly an attacker. They **detect** intruders and **waste their time** (disruption).
 

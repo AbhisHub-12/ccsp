@@ -9,7 +9,11 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.3+data+protection) [Search "Security+ SY0-701 3.3 data protection" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.3+data+protection) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 3.3** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/)
+>
+> - [Data Types and Classifications — 3.3](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/)
+> - [States of Data — 3.3](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/states-of-data-sy0-701/)
+> - [Protecting Data — 3.3](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/)
 
 ---
 
@@ -30,6 +34,8 @@ Why should a beginner care? Because the single most common cause of a headline b
 ## 2. Core Concepts 📚
 
 ### Data types (what the data *is*)
+
+> 📺 **Watch this topic —** [Data Types and Classifications (Professor Messer 3.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-types-and-classifications-sy0-701/)
 
 Before you can protect data you must recognize what category it falls into. CompTIA lists several, and the same record can belong to more than one.
 
@@ -59,6 +65,8 @@ Classification assigns a **sensitivity label** so everyone treats the data consi
 
 ### General data considerations — the three data states
 
+> 📺 **Watch this topic —** [States of Data (Professor Messer 3.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/states-of-data-sy0-701/)
+
 Every byte of data is, at any instant, in exactly one of **three states**. This is one of the most important frames in all of security, because *the state dictates the tool*.
 
 - **Data at rest** — stored somewhere and not moving: files on a disk, rows in a database, objects in cloud storage, data on a backup tape or USB stick. Protected primarily with **encryption** (full-disk, file-level, database, or storage-bucket encryption) plus access controls.
@@ -76,6 +84,8 @@ Every byte of data is, at any instant, in exactly one of **three states**. This 
 > 📝 **Exam tip:** If a scenario mentions "customer data must stay within the EU" or "the German subsidiary's records cannot be stored in the US," the answer involves **data sovereignty / geographic restrictions**, typically enforced by choosing the cloud **region** and adding **geolocation-based access controls**.
 
 ### Methods to secure data
+
+> 📺 **Watch this topic —** [Protecting Data (Professor Messer 3.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/protecting-data-sy0-701/)
 
 These are the actual controls. Match them to type, classification, and state.
 

@@ -9,7 +9,11 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+2.5+mitigation+techniques) [Search "Security+ SY0-701 2.5 mitigation techniques" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+2.5+mitigation+techniques) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 2.5** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/)
+>
+> - [Segmentation and Access Control — 2.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/)
+> - [Mitigation Techniques — 2.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mitigation-techniques-sy0-701/)
+> - [Hardening Techniques — 2.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-techniques-sy0-701/)
 
 ---
 
@@ -29,9 +33,13 @@ Why should a beginner care? Because on the job, "we got breached" is almost alwa
 
 ## 2. Core Concepts 📚
 
+> 📺 **Watch this topic —** [Mitigation Techniques (Professor Messer 2.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/mitigation-techniques-sy0-701/)
+
 Objective 2.5 splits into two lists. First the **enterprise-wide** mitigations, then the host **hardening** techniques. Each term is defined on first use.
 
 ### Segmentation
+
+> 📺 **Watch this topic —** [Segmentation and Access Control (Professor Messer 2.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/segmentation-and-access-control-sy0-701/)
 
 **Segmentation** means dividing a network into smaller, isolated zones so traffic can't flow freely between them. Instead of one flat network where any device can talk to any other, you carve it into segments — for example, a *user* segment, a *server* segment, a *guest Wi-Fi* segment, and a *payment (PCI)* segment. Firewalls or VLANs (virtual LANs) enforce which segments may talk to which.
 
@@ -96,6 +104,8 @@ The **principle of least privilege (PoLP)** grants every user, service, and proc
 ---
 
 ### Hardening techniques (locking down a single host)
+
+> 📺 **Watch this topic —** [Hardening Techniques (Professor Messer 2.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-techniques-sy0-701/)
 
 **Hardening** is the process of reducing a system's **attack surface** — turning off, removing, or locking down everything that isn't strictly needed. Objective 2.5 lists these specific host-hardening techniques:
 

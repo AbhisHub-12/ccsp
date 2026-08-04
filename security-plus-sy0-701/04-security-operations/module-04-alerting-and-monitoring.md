@@ -9,7 +9,10 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.4+alerting+and+monitoring) [Search "Security+ SY0-701 4.4 alerting and monitoring" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.4+alerting+and+monitoring) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 4.4** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/)
+>
+> - [Security Monitoring — 4.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/)
+> - [Security Tools — 4.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/)
 
 ---
 
@@ -26,6 +29,8 @@ The hard part isn't collecting data — modern systems produce oceans of it. The
 ---
 
 ## 2. Core Concepts 📚
+
+> 📺 **Watch this topic —** [Security Monitoring (Professor Messer 4.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-monitoring-sy0-701/)
 
 ### What we monitor (the resources)
 
@@ -146,6 +151,8 @@ flowchart LR
 ---
 
 ## 5. Tools of the Trade 🧰
+
+> 📺 **Watch this topic —** [Security Tools (Professor Messer 4.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/)
 
 | Tool / Protocol | What it does |
 |-----------------|--------------|

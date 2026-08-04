@@ -9,7 +9,11 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.8+incident+response) [Search "Security+ SY0-701 4.8 incident response" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.8+incident+response) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 4.8** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/)
+>
+> - [Incident Response — 4.8](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/)
+> - [Incident Planning — 4.8](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/)
+> - [Digital Forensics — 4.8](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/)
 
 ---
 
@@ -30,6 +34,8 @@ Why should you care? Because breaches are a matter of "when," not "if." The comp
 ## 2. Core Concepts 📚
 
 ### The Incident Response Lifecycle (the 7 steps)
+
+> 📺 **Watch this topic —** [Incident Response (Professor Messer 4.8)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/)
 
 CompTIA teaches a **7-phase IR process**. Learn these in order — the exam loves to hand you a scenario and ask "which phase is this?"
 
@@ -65,6 +71,8 @@ Plans are worthless if people don't know them. **IR training** ensures responder
 
 ### Testing
 
+> 📺 **Watch this topic —** [Incident Planning (Professor Messer 4.8)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/)
+
 You test the plan *before* a real incident, because a plan that's never rehearsed always has hidden gaps. Two main testing methods:
 
 | Method | What it is | Disruption | Realism |
@@ -83,6 +91,8 @@ You test the plan *before* a real incident, because a plan that's never rehearse
 **Threat hunting** is *proactive*. Instead of waiting for an alert (reactive), hunters assume an attacker may already be inside and go looking — forming a hypothesis ("if an attacker were here, I'd see X"), then querying logs and endpoints to prove or disprove it. It leans on **threat intelligence** and frameworks like **MITRE ATT&CK** to know what attacker behaviors to search for. Hunting often *feeds* detection — a successful hunt becomes a new automated alert rule.
 
 ### Digital Forensics
+
+> 📺 **Watch this topic —** [Digital Forensics (Professor Messer 4.8)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/)
 
 **Digital forensics** is the science of collecting, preserving, and analyzing digital evidence so it stays trustworthy — potentially for a court of law. Because evidence can be challenged, forensics is ruthlessly procedural. Key concepts:
 

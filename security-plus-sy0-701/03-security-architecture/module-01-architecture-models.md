@@ -9,7 +9,12 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.1+architecture+models) [Search "Security+ SY0-701 3.1 architecture models" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.1+architecture+models) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 3.1** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/)
+>
+> - [Cloud Infrastructures — 3.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/)
+> - [Network Infrastructure Concepts — 3.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/)
+> - [Other Infrastructure Concepts — 3.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/)
+> - [Infrastructure Considerations — 3.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/infrastructure-considerations-sy0-701/)
 
 ---
 
@@ -29,6 +34,8 @@ Security+ Objective 3.1 asks you to compare these models and reason about their 
 
 ### Cloud computing
 
+> 📺 **Watch this topic —** [Cloud Infrastructures (Professor Messer 3.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/cloud-infrastructures-sy0-701/)
+
 **Cloud** means renting computing (servers, storage, databases, software) from a provider over the internet, paying only for what you use. Instead of buying hardware, you spin resources up on demand.
 
 The single most important security concept here is the **shared responsibility model**: the cloud provider secures *some* layers, and you (the customer) secure the rest. The split depends on the service tier:
@@ -46,6 +53,8 @@ The single most important security concept here is the **shared responsibility m
 **Third-party vendors.** Using the cloud means trusting the provider *and* the chain of vendors behind it. This is **supply-chain / third-party risk**: their breach can become your breach. Manage it with contracts, **SLAs** (service-level agreements), the provider's audit reports (e.g., **SOC 2**, ISO 27001), and clear data-ownership and exit terms.
 
 ### Infrastructure as Code (IaC)
+
+> 📺 **Watch this topic —** [Other Infrastructure Concepts (Professor Messer 3.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-infrastructure-concepts-sy0-701/)
 
 **IaC** means defining your infrastructure in *machine-readable files* (e.g., Terraform, CloudFormation) instead of clicking buttons in a console. Running the file builds identical servers, networks, and firewall rules every time.
 
@@ -67,6 +76,8 @@ The single most important security concept here is the **shared responsibility m
 - **Risks:** far more network traffic *between* services (a bigger internal attack surface), every API is a new front door to secure and authenticate, and complexity makes it harder to see the whole picture.
 
 ### Network infrastructure choices
+
+> 📺 **Watch this topic —** [Network Infrastructure Concepts (Professor Messer 3.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-infrastructure-concepts-sy0-701/)
 
 - **Physical isolation / air-gapped.** An **air-gapped** system has *no* network connection to untrusted networks at all — physically separate. It's the strongest isolation (used for classified or critical systems) but painful to patch and update, and still defeatable via infected USB drives or insiders.
 - **Logical segmentation.** Dividing one physical network into isolated zones using **VLANs**, subnets, and firewall rules. It contains breaches (an attacker in one zone can't freely reach another) at far lower cost than physical separation.
@@ -119,6 +130,8 @@ An **RTOS** is an OS built to respond within a *guaranteed*, tiny time window �
 An **embedded system** is a computer built into a larger device to do one dedicated job — the chip in a printer, router, smart meter, or car. They're purpose-built, resource-constrained, long-lived, and frequently ship with firmware that's rarely (if ever) updated, making them a persistent risk.
 
 ### Architecture considerations (the trade-off checklist)
+
+> 📺 **Watch this topic —** [Infrastructure Considerations (Professor Messer 3.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/infrastructure-considerations-sy0-701/)
 
 CompTIA lists a set of **considerations** you weigh when choosing a model. Learn these — they're prime exam material.
 

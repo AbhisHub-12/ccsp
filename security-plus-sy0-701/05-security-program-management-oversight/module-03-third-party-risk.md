@@ -9,7 +9,10 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.3+third-party+risk) [Search "Security+ SY0-701 5.3 third-party risk" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.3+third-party+risk) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 5.3** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/)
+>
+> - [Third-party Risk Assessment — 5.3](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/)
+> - [Agreement Types — 5.3](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/agreement-types-sy0-701/)
 
 ---
 
@@ -31,6 +34,8 @@ Third-party risk management (often called **TPRM** or **vendor risk management**
 
 ### Vendor Assessment
 
+> 📺 **Watch this topic —** [Third-party Risk Assessment (Professor Messer 5.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/)
+
 **Vendor assessment** is the process of examining a potential or current vendor's security posture — how good their defenses actually are — before and during the relationship. You don't take their word for it; you gather evidence. The main techniques:
 
 - **Penetration testing** — an authorized simulated attack against a system to find exploitable weaknesses before real attackers do. In a vendor context, you either review the results of a pen test the vendor already had done, or you negotiate the right to have one performed against the service they provide you. It answers "if someone attacked this, would it hold?"
@@ -49,6 +54,8 @@ Before signing, you choose *which* vendor to trust. Two concepts dominate:
 - **Conflict of interest** — a situation where a person or party involved in the selection has a competing loyalty that could bias the decision. For example, if the manager choosing the vendor is related to the vendor's owner, or holds shares in the company, their judgment can't be trusted to serve your organization first. Identifying and disclosing conflicts of interest keeps vendor selection fair and defensible.
 
 ### Agreement Types
+
+> 📺 **Watch this topic —** [Agreement Types (Professor Messer 5.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/agreement-types-sy0-701/)
 
 Once you've picked a vendor, you write the relationship down. Different documents serve different purposes, and Security+ expects you to know each acronym. (Full table in Section 5.)
 

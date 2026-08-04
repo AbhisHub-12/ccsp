@@ -9,7 +9,10 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.6+security+awareness) [Search "Security+ SY0-701 5.6 security awareness" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.6+security+awareness) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 5.6** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/)
+>
+> - [Security Awareness — 5.6](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/)
+> - [User Training — 5.6](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/user-training-sy0-701/)
 
 ---
 
@@ -32,6 +35,8 @@ Why a beginner should care: this is the highest-leverage, lowest-cost security i
 This objective has five buckets: **phishing**, **anomalous behavior recognition**, **user guidance and training**, **reporting and monitoring**, and the program lifecycle (**development** and **execution**). We'll cover every one.
 
 ### Phishing (the flagship threat awareness targets)
+
+> 📺 **Watch this topic —** [Security Awareness (Professor Messer 5.6)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-awareness-sy0-701/)
 
 **Phishing** is a social-engineering attack that uses fraudulent messages — usually email — to trick a victim into clicking a malicious link, opening a weaponized attachment, entering credentials on a fake page, or performing an action (like wiring money). It is the single most common initial-access technique, which is why awareness programs revolve around it.
 
@@ -66,6 +71,8 @@ Awareness also trains people (and detection tooling) to notice **anomalous behav
 The goal is to make employees a *human sensor*: if something feels off — a colleague asking for data they'd never normally need, a system behaving strangely — they should recognize it and report it, not shrug it off.
 
 ### User guidance and training (the curriculum)
+
+> 📺 **Watch this topic —** [User Training (Professor Messer 5.6)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/user-training-sy0-701/)
 
 This is the content you actually teach. SY0-701 lists specific topics you must recognize:
 

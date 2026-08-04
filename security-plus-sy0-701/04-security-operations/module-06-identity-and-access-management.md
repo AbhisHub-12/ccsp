@@ -9,7 +9,12 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.6+identity+and+access+management) [Search "Security+ SY0-701 4.6 identity and access management" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.6+identity+and+access+management) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 4.6** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/)
+>
+> - [Identity and Access Management — 4.6](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/)
+> - [Access Controls — 4.6](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/)
+> - [Multifactor Authentication — 4.6](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/)
+> - [Password Security — 4.6](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-security-sy0-701/)
 
 ---
 
@@ -26,6 +31,8 @@ IAM is exactly that badge system, but for computers, applications, and cloud ser
 ---
 
 ## 2. Core Concepts 📚
+
+> 📺 **Watch this topic —** [Identity and Access Management (Professor Messer 4.6)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/identity-and-access-management-sy0-701/)
 
 ### Provisioning and de-provisioning user accounts
 **Provisioning** is creating an identity and granting it the access it needs — a new hire gets an account, an email box, group memberships, and application entitlements. **De-provisioning** is the reverse: disabling or deleting the account and revoking access when someone leaves or changes roles. The whole cradle-to-grave process is the **account lifecycle** (Joiner–Mover–Leaver, or JML).
@@ -51,6 +58,9 @@ Authentication proves a claimed identity using one or more **factors**. There ar
 > 📝 **Exam tip:** A password + a PIN is **NOT** multifactor — both are "something you know." True **MFA** combines factors from *different* categories.
 
 ### Multifactor authentication (MFA)
+
+> 📺 **Watch this topic —** [Multifactor Authentication (Professor Messer 4.6)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/multifactor-authentication-sy0-701/)
+
 **MFA** requires two or more factors from **different** categories, so a stolen password alone is useless.
 
 **Implementations:**
@@ -60,11 +70,17 @@ Authentication proves a claimed identity using one or more **factors**. There ar
 - **Security keys** — physical USB/NFC keys using **FIDO2/WebAuthn** (e.g., YubiKey). The strongest common factor because they are phishing-resistant: the key cryptographically binds to the real site and won't respond to a fake one.
 
 ### Password concepts
+
+> 📺 **Watch this topic —** [Password Security (Professor Messer 4.6)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/password-security-sy0-701/)
+
 - **Best practices** — modern guidance (aligned with NIST SP 800-63B) favors **length over complexity**, screening new passwords against **breach/blocklists**, and *not* forcing periodic rotation unless there's evidence of compromise. Old-school "change every 90 days + 3 symbols" rules push users toward weak, predictable patterns.
 - **Password managers** — software vaults that generate and store a unique strong password per site behind one master password, removing password reuse (the root cause of credential-stuffing).
 - **Passwordless authentication** — eliminating the password entirely, replacing it with biometrics, security keys, or passkeys (FIDO2). Nothing to phish, reuse, or steal from a database.
 
 ### Access controls (authorization models)
+
+> 📺 **Watch this topic —** [Access Controls (Professor Messer 4.6)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/access-controls-sy0-701/)
+
 Once authenticated, **authorization** decides what you may do. The models:
 
 - **Mandatory Access Control (MAC)** — the *system/OS* enforces access based on **security labels/clearances** set by a central authority. Users cannot change permissions. Rigid and high-assurance; used by military/government (e.g., SELinux). "Top Secret" data is only visible to "Top Secret" clearance.

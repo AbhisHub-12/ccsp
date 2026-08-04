@@ -9,7 +9,10 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+1.3+change+management) [Search "Security+ SY0-701 1.3 change management" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+1.3+change+management) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 1.3** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/change-management-sy0-701/)
+>
+> - [Change Management — 1.3](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/change-management-sy0-701/)
+> - [Technical Change Management — 1.3](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/technical-change-management-sy0-701/)
 
 ---
 
@@ -30,6 +33,8 @@ Why does a beginner in security care? Because most real-world breaches and outag
 This section covers every subtopic. Change management splits into two halves: the **business/process** side (who decides and how) and the **technical** side (what actually breaks or shifts when you make the change). Then we add **documentation** and **version control**, which glue everything together.
 
 ### Approval process
+
+> 📺 **Watch this topic —** [Change Management (Professor Messer 1.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/change-management-sy0-701/)
 
 Before a change happens, someone with authority must say "yes." The **approval process** defines who reviews a proposed change and grants permission. Many organizations route changes through a **Change Advisory Board (CAB)** — a group that meets to evaluate risk and approve or reject requests. Approval prevents any single person from making unilateral, unreviewed changes to production systems.
 
@@ -68,6 +73,8 @@ A **standard operating procedure (SOP)** is a documented, step-by-step instructi
 Now the **technical implications** — the concrete effects a change has on running systems.
 
 ### Allow list / deny list
+
+> 📺 **Watch this topic —** [Technical Change Management (Professor Messer 1.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/technical-change-management-sy0-701/)
 
 An **allow list** (formerly "whitelist") permits only explicitly approved items (applications, IPs, domains) and blocks everything else — a default-deny stance. A **deny list** (formerly "blacklist") blocks specific known-bad items and permits everything else. A change might add or remove entries here, and getting it wrong can either lock out legitimate users or let attackers in.
 

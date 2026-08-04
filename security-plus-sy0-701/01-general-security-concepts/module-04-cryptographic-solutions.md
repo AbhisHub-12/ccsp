@@ -9,7 +9,16 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+1.4+cryptographic+solutions) [Search "Security+ SY0-701 1.4 cryptographic solutions" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+1.4+cryptographic+solutions) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 1.4** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/public-key-infrastructure-sy0-701/)
+>
+> - [Public Key Infrastructure — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/public-key-infrastructure-sy0-701/)
+> - [Encrypting Data — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encrypting-data-sy0-701/)
+> - [Key Exchange — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/key-exchange-sy0-701/)
+> - [Encryption Technologies — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encryption-technologies-sy0-701/)
+> - [Obfuscation — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/obfuscation-sy0-701/)
+> - [Hashing and Digital Signatures — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hashing-and-digital-signatures-sy0-701/)
+> - [Blockchain Technology — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/blockchain-technology-sy0-701/)
+> - [Certificates — 1.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/certificates-sy0-701/)
 
 ---
 
@@ -29,6 +38,8 @@ But cryptography does more than hide secrets. It answers three practical questio
 
 ### Symmetric vs. Asymmetric Encryption
 
+> 📺 **Watch this topic —** [Encrypting Data (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encrypting-data-sy0-701/)
+
 **Encryption** turns readable data (**plaintext**) into scrambled data (**ciphertext**) using an algorithm and a key. There are two families.
 
 **Symmetric encryption** uses *one shared secret key* for both encrypting and decrypting — like a house key you copy for a friend. It is very fast, so it encrypts large amounts of data (files, disks, video streams). The catch: how do you get that shared key to the other person securely in the first place?
@@ -39,12 +50,16 @@ But cryptography does more than hide secrets. It answers three practical questio
 
 ### Public Key Infrastructure (PKI)
 
+> 📺 **Watch this topic —** [Public Key Infrastructure (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/public-key-infrastructure-sy0-701/)
+
 **PKI** is the whole system — policies, hardware, software, and trusted organizations — that creates, distributes, and manages the public/private key pairs and the **digital certificates** that vouch for them. PKI is what makes public keys trustworthy at internet scale.
 
 - **Public key usage:** shared openly; used to encrypt data *to* you and to verify signatures *from* you.
 - **Private key usage:** kept secret; used to decrypt data sent to you and to create your signatures. If your private key leaks, an attacker can impersonate you and read your secrets — so protecting it is priority #1.
 
 ### Key Exchange, Algorithms, and Key Length
+
+> 📺 **Watch this topic —** [Key Exchange (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/key-exchange-sy0-701/)
 
 **Key exchange** is how two parties agree on a shared symmetric key over an untrusted network without an eavesdropper learning it. A classic method is **Diffie-Hellman**, which lets both sides derive the same secret without ever transmitting it directly.
 
@@ -64,6 +79,8 @@ Common **algorithms** you should recognize:
 
 ### Encryption Levels (What You Can Encrypt)
 
+> 📺 **Watch this topic —** [Encryption Technologies (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/encryption-technologies-sy0-701/)
+
 You can apply encryption at many "levels," from an entire drive down to a single field.
 
 | Level | What it protects | Example |
@@ -80,6 +97,8 @@ You can apply encryption at many "levels," from an entire drive down to a single
 
 ### Obfuscation
 
+> 📺 **Watch this topic —** [Obfuscation (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/obfuscation-sy0-701/)
+
 **Obfuscation** makes data hard to understand — but, unlike encryption, it isn't always reversible with a key. Three techniques:
 
 - **Steganography** — hiding a message *inside* something else, like embedding text in the pixels of an image. The secret isn't scrambled; it's concealed.
@@ -89,6 +108,8 @@ You can apply encryption at many "levels," from an entire drive down to a single
 > ⚠️ **Warning:** Obfuscation is *not* a substitute for encryption. A masked or obfuscated value can sometimes be reversed or guessed; it reduces exposure but doesn't provide cryptographic protection.
 
 ### Hashing, Salting, and Key Stretching
+
+> 📺 **Watch this topic —** [Hashing and Digital Signatures (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hashing-and-digital-signatures-sy0-701/)
 
 **Hashing** runs data through a one-way function to produce a fixed-length **hash** (digest). The same input always gives the same hash, but you cannot reverse the hash back to the input. Hashing verifies **integrity** — if one bit changes, the hash changes completely. Common algorithms: **SHA-256**, **SHA-3**. (MD5 and SHA-1 are broken — don't use them.)
 
@@ -104,11 +125,15 @@ A **digital signature** proves *who* sent a message and that it *wasn't altered*
 
 ### Blockchain / Open Public Ledger
 
+> 📺 **Watch this topic —** [Blockchain Technology (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/blockchain-technology-sy0-701/)
+
 A **blockchain** is a distributed, append-only ledger where each "block" of records is linked to the previous one by a hash. Changing any past record would break every hash after it, so tampering is instantly detectable. Because copies are held by many participants (an **open public ledger**), no single party can secretly rewrite history. Cryptocurrencies use it, but so do supply-chain and audit-trail systems.
 
 ---
 
 ## 3. How It Works (Step by Step) ⚙️
+
+> 📺 **Watch this topic —** [Certificates (Professor Messer 1.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/certificates-sy0-701/)
 
 Let's walk through what happens when you visit `https://yourbank.com`. This ties together certificates, asymmetric crypto, key exchange, and symmetric encryption — the whole PKI story.
 

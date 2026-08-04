@@ -9,7 +9,14 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.2+enterprise+infrastructure+security) [Search "Security+ SY0-701 3.2 enterprise infrastructure security" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.2+enterprise+infrastructure+security) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 3.2** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/)
+>
+> - [Secure Infrastructures — 3.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/)
+> - [Intrusion Prevention — 3.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/intrusion-prevention-sy0-701/)
+> - [Network Appliances — 3.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-appliances-sy0-701/)
+> - [Port Security — 3.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/port-security-sy0-701/)
+> - [Firewall Types — 3.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/)
+> - [Secure Communication — 3.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/)
 
 ---
 
@@ -30,6 +37,8 @@ Why should a beginner care? Because almost every real breach involves an attacke
 ## 2. Core Concepts 📚
 
 ### Infrastructure considerations: placement, zones, attack surface, connectivity
+
+> 📺 **Watch this topic —** [Secure Infrastructures (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/)
 
 Four questions drive every infrastructure decision.
 
@@ -53,6 +62,8 @@ Every security device will eventually crash, lose power, or get overwhelmed. Its
 
 ### Device attributes: active vs passive, inline vs tap/monitor
 
+> 📺 **Watch this topic —** [Intrusion Prevention (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/intrusion-prevention-sy0-701/)
+
 These two pairs describe **how** a device interacts with traffic.
 
 - **Active vs passive** — an **active** device can *change or block* traffic (it acts). A **passive** device only *observes* and reports; it cannot stop anything by itself.
@@ -61,6 +72,8 @@ These two pairs describe **how** a device interacts with traffic.
 These pair up naturally: an **IPS** is typically *active + inline* (it can drop a malicious packet mid-flight). An **IDS** is typically *passive + tap/monitor* (it watches a copy and raises alerts).
 
 ### Network appliances
+
+> 📺 **Watch this topic —** [Network Appliances (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/network-appliances-sy0-701/)
 
 The devices you place at zone boundaries and inside zones.
 
@@ -82,12 +95,16 @@ The devices you place at zone boundaries and inside zones.
 
 ### Port security: 802.1X and EAP
 
+> 📺 **Watch this topic —** [Port Security (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/port-security-sy0-701/)
+
 **Port security** controls *which devices are allowed to use a physical or wireless network port at all* — before they get an IP address or reach any zone.
 
 - **IEEE 802.1X** — the standard for **port-based Network Access Control (NAC)**. When a device plugs into a switch port (or associates with Wi-Fi), the port stays "closed" (only authentication traffic allowed) until the device proves who it is. Three roles: the **supplicant** (the device asking in), the **authenticator** (the switch or wireless access point acting as gatekeeper), and the **authentication server** (usually a RADIUS server that makes the yes/no decision).
 - **EAP (Extensible Authentication Protocol)** — the *framework* 802.1X uses to actually carry the authentication conversation. EAP is extensible because it comes in many flavors: **EAP-TLS** (both sides present certificates — strongest), **PEAP** (protects a password inside a TLS tunnel), **EAP-TTLS**, and others. 802.1X is the *how we lock the port*; EAP is the *language spoken to unlock it*.
 
 ### Firewall types: WAF, UTM, NGFW, Layer 4 vs Layer 7
+
+> 📺 **Watch this topic —** [Firewall Types (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/)
 
 A **firewall** filters traffic between zones based on rules. Types differ by *how deeply* they inspect and *what* they combine.
 
@@ -106,6 +123,8 @@ A **firewall** filters traffic between zones based on rules. Types differ by *ho
 | UTM | Many functions in one box | Simple, consolidated | Single point of failure, perf |
 
 ### Secure communication / access: VPN, remote access, tunneling, SD-WAN, SASE
+
+> 📺 **Watch this topic —** [Secure Communication (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-communication-sy0-701/)
 
 How people and sites connect *safely* across untrusted networks.
 

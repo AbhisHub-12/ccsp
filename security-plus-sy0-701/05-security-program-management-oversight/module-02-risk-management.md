@@ -9,7 +9,12 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.2+risk+management) [Search "Security+ SY0-701 5.2 risk management" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.2+risk+management) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 5.2** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/)
+>
+> - [Risk Management — 5.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/)
+> - [Risk Analysis — 5.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/)
+> - [Risk Management Strategies — 5.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/)
+> - [Business Impact Analysis — 5.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/)
 
 ---
 
@@ -26,6 +31,8 @@ Why does a beginner care? Because security teams have finite budgets, and execut
 ---
 
 ## 2. Core Concepts 📚
+
+> 📺 **Watch this topic —** [Risk Management (Professor Messer 5.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-sy0-701/)
 
 Risk management is a lifecycle: you **identify** risks, **assess** and **analyze** them, record them in a **register**, decide how to **treat** them based on your **appetite** and **tolerance**, then **report** and repeat. Let's define every piece.
 
@@ -47,6 +54,8 @@ A **risk assessment** is the structured evaluation of identified risks — deter
 > 📝 **Exam tip:** Know these four cadences by name. "Continuous" implies automation and real-time updates; "ad hoc" implies event-driven and unscheduled.
 
 ### Risk Analysis
+
+> 📺 **Watch this topic —** [Risk Analysis (Professor Messer 5.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-analysis-sy0-701/)
 
 **Risk analysis** is the "how big is it" math. There are two flavors:
 
@@ -95,6 +104,8 @@ These two are easy to confuse and heavily tested.
 
 ### Risk Management Strategies (Treatment)
 
+> 📺 **Watch this topic —** [Risk Management Strategies (Professor Messer 5.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/risk-management-strategies-sy0-701/)
+
 Once a risk is sized, you choose *one* primary way to treat it:
 
 | Strategy | What you do | Example |
@@ -115,6 +126,8 @@ Once a risk is sized, you choose *one* primary way to treat it:
 **Risk reporting** communicates the state of risk to stakeholders — dashboards and KRI trends for operational teams, and concise risk summaries for executives and the board. Good reporting ties risk to business impact and money, not jargon, so leaders can make funding decisions.
 
 ### Business Impact Analysis (BIA)
+
+> 📺 **Watch this topic —** [Business Impact Analysis (Professor Messer 5.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/business-impact-analysis-sy0-701/)
 
 A **Business Impact Analysis** identifies the organization's critical processes and quantifies the effect of a disruption — how much downtime and data loss you can survive. It produces four core metrics:
 

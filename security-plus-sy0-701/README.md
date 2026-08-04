@@ -37,8 +37,11 @@ Knowing how attacks work is what lets you stop them. Use it responsibly.
   Examples → Tools → Hands-On/Practice → Pitfalls & Best Practices →
   Key Terms → Summary & Takeaways**.
 - Diagrams are written in **Mermaid** and render automatically on GitHub.
-- Each module has a 📺 **YouTube search link** (points at a live search so it
-  never goes dead) plus a pointer to **Professor Messer's free SY0-701 course**.
+- Each module opens with a 📺 **video index** linking every relevant
+  **Professor Messer SY0-701 video** for that objective, and each concept
+  section has an inline `> 📺 **Watch this topic —**` link to the exact video
+  for that subtopic (Professor Messer's free, official course — no ads, no
+  search). ~115 direct topic videos across the 28 modules.
 - New terms are explained inline and collected in [GLOSSARY.md](GLOSSARY.md).
 - Look for `> 📝 **Exam tip:**` callouts — those flag the things SY0-701 loves
   to test.

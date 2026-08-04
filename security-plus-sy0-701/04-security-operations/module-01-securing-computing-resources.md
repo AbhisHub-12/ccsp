@@ -9,7 +9,13 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.1+securing+computing+resources) [Search "Security+ SY0-701 4.1 securing computing resources" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.1+securing+computing+resources) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 4.1** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-baselines-sy0-701/)
+>
+> - [Secure Baselines — 4.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-baselines-sy0-701/)
+> - [Hardening Targets — 4.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-targets-sy0-701/)
+> - [Securing Wireless and Mobile — 4.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/securing-wireless-and-mobile-sy0-701/)
+> - [Wireless Security Settings — 4.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/wireless-security-settings-sy0-701/)
+> - [Application Security — 4.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-security-sy0-701/)
 
 ---
 
@@ -31,6 +37,8 @@ This objective is a big list. We'll group it into six themes: **baselines**, **h
 
 ### Secure baselines (establish, deploy, maintain)
 
+> 📺 **Watch this topic —** [Secure Baselines (Professor Messer 4.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-baselines-sy0-701/)
+
 A **secure baseline** is a documented, approved set of security settings that defines the *minimum* acceptable configuration for a type of system. Think of it as the master checklist for "a properly locked-down Windows workstation" or "a hardened Linux web server."
 
 There are three lifecycle stages CompTIA wants you to know:
@@ -44,6 +52,8 @@ There are three lifecycle stages CompTIA wants you to know:
 > 💡 **Tip:** **Configuration drift** is when a device slowly diverges from its baseline (someone installs software, changes a setting). Maintaining the baseline means detecting and correcting that drift.
 
 ### Hardening targets
+
+> 📺 **Watch this topic —** [Hardening Targets (Professor Messer 4.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/hardening-targets-sy0-701/)
 
 **Hardening** means applying security measures to a specific system to reduce its attack surface. *Every* category of device needs it, but the techniques differ:
 
@@ -63,6 +73,8 @@ There are three lifecycle stages CompTIA wants you to know:
 > ⚠️ **Warning:** ICS/SCADA, RTOS, and many IoT/embedded devices often **can't be patched easily or taken offline**. Because you can't harden them directly, you protect them with **network segmentation** — isolating them so a compromise can't spread.
 
 ### Wireless installation considerations
+
+> 📺 **Watch this topic —** [Securing Wireless and Mobile (Professor Messer 4.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/securing-wireless-and-mobile-sy0-701/)
 
 Before you can *secure* Wi-Fi, you have to *install* it well. Two concepts:
 
@@ -84,6 +96,8 @@ Before you can *secure* Wi-Fi, you have to *install* it well. Two concepts:
 
 ### Wireless security settings
 
+> 📺 **Watch this topic —** [Wireless Security Settings (Professor Messer 4.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/wireless-security-settings-sy0-701/)
+
 | Setting | What it does |
 |---------|--------------|
 | **WPA3** | Latest Wi-Fi Protected Access. Uses **SAE** (Simultaneous Authentication of Equals) to replace WPA2's weak 4-way handshake, giving each session forward secrecy and resistance to offline password-guessing. |
@@ -92,6 +106,8 @@ Before you can *secure* Wi-Fi, you have to *install* it well. Two concepts:
 | **Authentication protocols** | How users prove identity, typically **EAP** (Extensible Authentication Protocol) variants like **EAP-TLS** (certificate-based) or **PEAP**. |
 
 ### Application security
+
+> 📺 **Watch this topic —** [Application Security (Professor Messer 4.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/application-security-sy0-701/)
 
 Securing the *software* running on all those devices:
 

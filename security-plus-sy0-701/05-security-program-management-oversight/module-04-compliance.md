@@ -9,7 +9,10 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.4+security+compliance) [Search "Security+ SY0-701 5.4 security compliance" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.4+security+compliance) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 5.4** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/)
+>
+> - [Compliance — 5.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/)
+> - [Privacy — 5.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/)
 
 ---
 
@@ -30,6 +33,8 @@ Why does a beginner care? Because compliance drives an enormous amount of real s
 This module covers four big ideas from objective 5.4: **compliance reporting**, the **consequences of non-compliance**, **compliance monitoring**, and **privacy**. Each subtopic is defined below on first use.
 
 ### Compliance reporting (internal and external)
+
+> 📺 **Watch this topic —** [Compliance (Professor Messer 5.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/compliance-sy0-701/)
 
 A **compliance report** is a document that states whether an organization is meeting a specific set of requirements, backed by evidence. Reporting comes in two directions.
 
@@ -73,6 +78,8 @@ If you don't follow the rules — and get caught — there are real penalties. C
 > 📝 **Exam tip:** Remember the pairing — **due diligence = research/know your risk; due care = act on it.** SY0-701 loves to test this distinction.
 
 ### Privacy
+
+> 📺 **Watch this topic —** [Privacy (Professor Messer 5.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/privacy-sy0-701/)
 
 **Privacy** is about protecting information that relates to identifiable people (often called **personal data** or **PII — Personally Identifiable Information**). Security protects data broadly; privacy is specifically about people's rights over data about them.
 

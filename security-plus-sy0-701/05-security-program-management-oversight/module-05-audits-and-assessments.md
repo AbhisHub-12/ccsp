@@ -9,7 +9,10 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.5+audits+and+assessments) [Search "Security+ SY0-701 5.5 audits and assessments" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.5+audits+and+assessments) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 5.5** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/)
+>
+> - [Audits and Assessments — 5.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/)
+> - [Penetration Tests — 5.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/)
 
 ---
 
@@ -28,6 +31,8 @@ Two big ideas run through this module. First, **audits** mostly ask *"do the con
 ## 2. Core Concepts 📚
 
 ### Attestation
+
+> 📺 **Watch this topic —** [Audits and Assessments (Professor Messer 5.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/)
 
 **Attestation** is a formal, often signed statement that something is true. In security it usually means a person or organization *formally declaring* — and taking responsibility for — the fact that certain controls are in place and operating. A CISO who signs "as of this date, our organization complies with our data-protection policy" is providing attestation. Auditors also *attest* to their findings: an independent auditor's signed report is itself an attestation that they examined the evidence and reached a conclusion.
 
@@ -55,6 +60,8 @@ An **external audit** is performed by an independent party from *outside* the or
 > 💡 **Tip:** Internal vs. external is about *who runs it and how independent they are*, which drives *how much assurance the result carries*. Self-assessment = lowest assurance; independent third-party audit = highest.
 
 ### Penetration testing (authorized only)
+
+> 📺 **Watch this topic —** [Penetration Tests (Professor Messer 5.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/)
 
 A **penetration test (pentest)** is an **authorized, simulated attack** on a system, network, or facility, performed to find and demonstrate exploitable weaknesses *before a real attacker does*. The defining word is **authorized**: a pentest is legal only because the owner gave explicit written permission and agreed on scope — the same activity without permission is a crime. Pentesting also differs from a vulnerability scan: a scan *lists potential* weaknesses; a pentest *actually exploits* them (safely, within scope) to prove real impact and chain weaknesses together.
 

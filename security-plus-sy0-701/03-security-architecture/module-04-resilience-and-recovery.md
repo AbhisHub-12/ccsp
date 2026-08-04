@@ -9,7 +9,13 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.4+resilience+and+recovery) [Search "Security+ SY0-701 3.4 resilience and recovery" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+3.4+resilience+and+recovery) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 3.4** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/)
+>
+> - [Resiliency — 3.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/)
+> - [Capacity Planning — 3.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/capacity-planning-sy0-701/)
+> - [Recovery Testing — 3.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/recovery-testing-sy0-701/)
+> - [Backups — 3.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/)
+> - [Power Resiliency — 3.4](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/power-resiliency-sy0-701/)
 
 ---
 
@@ -28,6 +34,8 @@ Why should a beginner care? Because "the site is down" is one of the most expens
 ## 2. Core Concepts 📚
 
 ### High Availability (HA)
+
+> 📺 **Watch this topic —** [Resiliency (Professor Messer 3.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/resiliency-sy0-701/)
 
 **High availability** means designing a system so it stays operational for a very high percentage of time, usually expressed in "nines" (99.9% = "three nines" ≈ 8.7 hours of downtime a year; 99.999% = "five nines" ≈ 5 minutes a year). You achieve HA by removing **single points of failure (SPOF)** — any one component whose failure takes down the whole system — through **redundancy** (having more than one of everything: servers, disks, power supplies, network paths).
 
@@ -68,6 +76,8 @@ A **multi-cloud** strategy spreads workloads across more than one cloud provider
 
 ### Capacity Planning
 
+> 📺 **Watch this topic —** [Capacity Planning (Professor Messer 3.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/capacity-planning-sy0-701/)
+
 **Capacity planning** is making sure you have *enough* of each resource to meet demand — including during a failover, when survivors must carry extra load. It spans three dimensions:
 
 | Dimension | What you plan for | Example gap |
@@ -77,6 +87,8 @@ A **multi-cloud** strategy spreads workloads across more than one cloud provider
 | **Infrastructure** | Enough physical facilities, power, cooling, network | Backup site can't power the extra racks you'd move to it |
 
 ### Testing
+
+> 📺 **Watch this topic —** [Recovery Testing (Professor Messer 3.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/recovery-testing-sy0-701/)
 
 A recovery plan you've never tested is just a hopeful document. **Testing** validates that your plan actually works — and trains the people who'll run it:
 
@@ -88,6 +100,8 @@ A recovery plan you've never tested is just a hopeful document. **Testing** vali
 | **Failover** | You actually cut production over to the backup site/system | Highest realism, highest risk |
 
 ### Backups
+
+> 📺 **Watch this topic —** [Backups (Professor Messer 3.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/backups-sy0-701/)
 
 A **backup** is a copy of data you can restore after loss, corruption, or ransomware. Key attributes SY0-701 expects you to know:
 
@@ -102,6 +116,8 @@ A **backup** is a copy of data you can restore after loss, corruption, or ransom
 > 💡 **Tip:** The classic guideline is the **3-2-1 rule** — keep **3** copies of data, on **2** different media types, with **1** copy offsite.
 
 ### Power
+
+> 📺 **Watch this topic —** [Power Resiliency (Professor Messer 3.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/power-resiliency-sy0-701/)
 
 Systems need power to stay available, so resilient sites protect it at two timescales:
 

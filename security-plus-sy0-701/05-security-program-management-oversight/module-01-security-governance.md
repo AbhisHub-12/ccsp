@@ -9,7 +9,13 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.1+security+governance) [Search "Security+ SY0-701 5.1 security governance" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+5.1+security+governance) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 5.1** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/)
+>
+> - [Security Policies — 5.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/)
+> - [Security Standards — 5.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-standards-sy0-701/)
+> - [Security Procedures — 5.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-procedures-sy0-701/)
+> - [Security Considerations — 5.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-considerations-sy0-701/)
+> - [Data Roles and Responsibilities — 5.1](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-roles-and-responsibilities-sy0-701/)
 
 ---
 
@@ -44,6 +50,8 @@ This is the heart of the objective. All four are "governance documents," but the
 
 ### Policies
 
+> 📺 **Watch this topic —** [Security Policies (Professor Messer 5.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-policies-sy0-701/)
+
 A **policy** is a formal, high-level statement, approved by senior management, that states the organization's *intent* and *rules*. Policies are broad and change slowly. SY0-701 names these specific policy types:
 
 - **Acceptable Use Policy (AUP)** — defines how employees may and may not use company systems, networks, and data (e.g., no personal torrents, no storing customer data on personal drives). Users typically sign it. It is a *managerial, directive* control.
@@ -58,6 +66,8 @@ A **policy** is a formal, high-level statement, approved by senior management, t
 
 ### Standards
 
+> 📺 **Watch this topic —** [Security Standards (Professor Messer 5.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-standards-sy0-701/)
+
 A **standard** is a mandatory, specific requirement that makes a policy concrete and measurable. SY0-701 names these standard areas:
 
 - **Password standard** — exact rules: minimum length, complexity, rotation/history, MFA requirements, lockout thresholds.
@@ -67,6 +77,8 @@ A **standard** is a mandatory, specific requirement that makes a policy concrete
 
 ### Procedures
 
+> 📺 **Watch this topic —** [Security Procedures (Professor Messer 5.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-procedures-sy0-701/)
+
 A **procedure** is the exact, repeatable set of steps to carry out a task consistently. SY0-701 names these procedure types:
 
 - **Change management procedure** — the concrete steps to submit, review, approve, implement, and back out a change (ties to the change management policy).
@@ -74,6 +86,8 @@ A **procedure** is the exact, repeatable set of steps to carry out a task consis
 - **Playbooks** — pre-written, step-by-step response guides for a *specific* scenario (e.g., a "ransomware playbook" or "phishing playbook"). Playbooks make incident response fast and consistent and are often automated in a SOAR platform.
 
 ### External considerations
+
+> 📺 **Watch this topic —** [Security Considerations (Professor Messer 5.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-considerations-sy0-701/)
 
 Governance is not created in a vacuum — outside forces constrain what your policies and standards *must* contain. SY0-701 groups these as:
 
@@ -106,6 +120,8 @@ Governance documents are living. **Monitoring** means continuously checking whet
 | **Decentralized** | Distributed to units/regions | Units differ a lot and need autonomy |
 
 ### Roles and responsibilities for systems and data
+
+> 📺 **Watch this topic —** [Data Roles and Responsibilities (Professor Messer 5.1)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/data-roles-and-responsibilities-sy0-701/)
 
 Governance assigns **accountability** for each system and dataset. Confusing these roles is a favorite exam trap — learn them precisely.
 

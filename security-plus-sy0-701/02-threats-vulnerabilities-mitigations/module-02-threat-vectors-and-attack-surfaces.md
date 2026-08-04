@@ -9,7 +9,13 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+2.2+threat+vectors+attack+surfaces) [Search "Security+ SY0-701 2.2 threat vectors attack surfaces" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+2.2+threat+vectors+attack+surfaces) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 2.2** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/common-threat-vectors-sy0-701/)
+>
+> - [Common Threat Vectors — 2.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/common-threat-vectors-sy0-701/)
+> - [Phishing — 2.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/)
+> - [Impersonation — 2.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/)
+> - [Watering Hole Attacks — 2.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/watering-hole-attacks-sy0-701/)
+> - [Other Social Engineering Attacks — 2.2](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-social-engineering-attacks-sy0-701/)
 
 ---
 
@@ -30,6 +36,8 @@ Why should a beginner care? Because almost every breach you'll ever read about s
 ## 2. Core Concepts 📚
 
 ### Attack surface vs. threat vector (the master distinction)
+
+> 📺 **Watch this topic —** [Common Threat Vectors (Professor Messer 2.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/common-threat-vectors-sy0-701/)
 
 The **attack surface** is the total set of points — hardware, software, network, and *people* — where an unauthorized user could try to enter, extract data, or cause harm. It includes every open port, every running service, every user account, every third-party integration, and every employee who can be tricked.
 
@@ -106,6 +114,14 @@ You don't just have to secure yourself — you inherit the risk of everyone you 
 The danger is **transitive trust**: you trust your vendor, so their compromise becomes yours.
 
 ### Human vectors / social engineering
+
+> 📺 **Watch this topic —** [Phishing (Professor Messer 2.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/phishing-sy0-701/)
+
+> 📺 **Watch this topic —** [Impersonation (Professor Messer 2.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/impersonation-sy0-701/)
+
+> 📺 **Watch this topic —** [Watering Hole Attacks (Professor Messer 2.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/watering-hole-attacks-sy0-701/)
+
+> 📺 **Watch this topic —** [Other Social Engineering Attacks (Professor Messer 2.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/other-social-engineering-attacks-sy0-701/)
 
 Humans are often the easiest "system" to hack. **Social engineering** manipulates people into breaking security rules.
 

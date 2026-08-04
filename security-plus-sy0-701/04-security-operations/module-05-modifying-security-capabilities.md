@@ -9,7 +9,15 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.5+enterprise+security+capabilities) [Search "Security+ SY0-701 4.5 enterprise security capabilities" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.5+enterprise+security+capabilities) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer's free SY0-701 videos for objective 4.5** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/)
+>
+> - [Firewalls — 4.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/)
+> - [Web Filtering — 4.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/web-filtering-sy0-701/)
+> - [Operating System Security — 4.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/operating-system-security-sy0-701/)
+> - [Secure Protocols — 4.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-protocols-sy0-701/)
+> - [Email Security — 4.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/email-security-sy0-701/)
+> - [Monitoring Data — 4.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/)
+> - [Endpoint Security — 4.5](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/)
 
 ---
 
@@ -28,6 +36,8 @@ The exam objective is literally titled *"Given a scenario, modify enterprise cap
 ## 2. Core Concepts 📚
 
 ### Firewall
+
+> 📺 **Watch this topic —** [Firewalls (Professor Messer 4.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewalls-sy0-701/)
 
 A **firewall** is a device or software that sits at a boundary and decides which network traffic to **allow** or **deny**. It's the single most important network control.
 
@@ -49,6 +59,8 @@ An **Intrusion Detection System (IDS)** watches traffic and **alerts** when it s
 
 ### Web filter
 
+> 📺 **Watch this topic —** [Web Filtering (Professor Messer 4.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/web-filtering-sy0-701/)
+
 A **web filter** controls which websites users may reach and inspects web content for threats. Deployment and features:
 
 - **Agent-based:** Software installed **on each endpoint** — enforces policy even when the laptop is off the corporate network (roaming users).
@@ -63,6 +75,8 @@ A **web filter** controls which websites users may reach and inspects web conten
 **DNS filtering** blocks threats at the **name-resolution** step. Before a browser can connect to `evil.com`, it must resolve that name to an IP via DNS. A filtering DNS resolver simply **refuses to resolve known-bad domains** (or returns a safe sinkhole address). It's cheap, fast, and stops malware from "phoning home" to command-and-control servers — a very common, high-value control.
 
 ### Email security
+
+> 📺 **Watch this topic —** [Email Security (Professor Messer 4.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/email-security-sy0-701/)
 
 Email is the #1 attack vector (phishing). Three DNS-published standards work together to fight **spoofing** (forged sender addresses):
 
@@ -80,12 +94,16 @@ An **email/secure gateway (SEG)** is the appliance/service that scans inbound an
 
 ### Operating system security
 
+> 📺 **Watch this topic —** [Operating System Security (Professor Messer 4.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/operating-system-security-sy0-701/)
+
 Hardening the OS itself:
 
 - **Group Policy (Windows):** A centralized way in Active Directory to push configuration and security settings — password rules, screen locks, allowed software, firewall settings — to **many machines at once** via Group Policy Objects (GPOs).
 - **SELinux (Linux):** **Security-Enhanced Linux** adds **Mandatory Access Control (MAC)** on top of standard Linux permissions. Every process and file gets a label, and a system-wide policy dictates exactly what each process may touch — so even a compromised service is boxed in.
 
 ### Implementation of secure protocols
+
+> 📺 **Watch this topic —** [Secure Protocols (Professor Messer 4.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-protocols-sy0-701/)
 
 Modernizing communication means replacing plaintext protocols with encrypted ones:
 
@@ -94,6 +112,8 @@ Modernizing communication means replacing plaintext protocols with encrypted one
 - **Transport method:** Decide *how* data is protected in transit — typically **TLS** (Transport Layer Security) wrapping the application data, or **IPsec** for network/VPN-level encryption.
 
 ### File integrity monitoring (FIM)
+
+> 📺 **Watch this topic —** [Monitoring Data (Professor Messer 4.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/monitoring-data-sy0-701/)
 
 **FIM** takes a cryptographic hash (fingerprint) of important files (system binaries, config files) and **re-checks them periodically**. If a hash changes unexpectedly, someone or something altered the file — a strong sign of tampering or malware. It's a **detective** control.
 
@@ -106,6 +126,8 @@ Modernizing communication means replacing plaintext protocols with encrypted one
 **NAC** decides **whether a device may join the network at all**. Before granting access, NAC performs a **posture/health check** (patched? antivirus running? approved device?). Healthy devices get full access; non-compliant ones are quarantined to a remediation VLAN. Often built on **802.1X** port-based authentication.
 
 ### Endpoint detection and response (EDR) / Extended detection and response (XDR)
+
+> 📺 **Watch this topic —** [Endpoint Security (Professor Messer 4.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/endpoint-security-sy0-701/)
 
 - **EDR:** Advanced endpoint software that continuously records process, file, and network activity on each host, **detects** malicious behavior (not just signatures), and lets responders **investigate and remediate** (isolate the host, kill a process, roll back). It's the successor to plain antivirus.
 - **XDR:** **Extends** that same detect-and-respond approach **across** many layers — endpoints, network, email, cloud, identity — correlating signals into one picture so an attack that spans systems is caught as one incident.

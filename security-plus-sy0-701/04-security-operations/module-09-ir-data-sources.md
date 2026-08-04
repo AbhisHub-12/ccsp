@@ -9,7 +9,7 @@
 
 ---
 
-> 📺 **Watch — top videos on this topic:** [![YouTube](https://img.shields.io/badge/▶_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.9+data+sources+incident+investigation) [Search "Security+ SY0-701 4.9 data sources incident investigation" on YouTube](https://www.youtube.com/results?search_query=Security%2B+SY0-701+4.9+data+sources+incident+investigation) · free canonical course: **[Professor Messer's SY0-701 Training Course](https://www.youtube.com/results?search_query=Professor+Messer+SY0-701)**
+> 📺 **Watch — Professor Messer (free, official SY0-701 video):** [![Watch on YouTube](https://img.shields.io/badge/%E2%96%B6_Watch_on_YouTube-FF0000?logo=youtube&logoColor=white)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/) **[Log Data — 4.9](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/log-data-sy0-701/)**
 
 ---
 
