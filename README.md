@@ -6,6 +6,10 @@
 > *understand* the topic: what it is, how the attack/defense works, real-world
 > examples, the tools, a hands-on lab, and how to defend against it.
 
+> 📚 **Also in this repo:** [**CompTIA Security+ (SY0-701) Deep Notes**](security-plus-sy0-701/)
+> — a separate, self-contained set of 28 modules covering all 5 exam domains,
+> built from the official SY0-701 objectives in the same 9-section style.
+
 ---
 
 ## ⚠️ Ethics & Legal Notice (read first)
