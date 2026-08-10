@@ -18,19 +18,28 @@
 
 ## 1. In Plain English 🗣️
 
-Owning security controls is not the same as *proving* they work. A company can buy firewalls, write policies, and run backups. But how does anyone know those things are switched on, set up correctly, and actually doing their job? That is the whole point of **audits and assessments**. They are the "show me, don't just tell me" layer of a security program.
+Having security controls is not the same as *proving* they work. A company can buy firewalls, write policies, and run backups. But how does anyone actually know those things are turned on, set up right, and doing their job? That's the whole point of **audits and assessments**. They're the "show me, don't just tell me" part of security.
 
-Picture a restaurant. The owner *says* the kitchen is spotless. Then a **health inspector** walks in and checks the fridge temperatures, the hand-wash sinks, the logs. That inspection is an **audit** — an independent look at whether reality matches the claim. Now imagine the owner also hires someone to *try to sneak raw ingredients past the line cooks* to see if anyone notices. That is closer to a **penetration test** — someone actively probing for weak spots so they can be fixed before a real problem walks in the door.
+Think of a restaurant. The owner *says* the kitchen is spotless. Then a **health inspector** walks in and checks the fridge temperatures, the hand-wash sinks, the logs. That inspection is an **audit** — an outside look at whether reality matches the claim.
+
+Now imagine the owner also hires someone to *try to sneak raw ingredients past the line cooks* and see if anyone catches it. That's closer to a **penetration test** — someone actively poking for weak spots so they can be fixed before a real problem shows up.
 
 > 🖼️ *Suggested image: a split scene — a clipboard-carrying inspector reviewing a checklist on one side (audit), a person testing a locked back door on the other (penetration test).*
 
 Two big ideas run through this whole module.
 
-First, **audits** mostly ask *"do the controls exist and are people following them?"* That is largely a paperwork-and-evidence exercise. **Penetration tests** ask a sharper question: *"if a real attacker tried, could they actually get in?"* That is hands-on and adversarial. In other words, an audit checks the plan; a pentest attacks the plan.
+**First: audits and pentests ask different questions.**
 
-Second, and this one is non-negotiable: **every penetration test must be authorized in writing before it starts.** The exact same actions that make you a helpful tester make you a criminal without permission. Think of it like a locksmith. Picking your own front door is a skill. Picking your neighbour's door is a burglary. The only difference is permission.
+- An **audit** mostly asks, *"Do the controls exist, and are people following them?"* It's mostly a paperwork-and-evidence check.
+- A **penetration test** asks a sharper question: *"If a real attacker tried, could they actually break in?"* It's hands-on and adversarial.
 
-> 🔑 **Key idea:** Audits verify *compliance and design*; penetration tests verify *real-world exploitability*. A mature program uses both — and does the offensive work only under a signed, scoped agreement. This is where security stops being theory: it catches the gap between "we have a policy" and "the policy actually protects us."
+> 🔑 **In simple terms:** an audit checks the plan. A pentest attacks the plan.
+
+**Second: every penetration test must be authorized in writing before it starts.** This one is non-negotiable.
+
+The exact same actions that make you a helpful tester make you a criminal without permission. Think of a locksmith. Picking your own front door is a skill. Picking your neighbour's door is burglary. The only difference is permission.
+
+> 🔑 **Key idea:** Audits verify *compliance and design*; penetration tests verify *real-world exploitability*. A mature program uses both — and does the offensive work only under a signed, agreed-on (scoped) agreement. This is where security stops being theory: it catches the gap between "we have a policy" and "the policy actually protects us."
 
 ---
 
@@ -40,23 +49,29 @@ Second, and this one is non-negotiable: **every penetration test must be authori
 
 > 📺 **Watch this topic —** [Audits and Assessments (Professor Messer 5.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/audits-and-assessments-sy0-701/)
 
-**Attestation** is a formal, often signed statement that something is true. In security it usually means a person or organization *formally declaring* — and taking personal responsibility for — the fact that certain controls are in place and working. When a CISO signs "as of this date, our organization complies with our data-protection policy," that signature is an attestation. Auditors attest too: an independent auditor's signed report is itself an attestation that they examined the evidence and reached a conclusion.
+**Attestation** is a formal, often signed statement that something is true. In security, it usually means a person or organization *formally declaring* — and taking personal responsibility for — the fact that certain controls are in place and working.
 
-Why does this matter? Because it puts a *name and accountability* behind a claim. Anyone can say "we're secure." A false attestation, on the other hand, carries real consequences. Modern systems also use **remote attestation**, where a device cryptographically proves its own software and firmware haven't been tampered with — the same idea, done by a machine instead of a person.
+For example, when a CISO signs "as of this date, our organization complies with our data-protection policy," that signature is an attestation. Auditors attest too: an independent auditor's signed report is itself an attestation that they looked at the evidence and reached a conclusion.
+
+> 🔑 **In simple terms:** attestation is putting your name (and your accountability) behind a claim. Anyone can *say* "we're secure." Signing it is different — a false attestation carries real consequences.
+
+Modern systems also use **remote attestation**, where a device cryptographically proves its own software and firmware haven't been tampered with. Same idea, just done by a machine instead of a person.
 
 > 📝 **Exam tip:** If a question describes someone *formally declaring or certifying that controls are in place*, the answer is **attestation**. Don't confuse it with the audit itself — attestation is the *statement*; the audit is the *examination behind it*.
 
 ### Internal audits
 
-An **internal audit** is an examination performed by people who work *for* the organization being examined. Its job is to catch problems early, on the organization's own terms, before an outside party (or an attacker) does. Even so, internal auditors should be as independent as possible — reporting up to leadership or the board rather than to the teams they audit — so nobody can quietly water down an inconvenient finding.
+An **internal audit** is an examination done by people who work *for* the organization being examined. Its job is to catch problems early, on the organization's own terms, before an outsider (or an attacker) does.
+
+Even so, internal auditors should be as independent as possible. They should report up to leadership or the board rather than to the teams they audit — that way nobody can quietly bury an inconvenient finding.
 
 Three internal ideas show up on the exam:
 
-- **Compliance** — checking that the organization actually follows the rules that apply to it: internal policies, contractual obligations, and external regulations (for example, PCI DSS for card data, HIPAA for health data). A compliance audit answers one question: "are we doing what we said, and what we're required, to do?"
-- **Audit committee** — a group, usually part of the **board of directors**, that provides senior-level oversight of the audit function. The internal audit team often reports to this committee. Its entire reason to exist is *independence*: it keeps auditing out of the hands of the very managers whose work is under review.
-- **Self-assessment** — the organization grades *itself* against a standard or checklist, often as a first pass before a formal audit. It's cheap, fast, and honest only if you want it to be. Self-assessments are great for continuous improvement, but they're the *least independent* form of review, so outsiders trust them the least.
+- **Compliance** — checking that the organization actually follows the rules that apply to it: internal policies, contracts, and external regulations (for example, PCI DSS for card data, HIPAA for health data). A compliance audit answers one question: *"are we doing what we said, and what we're required, to do?"*
+- **Audit committee** — a group, usually part of the **board of directors**, that provides senior-level oversight of the audit function. The internal audit team often reports to this committee. Its whole reason to exist is *independence*: it keeps auditing out of the hands of the very managers whose work is being reviewed.
+- **Self-assessment** — the organization grades *itself* against a standard or checklist, often as a first pass before a formal audit. It's cheap and fast, but only as honest as you want it to be. Self-assessments are great for continuous improvement, but they're the *least independent* form of review, so outsiders trust them the least.
 
-> 💡 **Tip:** Think of a self-assessment as marking your own homework. Useful for spotting your own mistakes, but not something you'd expect a stranger to take at face value.
+> 💡 **Tip:** Think of a self-assessment as marking your own homework. Useful for catching your own mistakes, but not something a stranger would take at face value.
 
 ### External audits
 
@@ -66,18 +81,22 @@ The key external terms:
 
 - **Regulatory** — an audit required by law or an industry regulator to prove compliance (for example, a financial regulator verifying controls, or a PCI DSS assessment for payment-card handling). Fail one, and you can face fines or lose the right to operate.
 - **Examinations** — a formal, often regulator-driven inspection (common in banking and finance) where an examiner reviews controls, records, and evidence in fine detail. Think of it as a deep, official audit with legal teeth.
-- **Assessment** — a broader evaluation of security posture that may go beyond strict pass/fail compliance, identifying gaps and recommending improvements. Assessments are often advisory; audits are often go/no-go.
-- **Independent third-party audit** — the gold standard of assurance. A qualified, unaffiliated firm examines the organization and issues an attested report (for example, a **SOC 2** report produced by a licensed CPA firm). Customers frequently *require* one before trusting a vendor with their data.
+- **Assessment** — a broader evaluation of security posture that may go beyond strict pass/fail compliance, spotting gaps and recommending improvements. Assessments are often advisory; audits are often go/no-go.
+- **Independent third-party audit** — the gold standard of assurance. A qualified, unaffiliated firm examines the organization and issues an attested report (for example, a **SOC 2** report produced by a licensed CPA firm). Customers often *require* one before trusting a vendor with their data.
 
-> 💡 **Tip:** Internal vs. external is really about *who runs it and how independent they are*, which in turn drives *how much assurance the result carries*. Self-assessment gives the lowest assurance; an independent third-party audit gives the highest.
+> 💡 **Tip:** Internal vs. external is really about *who runs it and how independent they are* — which then drives *how much you can trust the result*. Self-assessment gives the lowest assurance; an independent third-party audit gives the highest.
 
 ### Penetration testing (authorized only)
 
 > 📺 **Watch this topic —** [Penetration Tests (Professor Messer 5.5)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/penetration-tests-sy0-701/)
 
-A **penetration test (pentest)** is an **authorized, simulated attack** on a system, network, or facility, run to find and demonstrate exploitable weaknesses *before a real attacker does*. The defining word is **authorized**. A pentest is legal only because the owner gave explicit written permission and agreed on scope. The same activity without permission is a crime.
+A **penetration test (pentest)** is an **authorized, simulated attack** on a system, network, or facility. You run it to find and demonstrate exploitable weaknesses *before a real attacker does*.
 
-A pentest is also more than a vulnerability scan. A scan *lists potential* weaknesses. A pentest *actually exploits* them — safely, within scope — to prove real impact and chain weaknesses together. Think of a scan as a home inspector noting "this window latch looks weak," and a pentest as someone actually opening that window and walking into the living room to show you it works.
+The defining word is **authorized**. A pentest is legal only because the owner gave explicit written permission and agreed on scope. The exact same activity without permission is a crime.
+
+A pentest is also more than a vulnerability scan. A scan *lists potential* weaknesses. A pentest *actually exploits* them — safely, within scope — to prove real impact and chain weaknesses together.
+
+> 🔑 **In simple terms:** a scan is a home inspector noting "this window latch looks weak." A pentest is someone actually opening that window and walking into the living room to prove it works.
 
 CompTIA breaks pentesting into a few flavors:
 
@@ -86,9 +105,9 @@ CompTIA breaks pentesting into a few flavors:
 - **Defensive** — the **blue team** role: detecting, responding to, and blocking the attack, often measured *during* an offensive test to see how well the defenses hold.
 - **Integrated** — offense and defense working together and learning from each other. When red and blue collaborate closely and share findings in real time, that's often called a **purple team**.
 
-Within a pentest, how much the tester is *told beforehand* defines the environment:
+Within a pentest, how much the tester is *told beforehand* defines the **environment**:
 
-- **Known environment** (historically **white box**) — the tester gets full information up front: network diagrams, source code, credentials, architecture. Efficient and thorough; simulates a knowledgeable insider or a well-informed attacker.
+- **Known environment** (historically **white box**) — the tester gets full information up front: network diagrams, source code, credentials, architecture. Fast and thorough; simulates a knowledgeable insider or a well-informed attacker.
 - **Unknown environment** (historically **black box**) — the tester is given little or nothing and must discover everything, just like an outside attacker with no inside knowledge. Realistic, but slower, and may miss deep issues within the time allowed.
 - **Partially known environment** (historically **gray box**) — a middle ground. Some information (maybe a user-level account or a diagram), but not everything. Balances realism with efficiency, and is often the best value.
 
@@ -98,10 +117,10 @@ Within a pentest, how much the tester is *told beforehand* defines the environme
 
 **Reconnaissance (recon)** is the information-gathering phase — the first real step of a pentest, where the tester learns about the target before touching it hard. There are two modes, and the difference is simply whether you touch the target:
 
-- **Passive reconnaissance** — gathering information *without directly interacting* with the target's systems, so it's essentially invisible. Sources include public websites, DNS records, WHOIS data, social media, job postings, and search engines. Collectively this public-data hunting is called **OSINT** (Open-Source Intelligence).
+- **Passive reconnaissance** — gathering information *without directly interacting* with the target's systems, so it's basically invisible. Sources include public websites, DNS records, WHOIS data, social media, job postings, and search engines. Collectively, this public-data hunting is called **OSINT** (Open-Source Intelligence — info gathered from public sources).
 - **Active reconnaissance** — *directly interacting* with the target: port scanning, banner grabbing, ping sweeps, service enumeration. Richer detail, but it *touches* the target, so it can be logged and detected.
 
-> 🔑 **Key idea:** Passive = look but don't touch (stealthy, public data). Active = touch and probe (detailed, but detectable, and only within an authorized scope). It's the difference between reading someone's public LinkedIn (passive) and knocking on their office door to see who answers (active).
+> 🔑 **In simple terms:** Passive = look but don't touch (stealthy, public data). Active = touch and probe (detailed, but detectable, and only within an authorized scope). It's the difference between reading someone's public LinkedIn (passive) and knocking on their office door to see who answers (active).
 
 The map below sorts every term in this module into its family. If you can rebuild this from memory, you know the objective.
 
@@ -140,20 +159,22 @@ mindmap
 
 ## 3. How It Works (Step by Step) ⚙️
 
-A well-run **authorized** penetration engagement follows a repeatable lifecycle. The order matters — both for the exam and for doing it safely. Notice that it starts and ends with paperwork: authorization at the front, a report and retest at the back. The "hacking" only lives in the middle, and only inside the fence that scoping draws.
+A well-run **authorized** penetration engagement follows the same repeatable lifecycle every time. The order matters — both for the exam and for doing it safely.
+
+Notice that it starts and ends with paperwork: authorization at the front, a report and retest at the back. The actual "hacking" only lives in the middle, and only inside the fence that scoping draws.
 
 1. **Scoping & authorization** — define exactly *what* is in scope (IPs, apps, buildings), *what's off-limits*, the testing window, the rules of engagement, and — most importantly — get **written authorization** signed by someone with the authority to grant it.
-2. **Choose the environment** — decide known / unknown / partially known based on the goal (thoroughness vs. realism vs. budget).
+2. **Choose the environment** — pick known / unknown / partially known based on the goal (thoroughness vs. realism vs. budget).
 3. **Reconnaissance** — passive first (OSINT, quiet), then active (scanning, enumeration) once permitted, to map the attack surface.
 4. **Vulnerability analysis** — turn recon data into a shortlist of likely weaknesses.
-5. **Exploitation** — attempt to exploit weaknesses *within scope* to prove real impact.
+5. **Exploitation** — try to exploit weaknesses *within scope* to prove real impact.
 6. **Post-exploitation / lateral movement** — see how far a foothold could spread (pivoting, privilege escalation) — still bounded by scope.
-7. **Reporting** — the real deliverable: findings, evidence, risk ratings, and prioritized remediation.
-8. **Remediation & retest** — the organization fixes the issues; the tester validates the fixes.
+7. **Reporting** — the real deliverable: findings, evidence, risk ratings, and prioritized fixes.
+8. **Remediation & retest** — the organization fixes the issues; the tester checks the fixes actually worked.
 
 Throughout, the **blue team** may be detecting and responding (defensive), and in an **integrated/purple** setup both sides share notes to improve detection and defenses.
 
-The thing to remember: the offensive steps (3–6) are sandwiched between authorization and reporting. Skip the front, and you're a criminal. Skip the back, and you've wasted the whole exercise.
+> 🔑 **In simple terms:** the offensive steps (3–6) are sandwiched between authorization and reporting. Skip the front, and you're a criminal. Skip the back, and you've wasted the whole exercise.
 
 ```mermaid
 flowchart TD
@@ -173,7 +194,7 @@ flowchart TD
     F -.observed by.-> K
 ```
 
-To see recon in motion, here's the tester-vs-target exchange for passive then active recon. Passive gathers data from third parties, so the target sees nothing. Active pokes the target directly, so the target's logs light up.
+To see recon in action, here's the tester-vs-target exchange for passive then active recon. Passive gathers data from other people, so the target sees nothing. Active pokes the target directly, so the target's logs light up.
 
 ```mermaid
 sequenceDiagram
@@ -193,11 +214,11 @@ sequenceDiagram
 
 ## 4. Real-World Examples 🌍
 
-**Example 1 — SOC 2 for a SaaS vendor (independent third-party audit + attestation).** A cloud startup wants to sell to enterprises that refuse to onboard any vendor without proof of security. It engages an independent CPA firm for a **SOC 2 Type II** audit. The firm examines the controls (access, change management, monitoring) and the *evidence* that they operated over time, then issues a signed report. That report is both an **external independent audit** and an **attestation** the startup can hand to customers — and the deals that were blocked on "prove you're secure" now close.
+**Example 1 — SOC 2 for a SaaS vendor (independent third-party audit + attestation).** A cloud startup wants to sell to big companies that won't onboard any vendor without proof of security. So it hires an independent CPA firm for a **SOC 2 Type II** audit. The firm examines the controls (access, change management, monitoring) *and* the evidence that they worked over time, then issues a signed report. That report is both an **external independent audit** and an **attestation** the startup can hand to customers — and the deals that were stuck on "prove you're secure" now close.
 
-**Example 2 — Authorized physical + unknown-environment red team.** A regional bank commissions an authorized **offensive** engagement scoped for **physical** testing of one branch plus an **unknown-environment** network test. The tester starts with **passive recon** (LinkedIn to learn staff names and the badge vendor), then attempts to **tailgate** into the branch carrying a signed authorization letter, while the **blue team** watches for the simultaneous network intrusion. The **report** flags a propped-open side door and missing network segmentation — both fixed within weeks.
+**Example 2 — Authorized physical + unknown-environment red team.** A regional bank commissions an authorized **offensive** engagement scoped for **physical** testing of one branch plus an **unknown-environment** network test. The tester starts with **passive recon** (LinkedIn, to learn staff names and the badge vendor), then tries to **tailgate** into the branch carrying a signed authorization letter, while the **blue team** watches for the network intrusion happening at the same time. The **report** flags a propped-open side door and missing network segmentation — both fixed within weeks.
 
-**Example 3 — Internal compliance audit catching drift.** A hospital's **internal audit** team runs a quarterly **compliance** check against its HIPAA-aligned policy and finds 12 terminated employees still had active accounts (a skipped offboarding step). Because the finding was reported to the **audit committee** — independent of IT management — it couldn't be quietly buried, and deprovisioning was automated as the fix.
+**Example 3 — Internal compliance audit catching drift.** A hospital's **internal audit** team runs a quarterly **compliance** check against its HIPAA-aligned policy and finds 12 terminated employees still had active accounts (a skipped offboarding step). Because the finding was reported to the **audit committee** — independent of IT management — it couldn't be quietly buried, and deprovisioning got automated as the fix.
 
 > 🖼️ *Suggested image: a red-team tester tailgating through a badge-controlled door holding a printed authorization letter.*
 
@@ -205,7 +226,7 @@ sequenceDiagram
 
 ## 5. Tools of the Trade 🧰
 
-Audits and assessments blend *governance artifacts* (documents, standards, reports) with *technical tooling* (for the authorized-testing side). Here are the key ones, each with an example of use.
+Audits and assessments mix *governance artifacts* (documents, standards, reports) with *technical tooling* (for the authorized-testing side). Here are the key ones, each with an example of use.
 
 **Rules of Engagement (RoE) / Authorization letter** — the document that makes a test legal: scope, timing, contacts, and the signed permission (the "get-out-of-jail-free" letter for physical tests). This is the single most important "tool" here — no test starts without it.
 
@@ -245,16 +266,16 @@ theHarvester -d example.com -b bing   # collects public emails/subdomains from a
 
 > 🔒 **Scope note:** Run the technical steps only against systems you own or a deliberately vulnerable lab (e.g., a local VM). Any test of someone else's asset requires signed authorization first.
 
-At the capstone level you don't just run one command — you plan and document an **engagement**. Below is a worked methodology plus a reusable report skeleton.
+At the capstone level, you don't just run one command — you plan and document a whole **engagement**. Below is a worked methodology plus a reusable report skeleton.
 
 **Worked engagement plan (authorized internal web-app pentest, partially-known environment):**
 
 1. **Scope & authorize.** Target `app.internal.lab` and its `/api`; payments processor out of scope; 5-day window; environment **partially known** (given a low-privilege account, no source). Get the RoE signed.
 2. **Passive recon.** Enumerate public data — DNS, subdomains, leaked docs — and record findings.
-3. **Active recon.** `nmap -sV` the in-scope hosts; map endpoints; identify the tech stack and versions.
+3. **Active recon.** Run `nmap -sV` on the in-scope hosts; map endpoints; identify the tech stack and versions.
 4. **Vulnerability analysis.** Cross-reference discovered versions and config against known weakness classes (auth, access control, injection).
 5. **Exploitation (in scope).** Try to escalate from the low-priv account to admin; document each step with evidence.
-6. **Validation / check step.** Confirm each finding is *reproducible* and rate it by likelihood × impact; discard anything you can't reproduce.
+6. **Validation / check step.** Confirm each finding is *reproducible* and rate it by likelihood × impact; throw out anything you can't reproduce.
 7. **Report & retest.** Deliver the report; after fixes, retest each item and mark it resolved.
 
 **Deliverable — report skeleton (fill this in):**
@@ -285,16 +306,16 @@ At the capstone level you don't just run one command — you plan and document a
 - ❌ Scope creep — testing systems "while you're in there." Stay strictly inside scope.
 
 **Audit independence**
-- ❌ Letting the audited team run its own audit and report to itself. That destroys the assurance value.
+- ❌ Letting the audited team run its own audit and report to itself. That destroys the whole point.
 - ✅ Route internal audit findings up to an **audit committee** or board level; use **independent third parties** where high assurance is needed.
 - ✅ Treat **self-assessments** as a starting point, not proof for outsiders.
 
 **Reconnaissance discipline**
-- ✅ Do **passive** recon first (invisible), then **active** (detectable) only when permitted — this limits noise and premature detection, unless detection is the goal.
+- ✅ Do **passive** recon first (invisible), then **active** (detectable) only when permitted — this limits noise and early detection, unless being detected is the goal.
 - ⚠️ Remember active recon is logged. If defenders shouldn't know (a covert test), noisy scanning can blow the whole operation.
 
 **Reporting (the actual product)**
-- ❌ Handing over raw tool output. The value is the *analysis, evidence, risk ranking, and prioritized remediation*.
+- ❌ Handing over raw tool output. The value is the *analysis, evidence, risk ranking, and prioritized fixes*.
 - ✅ Confirm every finding is reproducible; separate confirmed exploits from unverified or potential issues (that's pentest rigor vs. audit/scan).
 - ✅ Always retest after remediation.
 
@@ -304,6 +325,8 @@ At the capstone level you don't just run one command — you plan and document a
 ---
 
 ## 8. Key Terms 🔑
+
+Here's every term from this module in one place. Skim it before the exam.
 
 | Term | Definition |
 |------|------------|
@@ -331,7 +354,7 @@ At the capstone level you don't just run one command — you plan and document a
 
 ### Known / Unknown / Partially known testing (a.k.a. white/black/gray box)
 
-The table below is the one distinction examiners love. Read it as: the more the tester knows up front (left column), the faster and deeper they can go — but the less it resembles a real outside attack.
+This is the one distinction examiners love. Read it this way: the more the tester knows up front (left column), the faster and deeper they can go — but the less it looks like a real outside attack.
 
 | Aspect | Known (White box) | Partially known (Gray box) | Unknown (Black box) |
 |--------|-------------------|----------------------------|---------------------|
@@ -342,7 +365,7 @@ The table below is the one distinction examiners love. Read it as: the more the 
 | Recon burden | Low | Medium | High |
 | Typical use | Deep code/config review | Best cost/value general test | "Can a stranger get in?" realism test |
 
-The thing to remember: white box trades realism for depth, black box trades depth for realism, and gray box splits the difference.
+> 🔑 **In simple terms:** white box trades realism for depth, black box trades depth for realism, and gray box splits the difference.
 
 ---
 
@@ -354,7 +377,7 @@ The thing to remember: white box trades realism for depth, black box trades dept
 - **Penetration testing must be authorized in writing.** Flavors: **physical, offensive (red), defensive (blue), integrated (purple)**.
 - **Environments** describe prior knowledge: **known/white**, **unknown/black**, **partially known/gray** — pick to match depth vs. realism vs. cost.
 - **Reconnaissance** starts a test: **passive** (no interaction, OSINT, stealthy) then **active** (scanning/enumeration, detectable).
-- The real deliverable of a pentest is the **report**: reproducible findings, evidence, risk ratings, and prioritized remediation — followed by a **retest**.
+- The real deliverable of a pentest is the **report**: reproducible findings, evidence, risk ratings, and prioritized fixes — followed by a **retest**.
 
 **Further reading:** CompTIA Security+ SY0-701 Objective 5.5; NIST SP 800-115 (*Technical Guide to Information Security Testing and Assessment*); NIST SP 800-53A (assessing security controls); the PTES (Penetration Testing Execution Standard); the OWASP Web Security Testing Guide.
 

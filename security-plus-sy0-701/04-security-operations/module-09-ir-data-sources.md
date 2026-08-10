@@ -17,15 +17,25 @@
 
 Picture a break-in at an office. Nobody saw it happen. But the building still remembers.
 
-The front-door badge reader logged who swiped in. The hallway cameras recorded movement. The alarm panel noted the exact second a sensor tripped. The receptionist's visitor book has a scribbled name. On its own, no single record tells the whole story. Line them up on a timeline, though, and the picture snaps into focus: *this person, entered here, at this time, went there, took this.*
+The badge reader logged who swiped in. The hallway cameras recorded movement. The alarm panel noted the exact second a sensor tripped. The visitor book has a scribbled name.
 
-A computer security investigation works the same way. When something goes wrong — a ransomware note appears, an account acts strangely, data leaves the building — the machines involved have been quietly recording evidence the whole time. That evidence lives in **data sources**: logs, scan results, dashboards, and captured network traffic. Your job as an investigator is to know *which source remembers which fact*, gather them, and stitch them into one timeline.
+No single record tells the whole story. But line them all up on a timeline, and the picture snaps into focus: *this person, entered here, at this time, went there, took this.*
 
-Here's the beginner insight that makes everything click: **different sources answer different questions.** A firewall knows *what connection was attempted*. An endpoint log knows *what program ran on a laptop*. An authentication log knows *who logged in*. Look at only one source and you get only one slice of the story. Investigation is about **correlation** — pulling the slices together until a single narrative emerges.
+A computer security investigation works the same way. When something goes wrong — a ransomware note pops up, an account acts weird, data leaves the building — the machines have been quietly recording evidence the whole time.
 
-> 🔑 **Key idea:** No single log tells you "what happened." You **correlate** many sources across a shared timeline. Objective 4.9 tests whether you know, for a given question, *which* data source to reach for.
+That evidence lives in **data sources** (any place a system stores information you can use later as evidence): logs, scan results, dashboards, and captured network traffic. Your job is to know *which source remembers which fact*, gather them, and stitch them into one timeline.
 
-Why should a beginner care? In a real Security Operations Center (SOC), the gap between a fast, contained incident and a headline breach is often just knowing where to look. Analysts who fumble for the right source hand attackers the hours they need to spread.
+Here's the beginner insight that makes it all click: **different sources answer different questions.**
+
+- A firewall knows *what connection was attempted*.
+- An endpoint log knows *what program ran on a laptop*.
+- An authentication log knows *who logged in*.
+
+Look at only one source and you get only one slice of the story. Investigation means **correlation** (pulling the slices together until a single story emerges).
+
+> 🔑 **In simple terms:** No single log tells you "what happened." You piece together many sources on a shared clock. Objective 4.9 tests one thing: for a given question, do you know *which* source to grab?
+
+Why care? In a real Security Operations Center (SOC — the team that watches for and responds to attacks), the difference between a small, contained incident and a headline breach is often just knowing where to look. Analysts who fumble for the right source hand attackers the hours they need to spread.
 
 > 🖼️ *Suggested image: a "digital crime scene" split-screen — an office break-in (badge reader, camera, alarm) beside its computer equivalent (firewall log, endpoint log, auth log) — with arrows converging on a single timeline.*
 
@@ -33,75 +43,127 @@ Why should a beginner care? In a real Security Operations Center (SOC), the gap 
 
 ## 2. Core Concepts 📚
 
-A **data source** is any place a system records information you can later use as evidence. The exam splits them into two families: **log data** (append-only records of events) and **other data sources** (scans, reports, dashboards, captures). We'll define each term the first time it appears.
+A **data source** is any place a system records information you can later use as evidence. The exam splits them into two groups:
 
-### Log data — the event record
+- **Log data** — running records of events, one line per event.
+- **Other data sources** — scans, reports, dashboards, and captures.
 
-A **log** is a timestamped record of events a system produces as it runs. One line (or entry) per event, usually capturing *when*, *who/what*, and *what happened*. Logs are the backbone of investigation because they're generated automatically and never stop.
+We'll define each term the first time it shows up.
 
-Think of the different logs as different witnesses standing at different doors of the building. Each saw one part of what happened.
+### Log data — the running record
+
+A **log** is a timestamped list of events a system writes as it runs. One line per event, usually capturing *when*, *who or what*, and *what happened*.
+
+> 🔑 **In simple terms:** a log is a diary the computer keeps automatically and never stops writing.
+
+Think of the different logs as different witnesses standing at different doors of the building. Each one saw a different part of what happened.
 
 #### Firewall logs
-A **firewall** is a device or software that allows or blocks network traffic based on rules — the guard at the building's main gate. Its logs record each connection decision: **source IP, destination IP, port, protocol, and whether the packet was allowed or denied**, with a timestamp. They answer *"did this machine try to talk to that address, and did we let it?"* That's invaluable for spotting an infected host beaconing out to a command-and-control (C2) server, or an attacker scanning your network.
+A **firewall** is a device or software that allows or blocks network traffic based on rules — the guard at the building's main gate. Its logs record each decision: **source IP, destination IP, port, protocol, and whether the traffic was allowed or denied**, with a timestamp.
+
+They answer: *"Did this machine try to talk to that address, and did we let it?"*
+
+That's great for catching an infected computer secretly phoning home to a **C2 server** (command-and-control — the attacker's remote control server), or an attacker scanning your network.
 
 #### Application logs
-An **application log** is generated by one specific piece of software (a web server, database, ERP, payment app) about its *own* activity — errors, transactions, logins to that app, configuration changes. They answer *"what did users do inside this application, and did it error or get abused?"* For example, a web-application log full of repeated `500` errors and odd `../../` strings can reveal an injection or path-traversal attack.
+An **application log** is written by one specific piece of software (a web server, database, payment app) about *its own* activity — errors, transactions, logins to that app, config changes.
+
+They answer: *"What did users do inside this app, and did it error or get abused?"*
+
+Example: a web app log full of repeated `500` errors and odd `../../` strings can reveal an injection or path-traversal attack.
 
 #### Endpoint logs
-An **endpoint** is any user device or server — laptop, desktop, phone, VM. **Endpoint logs** (often from **EDR** — Endpoint Detection and Response, software that watches endpoint behavior) record process execution, file changes, registry edits, and USB insertions on that one machine. They answer *"what actually executed on this device?"* Think of it as the black-box flight recorder for a compromised host.
+An **endpoint** is any user device or server — laptop, desktop, phone, VM. **Endpoint logs** (often from **EDR**, Endpoint Detection and Response — software that watches how an endpoint behaves) record what programs ran, files changed, registry edits, and USB sticks plugged in on that one machine.
+
+They answer: *"What actually ran on this device?"*
+
+> 🔑 **In simple terms:** think of it as the black-box flight recorder for a single computer.
 
 #### OS-specific security logs
-Every operating system keeps its own **security log** of security-relevant events — above all **authentication** (proving who a user is) and **authorization** (what they're allowed to do). On Windows this is the **Security event log** (viewed in **Event Viewer**), full of Event IDs like `4624` (successful logon) and `4625` (failed logon). On Linux it's files such as `/var/log/auth.log` or `/var/log/secure`. They answer *"who logged in (or tried to), from where, and when — and did privileges change?"*
+Every operating system keeps its own **security log** of security events — above all **authentication** (proving who a user is) and **authorization** (what that user is allowed to do).
 
-> 💡 **Tip:** "OS-specific security log" is CompTIA's phrase for *the operating system's own auth/audit trail*, distinct from application logs. Windows Security log ≈ Linux auth.log/secure — same job, different platform.
+- On **Windows** it's the **Security event log** (opened in **Event Viewer**), with codes like `4624` (successful logon) and `4625` (failed logon).
+- On **Linux** it's files like `/var/log/auth.log` or `/var/log/secure`.
+
+They answer: *"Who logged in (or tried to), from where and when — and did anyone's privileges change?"*
+
+> 💡 **Tip:** "OS-specific security log" is just CompTIA's phrase for *the operating system's own login/audit trail*. Windows Security log and Linux auth.log do the same job — different platforms.
 
 #### IPS/IDS logs
-An **IDS** (Intrusion Detection System) watches traffic and **alerts** on suspicious patterns. An **IPS** (Intrusion Prevention System) does the same but can also **block** the traffic inline. Their logs record **signature or anomaly matches** — "this traffic looked like exploit X." They answer *"did known-malicious or anomalous activity cross the wire, and did we stop it?"* Because these are detection engines, their logs are pre-analyzed alerts rather than raw records.
+An **IDS** (Intrusion Detection System) watches traffic and **alerts** on suspicious patterns. An **IPS** (Intrusion Prevention System) does the same but can also **block** the traffic on the spot.
+
+> 🔑 **In simple terms:** IDS is a smoke alarm (it warns). IPS is a smoke alarm wired to a sprinkler (it warns *and* acts).
+
+Their logs record **signature or anomaly matches** — "this traffic looked like exploit X." So these logs are pre-chewed alerts, not raw records.
+
+They answer: *"Did known-bad or unusual activity cross the wire, and did we stop it?"*
 
 #### Network logs
-**Network logs** come from the plumbing — routers, switches, load balancers, VPN concentrators, DNS servers, DHCP servers, and proxies. A few key kinds:
+**Network logs** come from the plumbing — routers, switches, load balancers, VPNs, DNS servers, DHCP servers, and proxies. Here are the key kinds. The table shows what each one tells you:
 
 | Network log | What it tells you |
 |-------------|-------------------|
 | **DNS logs** | What domain names were looked up |
-| **DHCP logs** | Which device got which IP, and when |
-| **Proxy / web logs** | What URLs users fetched |
-| **NetFlow / flow records** | Who talked to whom, how much, for how long — *without* the content |
+| **DHCP logs** | Which device got which IP address, and when |
+| **Proxy / web logs** | What URLs users visited |
+| **NetFlow / flow records** | Who talked to whom, how much, for how long — *without* the actual content |
 
-Together they answer *"how did traffic move through the network, which device was which IP at the time, and what was contacted?"*
+Together they answer: *"How did traffic move through the network, which device had which IP at the time, and what got contacted?"*
 
-> 📝 **Exam tip:** Know the difference between **flow data** (metadata summaries of connections — NetFlow) and a **packet capture** (the full contents). Flow tells you *that* A talked to B. A capture can tell you *what they said*.
+> 📝 **Exam tip:** Know the split between **flow data** (a summary of a connection — NetFlow) and a **packet capture** (the full contents). Flow tells you *that* A talked to B. A capture can tell you *what they said*.
 
 #### Metadata
-**Metadata** is "data about data" — descriptive information *around* a file, message, or event rather than the content itself. Email metadata is the **headers** (sender, recipient, routing servers, timestamps, originating IP). File metadata is created/modified/accessed times, author, and permissions. Mobile and photo metadata can even include GPS location. It answers *"what are the properties and origins of this object?"* — often enough to trace a phishing email's true source or prove when a file was tampered with, without ever opening the content.
+**Metadata** is "data about data" — descriptive info *around* a file, message, or event, not the content itself.
+
+- Email metadata = the **headers** (sender, recipient, routing servers, timestamps, originating IP).
+- File metadata = created/modified/accessed times, author, permissions.
+- Phone and photo metadata can even include GPS location.
+
+It answers: *"Where did this thing come from, and what are its properties?"*
+
+> 🔑 **In simple terms:** it's the postmark and return address on an envelope — often enough to trace a phishing email's true source without ever opening the letter.
 
 ### Other data sources — not logs, but essential
 
-These four aren't event streams. They're summaries and snapshots that fill in gaps the logs can't.
+These four aren't running event records. They're summaries and snapshots that fill gaps the logs can't.
 
 #### Vulnerability scans
-A **vulnerability scan** is an automated check that inventories systems and flags known weaknesses (missing patches, weak configs) against a database like the **CVE** (Common Vulnerabilities and Exposures) list. During an incident they answer *"was the exploited weakness present on the victim — i.e., how did they get in?"* A scan from *before* the incident is gold: it may name the exact unpatched flaw the attacker used.
+A **vulnerability scan** is an automated check that lists your systems and flags known weaknesses (missing patches, weak settings) against a database like the **CVE** list (Common Vulnerabilities and Exposures — the public catalog of known flaws).
+
+During an incident they answer: *"Was the exploited weakness present on the victim — i.e., how did they get in?"*
+
+A scan from *before* the incident is gold: it may name the exact unpatched hole the attacker used.
 
 #### Automated reports
-**Automated reports** are scheduled, machine-generated summaries — from a **SIEM** (Security Information and Event Management system, which centralizes and correlates logs), a vulnerability scanner, or compliance tooling. They answer *"what's the rolled-up picture over time?"* and provide a paper trail (say, a weekly report proving a control was or wasn't in place).
+**Automated reports** are scheduled, machine-generated summaries — from a **SIEM** (Security Information and Event Management — a system that gathers and correlates logs from everywhere), a vulnerability scanner, or compliance tools.
+
+They answer: *"What's the rolled-up picture over time?"* and give you a paper trail (say, a weekly report proving a control was in place).
 
 #### Dashboards
-A **dashboard** is a live visual summary — charts, counters, maps — usually driven by a SIEM. It answers *"what's happening right now, and what's abnormal at a glance?"* Dashboards are for triage and situational awareness, not deep forensics. They point you at *where* to dig, then you go to the underlying logs.
+A **dashboard** is a live visual summary — charts, counters, maps — usually driven by a SIEM.
+
+It answers: *"What's happening right now, and what looks abnormal at a glance?"*
+
+> 💡 **Tip:** dashboards are for quick triage, not deep digging. They point you at *where* to look, then you go to the underlying logs.
 
 #### Packet captures
-A **packet capture** (**PCAP**) is a byte-for-byte recording of network traffic, grabbed by a **packet sniffer** (e.g., Wireshark, tcpdump). It's the most detailed network source — you can see the actual payloads (unless they're encrypted). It answers *"exactly what data crossed the wire?"* — proving data exfiltration, extracting malware downloads, or reconstructing an attacker's session. The trade-off: captures are huge, so you usually only have them for short windows or targeted taps.
+A **packet capture** (**PCAP**) is a byte-for-byte recording of network traffic, grabbed by a **packet sniffer** (like Wireshark or tcpdump). It's the most detailed network source — you can see the actual payloads (unless they're encrypted).
+
+It answers: *"Exactly what data crossed the wire?"* — proving data theft, extracting downloaded malware, or replaying an attacker's session.
+
+The trade-off: captures are huge, so you usually only have them for short windows or on targeted taps.
 
 ### The master mapping: source → question it answers
 
-Everything above rolls up into one table. This is the one to memorize for Objective 4.9. Read it as: *when the question is on the right, reach for the source on the left.*
+Everything above rolls up into one table. This is *the* table to memorize for Objective 4.9. Read it as: *when the question is on the right, reach for the source on the left.*
 
 | Data source | What it records | Investigative question it answers |
 |-------------|-----------------|-----------------------------------|
 | **Firewall logs** | Allowed/denied connections (src/dst IP, port, protocol) | *Did host X try to reach address Y — and did we permit it?* (scanning, C2 beaconing) |
 | **Application logs** | An app's own errors, transactions, logins, config changes | *What happened inside this application — was it misused or did it error?* |
-| **Endpoint logs (EDR)** | Process/file/registry/USB activity on one device | *What actually executed on this machine?* |
+| **Endpoint logs (EDR)** | Process/file/registry/USB activity on one device | *What actually ran on this machine?* |
 | **OS security logs** | Authentication and authorization events (Win Security log / Linux auth.log) | *Who logged in or tried to, from where, and did privileges change?* |
-| **IPS/IDS logs** | Signature/anomaly alerts on traffic | *Did known-bad or anomalous activity cross the wire — and was it blocked?* |
+| **IPS/IDS logs** | Signature/anomaly alerts on traffic | *Did known-bad or unusual activity cross the wire — and was it blocked?* |
 | **Network logs** | DNS, DHCP, proxy, flow records from network gear | *How did traffic move; which device held which IP; what domains/URLs were contacted?* |
 | **Metadata** | Properties/origins of files, emails, events (headers, timestamps) | *Where did this object come from and when was it created/changed?* |
 | **Vulnerability scans** | Known weaknesses/missing patches per host | *Was the exploited weakness present — how did they get in?* |
@@ -109,7 +171,7 @@ Everything above rolls up into one table. This is the one to memorize for Object
 | **Dashboards** | Live visual metrics/alerts | *What is abnormal right now — where should I look first?* |
 | **Packet captures (PCAP)** | Full byte-level traffic content | *Exactly what data crossed the wire?* (exfiltration, malware payloads) |
 
-The thing to remember: every source is really a *question answered*. When you know the question, the source picks itself.
+The one thing to remember: every source is really a *question answered*. Know the question, and the source picks itself.
 
 Here's the whole landscape as one picture — the two families and everything under them:
 
@@ -139,15 +201,15 @@ mindmap
 
 ## 3. How It Works (Step by Step) ⚙️
 
-Here's how these sources come together in a real investigation — say, a suspected malware infection on a laptop. Notice how each step asks a narrower question, and each question hands you off to a specific source.
+Here's how these sources come together in a real case — say, a suspected malware infection on a laptop. Notice how each step asks a *narrower* question, and each question hands you to a specific source.
 
-1. **Detection / trigger.** A **dashboard** counter spikes, or an **IPS/IDS** alert fires. This is your starting point. It tells you *something* is wrong and gives you one anchor — an IP, a host, a timestamp.
-2. **Pivot to the network.** You check **firewall** and **network logs** (DNS, flow) for that host. Was it contacting a suspicious external address? DNS logs may show a lookup to a known-bad domain; flow data shows how much data left.
-3. **Go to the endpoint.** **Endpoint (EDR) logs** on that laptop reveal *what ran* — a malicious process, a dropped file, a new scheduled task.
-4. **Establish identity.** **OS security logs** show *who was logged in* at that moment, and whether the account gained new privileges.
-5. **Explain the entry.** A **vulnerability scan** (ideally a pre-incident one) shows the unpatched flaw or weak config the attacker likely used.
-6. **Prove the impact.** If a targeted **packet capture** was running, it shows the actual data that left. **Metadata** on a phishing email may reveal the original sender.
-7. **Correlate & report.** A **SIEM** ties these timestamps into one timeline; an **automated report** and dashboard communicate the findings to leadership.
+1. **Something trips the alarm.** A **dashboard** counter spikes, or an **IPS/IDS** alert fires. This is your starting point — it just says *something* is wrong and gives you one clue: an IP, a host, a timestamp.
+2. **Look at the network.** You check **firewall** and **network logs** (DNS, flow) for that host. Was it contacting a shady external address? DNS logs may show a lookup to a known-bad domain; flow data shows how much data left.
+3. **Go to the device.** **Endpoint (EDR) logs** on that laptop reveal *what ran* — a bad process, a dropped file, a new scheduled task.
+4. **Find out who.** **OS security logs** show *who was logged in* at that moment, and whether the account gained new privileges.
+5. **Explain how they got in.** A **vulnerability scan** (ideally a pre-incident one) shows the unpatched flaw or weak setting the attacker likely used.
+6. **Prove the damage.** If a targeted **packet capture** was running, it shows the actual data that left. **Metadata** on a phishing email may reveal the real sender.
+7. **Tie it together and report.** A **SIEM** lines up these timestamps into one timeline; an **automated report** and dashboard share the findings with leadership.
 
 The investigation funnels from a broad alert down to a proven story:
 
@@ -162,7 +224,7 @@ flowchart TD
     G --> H["Automated report + dashboard:<br/>communicate findings"]
 ```
 
-And the same story told as a conversation between the attacker and your defenses — each attacker move leaves a trace in a different source:
+And the same story as a conversation between the attacker and your defenses — each attacker move leaves a trace in a different source:
 
 ```mermaid
 sequenceDiagram
@@ -180,67 +242,67 @@ sequenceDiagram
     SOC->>SOC: Correlate all traces on one timeline
 ```
 
-> 🔑 **Key idea:** The flow moves *broad alert → network → host → identity → cause → impact*. Each step narrows the question, and each question maps to a specific source.
+> 🔑 **In simple terms:** the flow goes *broad alert → network → device → who → how → what damage*. Each step narrows the question, and each question points at one source.
 
 ---
 
 ## 4. Real-World Examples 🌍
 
-**Example 1 — Log centralization saves an investigation (the SIEM principle).** In many real breaches, attackers dwell undetected for weeks because logs sit scattered on individual machines and expire before anyone looks. Organizations that forward everything into a central **SIEM** can, after detection, run one query across firewall, endpoint, and OS logs and reconstruct the whole attack chain in hours. The lesson repeated in countless breach post-mortems: *the evidence usually existed — nobody had correlated it in time.*
+**Example 1 — Centralized logs save an investigation (the SIEM idea).** In many real breaches, attackers hide for weeks because logs sit scattered on individual machines and get deleted before anyone looks. Companies that forward everything into a central **SIEM** can, after detection, run one search across firewall, endpoint, and OS logs and rebuild the whole attack in hours. The lesson from countless breach reports: *the evidence usually existed — nobody had put it together in time.*
 
-**Example 2 — DNS logs expose beaconing.** A finance workstation looks normal on the surface. But its **network (DNS) logs** show it querying an odd, algorithmically generated domain every 60 seconds — classic C2 beaconing. No firewall block fired, because the traffic used port 443 and "looked like" ordinary web browsing. DNS logging was the source that caught it. This is why analysts treat DNS logs as one of the highest-value, lowest-noise sources.
+**Example 2 — DNS logs catch a beacon.** A finance workstation looks normal. But its **network (DNS) logs** show it looking up a weird, randomly generated domain every 60 seconds — classic C2 beaconing. No firewall block fired, because the traffic used port 443 and "looked like" normal web browsing. DNS logging was the source that caught it. That's why analysts prize DNS logs as high-value and low-noise.
 
-**Example 3 — Metadata unmasks a phishing sender.** A user reports a convincing email "from the CEO." Opening the **email headers (metadata)** shows the `Received:` chain originating from a residential IP in another country, and a `Return-Path` that doesn't match the display name. The content was designed to fool a human; the metadata told the truth. Investigators use header analysis to trace phishing to its real origin and block the infrastructure.
+**Example 3 — Metadata unmasks a phishing sender.** A user reports a convincing email "from the CEO." Opening the **email headers (metadata)** shows the `Received:` chain starting from a home IP in another country, and a `Return-Path` that doesn't match the display name. The content was built to fool a human; the metadata told the truth. Investigators use header analysis to trace phishing to its real source and block it.
 
 ---
 
 ## 5. Tools of the Trade 🧰
 
-Below are common tools and sources with a sample usage snippet for each. All commands are for **systems you own or are authorized to investigate**.
+Below are common tools with a sample command for each. All commands are for **systems you own or are authorized to investigate**.
 
 **Windows Event Viewer / `wevtutil`** — reads OS-specific security logs.
 ```powershell
 # Pull the 20 most recent failed logons (Event ID 4625) from the Security log
 Get-WinEvent -FilterHashtable @{LogName='Security'; Id=4625} -MaxEvents 20
 ```
-Event ID `4625` = failed logon; `4624` = success. A burst of `4625` from one source = likely brute force.
+Event ID `4625` = failed logon; `4624` = success. A burst of `4625` from one source = likely brute force (repeated password guessing).
 
 **Linux auth log** — the OS security log on Linux.
 ```bash
 # Show failed SSH login attempts and the source IPs
 grep "Failed password" /var/log/auth.log
 ```
-Reveals who is hammering SSH and from which IP. Feed those IPs to the firewall logs to see the bigger picture.
+Shows who's hammering SSH and from which IP. Feed those IPs to the firewall logs to see the bigger picture.
 
 **tcpdump** — command-line packet capture.
 ```bash
 # Capture traffic to/from a suspect host, write to a file for later analysis
 sudo tcpdump -i eth0 host 203.0.113.50 -w incident.pcap
 ```
-`-i` picks the interface, `host` filters to one IP, `-w` saves a PCAP you can open in Wireshark.
+`-i` picks the network interface, `host` filters to one IP, `-w` saves a PCAP you can open in Wireshark.
 
 **Wireshark** — GUI packet analyzer. Open `incident.pcap`, then apply a display filter:
 ```text
 http.request or dns
 ```
-This shows only web requests and DNS lookups — a fast way to spot exfiltration URLs or malicious domains inside a capture.
+This shows only web requests and DNS lookups — a fast way to spot exfiltration URLs or bad domains inside a capture.
 
-**SIEM query (generic)** — correlate across sources. Most SIEMs use a search language; conceptually:
+**SIEM query (generic)** — correlate across sources. Most SIEMs use a search language; roughly:
 ```text
 source=firewall dest_ip=203.0.113.50 OR source=endpoint host=LAPTOP-07
 | sort by _time
 ```
 Pulls firewall and endpoint events for the same incident onto one timeline.
 
-**Vulnerability scan output** — scanners (e.g., Nessus, OpenVAS) emit a report listing hosts, findings, and **CVE** IDs with severity. During an incident you filter the report to the victim host and check for a critical finding matching the exploited service.
+**Vulnerability scan output** — scanners (e.g., Nessus, OpenVAS) produce a report listing hosts, findings, and **CVE** IDs with severity. During an incident you filter it to the victim host and look for a critical finding matching the exploited service.
 
 ---
 
 ## 6. Hands-On / Practice 🧪
 
-> ⚠️ **Warning — safety/scope:** Only capture traffic and read logs on machines **you own or are explicitly authorized to investigate**. Packet capture of others' traffic can be illegal.
+> ⚠️ **Warning — safety/scope:** Only capture traffic and read logs on machines **you own or are explicitly authorized to investigate**. Capturing other people's traffic can be illegal.
 
-**Level 2 chained exercise — investigate a simulated "beaconing host" on your own lab VM.** You'll chain several sources and finish with a validation step.
+**Level 2 chained exercise — investigate a simulated "beaconing host" on your own lab VM.** You'll chain several sources and finish with a check.
 
 1. **Baseline (network log).** On a Linux lab VM, watch DNS/network activity while browsing normally:
    ```bash
@@ -248,54 +310,56 @@ Pulls firewall and endpoint events for the same incident onto one timeline.
    ```
    Note what *normal* DNS looks like (varied domains, human pace).
 
-2. **Generate the "beacon."** In another terminal, simulate periodic outbound contact to a host you control (e.g., your own second VM's IP) every 30 seconds using `curl` in a loop. This stands in for C2 traffic — no real malware needed.
+2. **Generate the "beacon."** In another terminal, simulate periodic outbound contact to a host you control (e.g., your second VM's IP) every 30 seconds using `curl` in a loop. This stands in for C2 traffic — no real malware needed.
 
 3. **Detect via capture (packet capture).** Save 3 minutes of traffic:
    ```bash
    sudo tcpdump -i any -n host <your-second-vm-ip> -w beacon.pcap
    ```
-   Open `beacon.pcap` in Wireshark. Adapt: use **Statistics → Conversations** to see the repeating connection.
+   Open `beacon.pcap` in Wireshark. Use **Statistics → Conversations** to see the repeating connection.
 
-4. **Confirm identity (OS security log).** Check who was logged in when the beacon ran:
+4. **Confirm identity (OS security log).** Check who was logged in while the beacon ran:
    ```bash
    grep "session opened" /var/log/auth.log | tail
    ```
 
-5. **Explain entry (vulnerability scan).** Run a scan of the VM (e.g., OpenVAS or `nmap --script vuln`) and note any finding a "real" attacker could have used:
+5. **Explain entry (vulnerability scan).** Scan the VM (e.g., OpenVAS or `nmap --script vuln`) and note any finding a "real" attacker could have used:
    ```bash
    nmap --script vuln <your-vm-ip>
    ```
 
 6. **Validation / check step.** Correlate: does the *timestamp* of the beacon in your PCAP line up with the login session and the scan window? Write a two-line timeline: `T0 login → T1 beacon starts → observed in PCAP`. **You've succeeded if all three sources agree on the same host and clock window.** If they don't, your VM clocks are out of sync — a real-world lesson in why **time synchronization (NTP)** across sources is critical for correlation.
 
-**Expected outcome:** you end with one coherent timeline built from three different data sources, plus a documented weakness explaining the "entry." That's a miniature incident investigation.
+**Expected outcome:** you end with one clear timeline built from three different data sources, plus a documented weakness explaining the "entry." That's a miniature incident investigation.
 
 ---
 
 ## 7. Pitfalls & Best Practices ⚠️
 
 **Common mistakes**
-- **Trusting one source.** A clean firewall log doesn't mean nothing happened — the action may live only in endpoint or OS logs. Always corroborate.
-- **Unsynchronized clocks.** If sources disagree on time, your timeline is fiction. Use **NTP** everywhere so timestamps line up.
-- **Logs that expire too soon.** Default retention is often days. Attacker dwell time is often weeks. If retention is too short, the evidence is gone before you look.
-- **Confusing flow data with packet capture.** Flow/NetFlow answers *who talked to whom*; only a full PCAP shows *what was said*. Reaching for the wrong one wastes time.
+- **Trusting one source.** A clean firewall log doesn't mean nothing happened — the action may live only in endpoint or OS logs. Always cross-check.
+- **Unsynchronized clocks.** If sources disagree on time, your timeline is fiction. Use **NTP** (Network Time Protocol — keeps every clock in sync) everywhere so timestamps line up.
+- **Logs that expire too soon.** Default retention is often just days. Attackers often hide for weeks. If retention is too short, the evidence is gone before you look.
+- **Confusing flow data with packet capture.** Flow/NetFlow answers *who talked to whom*; only a full PCAP shows *what was said*. Grabbing the wrong one wastes time.
 - **Treating dashboards as forensics.** Dashboards summarize; they hide detail. Use them to triage, then drop into the raw logs.
-- **Ignoring metadata.** Investigators sometimes open the email content and miss the headers that reveal the true source.
-- **Local-only logs.** Logs left on a compromised host can be wiped by the attacker. Attackers routinely clear the Windows Security log or edit auth.log.
+- **Ignoring metadata.** Investigators sometimes read the email body and miss the headers that reveal the true source.
+- **Local-only logs.** Logs left on a hacked host can be wiped by the attacker. Attackers routinely clear the Windows Security log or edit auth.log.
 
 **Best practices**
 - **Centralize into a SIEM.** Forward logs off the endpoints so they survive tampering and can be correlated in one place.
-- **Set retention to match your threat model** (commonly 90 days hot, longer cold — check your compliance requirements).
-- **Protect log integrity.** Forward in near-real-time and use write-once/immutable storage so attackers can't rewrite evidence.
+- **Set retention to match your threat model** (commonly 90 days "hot," longer in cold storage — check your compliance rules).
+- **Protect log integrity.** Forward in near-real-time and use write-once/immutable storage so attackers can't rewrite the evidence.
 - **Log the high-value, low-noise sources first:** authentication (OS security logs), DNS, and endpoint process creation catch most attacks.
-- **Baseline "normal."** You can only spot anomalies (an odd beacon, a new admin account) if you know what normal looks like.
-- **Preserve for legal use.** Maintain **chain of custody** and hash captured evidence (e.g., PCAP files) so it holds up if the incident goes to court.
+- **Baseline "normal."** You can only spot the odd thing (a strange beacon, a new admin account) if you know what normal looks like.
+- **Preserve for legal use.** Keep **chain of custody** (a documented record of who handled the evidence and when) and hash captured evidence (e.g., PCAP files) so it holds up in court.
 
 > 📝 **Exam tip:** If a question asks *how the attacker got in*, think **vulnerability scan**. *What ran on the host* → **endpoint log**. *Who logged in* → **OS security log**. *What data left* → **packet capture**. Matching the verb to the source is the whole game.
 
 ---
 
 ## 8. Key Terms 🔑
+
+Here's the vocabulary from this module in one place.
 
 | Term | Definition |
 |------|------------|
@@ -326,7 +390,7 @@ Pulls firewall and endpoint events for the same incident onto one timeline.
 - **No single source tells the whole story** — investigation is **correlation** of many sources across one synchronized timeline.
 - Match the **question to the source**: firewall = *connection attempted?*, endpoint = *what ran?*, OS security log = *who logged in?*, IPS/IDS = *known-bad seen/blocked?*, network logs = *how traffic moved / which IP was which*, metadata = *origin & properties*.
 - Among the "other" sources: **vulnerability scans** explain *how they got in*, **packet captures** prove *what data left*, **dashboards** triage in real time, and **automated reports** give the rolled-up trend and paper trail.
-- Distinguish **flow data** (connection metadata) from **packet capture** (full content) — a classic exam trap.
+- Tell **flow data** (connection summary) apart from **packet capture** (full content) — a classic exam trap.
 - **Centralize logs in a SIEM**, keep clocks in sync with **NTP**, and set retention longer than typical attacker dwell time.
 - **Protect log integrity** and preserve evidence with hashing and chain of custody so it survives both attacker tampering and legal scrutiny.
 

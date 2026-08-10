@@ -1,6 +1,6 @@
 # Enterprise Infrastructure Security 🏛️
 
-> **What you'll learn:** how to design and secure the "plumbing" of an enterprise network — where to place devices, how to carve the network into security zones, which appliances (firewalls, proxies, IDS/IPS, load balancers, jump servers) do what, how ports are locked down with 802.1X, and how remote users connect safely with VPNs, TLS/IPSec tunnels, SD-WAN, and SASE.
+> **What you'll learn:** how to design and secure the "plumbing" of an enterprise network — where to place devices, how to split the network into security zones, which appliances (firewalls, proxies, IDS/IPS, load balancers, jump servers) do what, how ports are locked down with 802.1X, and how remote users connect safely with VPNs, TLS/IPSec tunnels, SD-WAN, and SASE.
 > **Prerequisites:** the earlier modules; basic computer literacy and a rough idea of what an IP address and a network are.
 
 | Domain | Objective | Module | Level |
@@ -22,17 +22,31 @@
 
 ## 1. In Plain English 🗣️
 
-Picture a large office building. A random visitor can't walk straight from the front door into the server room, the payroll office, and the CEO's desk. There's a **lobby** anyone can enter, a **reception/security desk** that checks people, and **locked interior floors** only staff can reach. Different areas have different trust levels. You place guards, cameras, and locked doors at the *boundaries* between them.
+Picture a big office building. A random visitor can't just walk from the front door into the server room, then the payroll office, then the CEO's desk. There's a **lobby** anyone can enter. There's a **reception desk** that checks people. And there are **locked interior floors** only staff can reach.
 
-An **enterprise network** is built the same way. The internet is the wild, untrusted street outside. Your internal network — employees, databases, file servers — is the locked interior you most want to protect. In between sits a controlled buffer, a "lobby" for the servers the public *must* reach, like your website or email gateway. At every boundary you install network "guards and doors": firewalls, proxies, intrusion detectors, load balancers. And you decide carefully **where** each one goes.
+Different areas trust you differently. So you put guards, cameras, and locked doors at the *boundaries* between them.
 
-That's this module. Not the individual app or password, but the *layout* — the zones, the boundaries, the appliances at those boundaries, and the safe tunnels you build for people working from home.
+An **enterprise network** works the same way:
 
-> 🖼️ *Suggested image: a cutaway of an office building labeled "lobby → reception desk → locked floors" next to a network diagram labeled "internet → DMZ → internal zone" to show the two are the same idea.*
+- The **internet** is the wild, untrusted street outside.
+- Your **internal network** — employees, databases, file servers — is the locked interior you most want to protect.
+- In between sits a controlled buffer, a "lobby" for the servers the public *must* reach, like your website or email gateway.
 
-> 🔑 **Key idea:** Security architecture is mostly about **placement and boundaries**. The *same* firewall is far more (or far less) effective depending on *where* you put it and *what* it separates. Objective 3.2 tests whether you know where things go and why.
+At every boundary you install network "guards and doors": firewalls, proxies, intrusion detectors, load balancers. And you decide carefully **where** each one goes.
 
-Why should a beginner care? Because almost every real breach involves an attacker crossing a boundary they should never have crossed. A public web server with a straight line to the internal database. A home laptop tunneled in with no inspection. A management port left open to the world. Good design closes those paths *before* any single control has to save you.
+That's this whole module. Not the individual app or password, but the *layout* — the zones, the boundaries, the appliances at those boundaries, and the safe tunnels you build for people working from home.
+
+> 🖼️ *Suggested image: a cutaway of an office building labeled "lobby → reception desk → locked floors" next to a network diagram labeled "internet → DMZ → internal zone," to show they're the same idea.*
+
+> 🔑 **Key idea:** Security architecture is mostly about **placement and boundaries**. The *same* firewall can be far more (or far less) useful depending on *where* you put it and *what* it separates. Objective 3.2 tests whether you know where things go and why.
+
+Why should a beginner care? Because almost every real breach involves an attacker crossing a boundary they should never have crossed:
+
+- A public web server with a straight line to the internal database.
+- A home laptop tunneled in with no inspection.
+- A management port left open to the whole internet.
+
+Good design closes those paths *before* any single control has to save you.
 
 ---
 
@@ -42,14 +56,19 @@ Why should a beginner care? Because almost every real breach involves an attacke
 
 > 📺 **Watch this topic —** [Secure Infrastructures (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/secure-infrastructures-sy0-701/)
 
-Four questions drive every infrastructure decision. Read them as "where, what boundaries, how exposed, how connected."
+Four questions drive every infrastructure decision. Read them as: *where* does it sit, *what* boundaries exist, *how exposed* are we, and *how* are things connected?
 
-- **Device placement** — *where* on the network a security device sits. A firewall at the internet edge protects everything behind it. The same firewall placed between two internal departments protects only that one boundary. Placement decides what traffic a device can even *see*, and therefore what it can protect.
-- **Security zones** — a **security zone** is a slice of the network grouped by *trust level* and purpose, separated from other zones by a control (usually a firewall). The classic three: the **untrusted** zone (the internet), a **screened subnet / DMZ** (semi-trusted, for public-facing servers), and the **trusted internal** zone (employees, internal servers). You can add more — a *guest Wi-Fi* zone, a *management* zone for admin interfaces, an *OT/ICS* zone for factory gear. Traffic between zones is forced through a chokepoint where it gets filtered.
-- **Attack surface** — every point an attacker could try to enter: open ports, exposed services, listening APIs, user accounts, physical jacks, Wi-Fi. The golden rule is **minimize it** — close unused ports, disable unneeded services, delete default accounts. Every zone you segment and every service you shut off shrinks it.
-- **Connectivity** — *how* devices and sites are linked: wired, wireless, VPN, leased line, cloud interconnect. Each link is a potential path in, so connectivity choices *are* security choices. An unencrypted link exposes data in transit; a flat network lets one infection spread everywhere.
+- **Device placement** — *where* on the network a security device sits. A firewall at the internet edge protects everything behind it. That same firewall placed between two internal departments only protects that one boundary. Placement decides what traffic a device can even *see* — and you can't protect traffic you can't see.
+- **Security zones** — a **security zone** is a slice of the network grouped by *trust level* and purpose, separated from other zones by a control (usually a firewall). The classic three:
+  - the **untrusted** zone (the internet),
+  - a **screened subnet / DMZ** (semi-trusted, for public-facing servers), and
+  - the **trusted internal** zone (employees, internal servers).
 
-The takeaway: these four aren't separate checklists. They interlock. Good placement creates zones, zones shrink the attack surface, and safe connectivity keeps the whole thing from leaking.
+  You can add more: a *guest Wi-Fi* zone, a *management* zone for admin interfaces, an *OT/ICS* zone for factory gear. Traffic between zones is forced through a chokepoint where it gets filtered.
+- **Attack surface** — every point an attacker could try to enter: open ports, exposed services, listening APIs, user accounts, physical jacks, Wi-Fi. The golden rule is **minimize it** — close unused ports, disable unneeded services, delete default accounts. Every zone you separate and every service you shut off makes the attack surface smaller.
+- **Connectivity** — *how* devices and sites are linked: wired, wireless, VPN, leased line, cloud interconnect. Each link is a possible way in, so connectivity choices *are* security choices. An unencrypted link exposes data as it travels; a flat (unsegmented) network lets one infection spread everywhere.
+
+> 🔑 **In simple terms:** these four aren't separate checklists — they interlock. Good placement creates zones, zones shrink the attack surface, and safe connectivity keeps the whole thing from leaking.
 
 > 💡 **Tip:** "Segmentation" is the practical act of dividing a network into zones. Think of it as building interior walls so a fire (or an attacker) in one room can't spread to the whole building.
 
@@ -57,25 +76,32 @@ The takeaway: these four aren't separate checklists. They interlock. Good placem
 
 Every security device eventually crashes, loses power, or gets overwhelmed. Its **failure mode** decides what happens to traffic when it dies. There are only two answers, and picking the wrong one causes either an outage or a silent security hole.
 
-| Failure mode | Behavior when device fails | Prioritizes | Typical use |
+The table below shows both modes and where each fits.
+
+| Failure mode | What happens when the device fails | Prioritizes | Typical use |
 |--------------|---------------------------|-------------|-------------|
-| **Fail-open** | Traffic keeps flowing (device stops filtering but doesn't block) | **Availability** | A network tap on a critical link; a device where an outage must not stop business |
-| **Fail-closed** (fail-safe/fail-secure) | Traffic is **blocked** entirely | **Security / confidentiality** | A firewall protecting sensitive data; a door lock that stays locked on power loss |
+| **Fail-open** | Traffic keeps flowing (device stops filtering, but doesn't block) | **Availability** | A network tap on a critical link; a spot where an outage must not stop business |
+| **Fail-closed** (fail-safe / fail-secure) | Traffic is **blocked** entirely | **Security / confidentiality** | A firewall protecting sensitive data; a door lock that stays locked when power dies |
 
-In plain terms: fail-open keeps the doors unlocked when the guard faints; fail-closed slams every door shut. Neither is "right" everywhere — it depends on the boundary.
+> 🔑 **In simple terms:** fail-open leaves the doors unlocked when the guard faints; fail-closed slams every door shut. Neither is "right" everywhere — it depends on the boundary.
 
-> ⚠️ **Warning:** Fail-open is convenient but dangerous — a crashed device that "fails open" silently disables your protection. Fail-closed is safer but can cause an outage. Choose based on whether availability or confidentiality matters more for *that* boundary.
+> ⚠️ **Warning:** Fail-open is convenient but risky — a crashed device that "fails open" quietly turns off your protection. Fail-closed is safer but can cause an outage. Choose based on whether availability or confidentiality matters more for *that* boundary.
 
 ### Device attributes: active vs passive, inline vs tap/monitor
 
 > 📺 **Watch this topic —** [Intrusion Prevention (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/intrusion-prevention-sy0-701/)
 
-Two pairs describe **how** a device interacts with traffic. Keep them straight and half of Domain 3.2 becomes easy.
+Two pairs describe **how** a device deals with traffic. Get these straight and half of Domain 3.2 becomes easy.
 
-- **Active vs passive** — an **active** device can *change or block* traffic (it acts). A **passive** device only *observes* and reports; it can't stop anything by itself. Think of an active device as a security guard who can grab you, and a passive one as a camera that just records.
-- **Inline vs tap/monitor** — an **inline** device sits *directly in the traffic path*; every packet passes through it, so it can block in real time (but it's also a single point of failure). A **tap** or **monitor** (port-mirror / SPAN) gets a *copy* of the traffic on a side channel. It sees everything but can't stop it, and it never slows the live path.
+- **Active vs passive** — an **active** device can *change or block* traffic (it acts). A **passive** device only *watches* and reports; it can't stop anything on its own. Active = a security guard who can grab you. Passive = a camera that just records.
+- **Inline vs tap/monitor** — an **inline** device sits *directly in the traffic path*; every packet passes through it, so it can block in real time (but it's also a single point of failure — if it dies, traffic stops). A **tap** or **monitor** (also called port-mirror or SPAN) gets a *copy* of the traffic on a side channel. It sees everything but can't stop anything, and it never slows the live path.
 
-These pair up naturally. An **IPS** is *active + inline* — it can drop a malicious packet mid-flight. An **IDS** is *passive + tap/monitor* — it watches a copy and raises alerts. Remember that pairing and the exam questions answer themselves.
+These pair up naturally:
+
+- An **IPS** is *active + inline* — it can drop a bad packet mid-flight.
+- An **IDS** is *passive + tap/monitor* — it watches a copy and raises alerts.
+
+Remember that pairing and the exam questions almost answer themselves.
 
 ### Network appliances
 
@@ -83,11 +109,13 @@ These pair up naturally. An **IPS** is *active + inline* — it can drop a malic
 
 These are the devices you place at zone boundaries and inside zones — the "guards and doors."
 
-- **Jump server** (jump box / bastion host) — a **single, hardened gateway host** admins log into *first*; only from there can they reach sensitive internal systems. It funnels all admin access through one heavily monitored door instead of letting admins connect directly to every server.
-- **Proxy server** — an intermediary that makes requests **on behalf of** someone. A **forward proxy** sits between internal users and the internet (filters/logs their browsing, hides internal IPs). A **reverse proxy** sits in front of your servers (accepts requests from the internet and forwards them in — often adding TLS, caching, and filtering).
-- **IDS / IPS** — an **Intrusion Detection System** detects and *alerts* on suspicious traffic (passive). An **Intrusion Prevention System** detects *and blocks* it (active, inline). Both match traffic against **signatures** (known-bad patterns) and/or **anomaly** baselines (deviations from normal).
-- **Load balancer** — spreads incoming connections across **multiple back-end servers** so none gets overwhelmed. It boosts availability and performance, health-checks servers (routing around dead ones), and often terminates TLS.
-- **Sensors** — distributed collection points (agents, taps, log forwarders, NetFlow exporters) that gather telemetry from across the network and feed a SIEM or detection platform. More sensors = more visibility.
+- **Jump server** (also called a jump box or bastion host) — a **single, hardened gateway host** that admins log into *first*. Only from there can they reach sensitive internal systems. It funnels all admin access through one heavily watched door, instead of letting admins connect straight to every server.
+- **Proxy server** — a middleman that makes requests **on behalf of** someone.
+  - A **forward proxy** sits between internal users and the internet (filters and logs their browsing, hides internal IPs).
+  - A **reverse proxy** sits in front of your servers (takes requests from the internet and forwards them in — often adding TLS, caching, and filtering).
+- **IDS / IPS** — an **Intrusion Detection System** spots suspicious traffic and *alerts* (passive). An **Intrusion Prevention System** spots it *and blocks* it (active, inline). Both match traffic against **signatures** (known-bad patterns) and/or **anomaly** baselines (things that don't match normal behavior).
+- **Load balancer** — spreads incoming connections across **multiple back-end servers** so no single one gets overwhelmed. It boosts availability and performance, health-checks servers (routing around dead ones), and often terminates TLS.
+- **Sensors** — collection points spread across the network (agents, taps, log forwarders, NetFlow exporters) that gather data and feed a SIEM or detection platform. More sensors = more visibility.
 
 Here's the same set summarized by *how* each one behaves. Scan the "Active/Passive" and "Inline/Tap" columns and you'll see the pattern from the last section repeat.
 
@@ -101,7 +129,7 @@ Here's the same set summarized by *how* each one behaves. Scan the "Active/Passi
 | Load balancer | Active | Inline | Distribute load, health checks |
 | Sensor | Passive | Tap/monitor | Collect telemetry for analysis |
 
-The thing to remember: the passive/tap devices *watch*, the active/inline devices *act*.
+> 🔑 **The one thing to remember:** the passive/tap devices *watch*; the active/inline devices *act*.
 
 ```mermaid
 mindmap
@@ -124,12 +152,17 @@ mindmap
 
 > 📺 **Watch this topic —** [Port Security (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/port-security-sy0-701/)
 
-**Port security** controls *which devices may use a physical or wireless network port at all* — before they get an IP address or reach any zone. It's the bouncer at the door checking IDs before anyone steps inside.
+**Port security** controls *which devices may use a physical or wireless network port at all* — before they even get an IP address or reach any zone. It's the bouncer at the door checking IDs before anyone steps inside.
 
-- **IEEE 802.1X** — the standard for **port-based Network Access Control (NAC)**. When a device plugs into a switch port (or joins Wi-Fi), the port stays "closed" — only authentication traffic allowed — until the device proves who it is. Three roles: the **supplicant** (the device asking in), the **authenticator** (the switch or access point acting as gatekeeper), and the **authentication server** (usually a RADIUS server that makes the yes/no call).
+- **IEEE 802.1X** — the standard for **port-based Network Access Control (NAC)**. When a device plugs into a switch port (or joins Wi-Fi), the port stays "closed" — only authentication traffic is allowed — until the device proves who it is. There are three roles:
+  - the **supplicant** (the device asking to get in),
+  - the **authenticator** (the switch or access point acting as the gatekeeper), and
+  - the **authentication server** (usually a RADIUS server that makes the yes/no call).
 - **EAP (Extensible Authentication Protocol)** — the *framework* 802.1X uses to carry the authentication conversation. It's "extensible" because it comes in many flavors: **EAP-TLS** (both sides present certificates — strongest), **PEAP** (protects a password inside a TLS tunnel), **EAP-TTLS**, and others.
 
-The one-line way to remember it: 802.1X is *how we lock the port*; EAP is the *language spoken to unlock it*. This sequence shows the conversation.
+> 🔑 **In simple terms:** 802.1X is *how we lock the port*; EAP is the *language spoken to unlock it*.
+
+This sequence shows the conversation from plug-in to opened port.
 
 ```mermaid
 sequenceDiagram
@@ -148,15 +181,15 @@ sequenceDiagram
 
 > 📺 **Watch this topic —** [Firewall Types (Professor Messer 3.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/firewall-types-sy0-701/)
 
-A **firewall** filters traffic between zones based on rules. The types differ by *how deeply* they inspect and *what* they combine. The simplest ones read the envelope; the fancier ones open the letter and read the contents.
+A **firewall** filters traffic between zones based on rules. The types differ by *how deeply* they look and *what* they combine. The simplest ones just read the envelope; the fancier ones open the letter and read what's inside.
 
-- **Layer 4 firewall** — filters at the **transport layer**: source/destination IP, port, protocol (TCP/UDP). Fast and simple, but blind to the *content* of the traffic. A traditional stateful firewall lives here.
-- **Layer 7 firewall** — inspects the **application layer**. It understands HTTP, DNS, SQL, and so on, so it can allow "web browsing" while blocking a specific malicious request *inside* that web traffic.
-- **NGFW (Next-Generation Firewall)** — a Layer 7-capable firewall that adds **deep packet inspection, application awareness, integrated IPS, identity/user awareness, and threat intelligence**. It decides by *application and user*, not just port.
-- **WAF (Web Application Firewall)** — a specialized Layer 7 firewall protecting **web applications specifically**, filtering HTTP/HTTPS to stop attacks like SQL injection and cross-site scripting (XSS). Often deployed as a reverse proxy in front of web servers.
-- **UTM (Unified Threat Management)** — an **all-in-one appliance** bundling firewall, IPS, antivirus, web/content filtering, VPN, and sometimes spam filtering in one box. Convenient for smaller orgs; the trade-off is that turning everything on can hurt performance and create one big single point of failure.
+- **Layer 4 firewall** — filters at the **transport layer**: source/destination IP, port, and protocol (TCP/UDP). Fast and simple, but blind to the *content* of the traffic. A traditional stateful firewall lives here.
+- **Layer 7 firewall** — inspects the **application layer**. It understands HTTP, DNS, SQL, and so on, so it can allow "web browsing" while blocking one specific malicious request *inside* that web traffic.
+- **NGFW (Next-Generation Firewall)** — a Layer 7-capable firewall that also adds **deep packet inspection, application awareness, a built-in IPS, identity/user awareness, and threat intelligence**. It decides by *application and user*, not just by port.
+- **WAF (Web Application Firewall)** — a specialized Layer 7 firewall that protects **web applications specifically**, filtering HTTP/HTTPS to stop attacks like SQL injection and cross-site scripting (XSS). Often deployed as a reverse proxy in front of web servers.
+- **UTM (Unified Threat Management)** — an **all-in-one appliance** bundling firewall, IPS, antivirus, web/content filtering, VPN, and sometimes spam filtering in one box. Handy for smaller orgs; the trade-off is that turning everything on can slow it down and create one big single point of failure.
 
-The table below lines them up. In short: reach for Layer 4 when you just need fast IP/port rules, and Layer 7 / NGFW / WAF when you need to understand what the traffic is actually *doing*.
+The table lines them up. In short: reach for **Layer 4** when you just need fast IP/port rules, and **Layer 7 / NGFW / WAF** when you need to understand what the traffic is actually *doing*.
 
 | Firewall | Inspects | Key strength | Watch out for |
 |----------|----------|--------------|---------------|
@@ -172,13 +205,15 @@ The table below lines them up. In short: reach for Layer 4 when you just need fa
 
 This is how people and sites connect *safely* across untrusted networks. Think of it as building a private, armored hallway through a public street.
 
-- **VPN (Virtual Private Network)** — an **encrypted tunnel** across an untrusted network (usually the internet), so remote traffic is protected as if it were on the internal LAN. A **remote-access VPN** connects one user's device to the corporate network; a **site-to-site VPN** links two whole offices.
-- **Remote access** — the general ability to reach internal resources from outside. It includes VPNs plus secure admin protocols like SSH and RDP, which should be reached *through a jump server*, never exposed directly.
-- **Tunneling: TLS vs IPSec** — the two dominant ways to encrypt a tunnel. **TLS** (Transport Layer Security) works at the application/transport layer; TLS/SSL VPNs run over HTTPS (port 443), so they slip through firewalls easily and often need only a browser. **IPSec** (Internet Protocol Security) works at the network layer and secures *all* IP traffic; it uses **AH** (Authentication Header — integrity/authentication) and **ESP** (Encapsulating Security Payload — encryption), in either **transport mode** (payload only) or **tunnel mode** (the whole packet — standard for site-to-site).
-- **SD-WAN (Software-Defined Wide Area Network)** — uses software to route traffic smartly across multiple links (broadband, LTE, MPLS) between sites, picking the best path per application. It cuts cost versus expensive dedicated lines and centralizes policy.
-- **SASE (Secure Access Service Edge)** — a **cloud-delivered** model that *merges* networking (SD-WAN) with security services (secure web gateway, CASB, firewall-as-a-service, zero-trust access) into one cloud edge. Users connect to the nearest cloud point-of-presence, get inspected and policy-checked there, then reach apps. Ideal for a remote-first workforce and cloud apps, where hauling everything back to a central data center makes no sense.
+- **VPN (Virtual Private Network)** — an **encrypted tunnel** across an untrusted network (usually the internet), so remote traffic is protected as if it were sitting on the internal LAN. A **remote-access VPN** connects one user's device to the corporate network; a **site-to-site VPN** links two whole offices together.
+- **Remote access** — the general ability to reach internal resources from outside. It includes VPNs plus secure admin protocols like SSH and RDP — which should be reached *through a jump server*, never exposed directly.
+- **Tunneling: TLS vs IPSec** — the two main ways to encrypt a tunnel.
+  - **TLS** (Transport Layer Security) works at the application/transport layer. TLS/SSL VPNs run over HTTPS (port 443), so they slip through firewalls easily and often need only a browser.
+  - **IPSec** (Internet Protocol Security) works at the network layer and secures *all* IP traffic. It uses **AH** (Authentication Header — integrity and authentication) and **ESP** (Encapsulating Security Payload — encryption), in either **transport mode** (protects the payload only) or **tunnel mode** (protects the whole packet — the standard for site-to-site).
+- **SD-WAN (Software-Defined Wide Area Network)** — uses software to route traffic smartly across multiple links (broadband, LTE, MPLS) between sites, picking the best path for each application. It costs less than expensive dedicated lines and centralizes policy.
+- **SASE (Secure Access Service Edge)** — a **cloud-delivered** model that *merges* networking (SD-WAN) with security services (secure web gateway, CASB, firewall-as-a-service, zero-trust access) into one cloud edge. Users connect to the nearest cloud point-of-presence, get inspected and policy-checked there, then reach their apps. Ideal for a remote-first workforce and cloud apps, where dragging everything back to a central data center makes no sense.
 
-The quick decision guide: pick TLS for individual users, IPSec for whole-site links, SD-WAN to knit many branches together cheaply, and SASE when your people and apps have both moved to the cloud.
+> 🔑 **In simple terms:** pick TLS for individual users, IPSec for whole-site links, SD-WAN to knit many branches together cheaply, and SASE when your people *and* your apps have both moved to the cloud.
 
 | Term | Layer / delivery | Best for |
 |------|------------------|----------|
@@ -191,14 +226,14 @@ The quick decision guide: pick TLS for individual users, IPSec for whole-site li
 
 ## 3. How It Works (Step by Step) ⚙️
 
-Let's trace two real journeys at once: **an internet user visits your public web app, and an employee at home reaches an internal database.** Watch how zones, appliances, and tunnels cooperate — each step hands off to the next like a relay.
+Let's trace two journeys at once: **an internet user visits your public web app, and an employee at home reaches an internal database.** Watch how zones, appliances, and tunnels cooperate — each step hands off to the next like a relay.
 
-1. **Public user hits the edge.** A request from the internet arrives at your **edge firewall** (NGFW), which allows only ports 80/443 toward the DMZ and drops everything else.
+1. **Public user hits the edge.** A request from the internet arrives at your **edge firewall** (an NGFW), which allows only ports 80/443 toward the DMZ and drops everything else.
 2. **Reverse proxy / WAF inspects it.** In the **screened subnet (DMZ)**, a reverse proxy with a **WAF** terminates TLS and scans the HTTP request for SQL injection or XSS. Clean requests continue; malicious ones die here.
 3. **Load balancer distributes it.** The request reaches a **load balancer**, which health-checks the web servers and forwards to a healthy one.
 4. **DMZ-to-internal is tightly controlled.** The web server needs data, so it makes a *narrow* connection through the **internal firewall** to the database — only the exact port/host allowed. The database is **never** directly reachable from the internet.
-5. **Sensors watch quietly.** Along the way, a **tap/IDS + sensors** copy traffic to a SIEM. If they spot an attack pattern they alert — and an inline **IPS** at the edge could actively drop it.
-6. **The remote employee tunnels in.** Meanwhile a home-based admin starts a **TLS or IPSec VPN**, authenticates, and lands in a controlled segment. To touch a server they connect to the **jump server** first; from there, fully audited, they reach internal hosts.
+5. **Sensors watch quietly.** Along the way, a **tap/IDS + sensors** copy traffic to a SIEM. If they spot an attack pattern, they alert — and an inline **IPS** at the edge could actively drop it.
+6. **The remote employee tunnels in.** Meanwhile a home-based admin starts a **TLS or IPSec VPN**, authenticates, and lands in a controlled segment. To touch a server, they connect to the **jump server** first; from there, fully audited, they reach internal hosts.
 7. **Port security gates the office.** When that admin later plugs a laptop into an office jack, **802.1X** holds the port closed until **EAP** authenticates the device against the RADIUS server — only then does the port join the internal zone.
 
 ```mermaid
@@ -224,17 +259,17 @@ flowchart LR
     IDS["IDS / Sensors (tap)"] -. "mirrored copy" .-> FW1
 ```
 
-> 🔑 **Key idea:** Notice the *layers*. Nothing reaches the database without crossing at least two firewalls, and admin access is funneled through the jump server. That is **defense in depth** expressed as architecture.
+> 🔑 **Key idea:** Notice the *layers*. Nothing reaches the database without crossing at least two firewalls, and admin access is funneled through the jump server. That's **defense in depth** expressed as architecture.
 
 ---
 
 ## 4. Real-World Examples 🌍
 
-**Example 1 — The flat-network ransomware spread.** Many ransomware incidents (the 2017 *WannaCry* and *NotPetya* outbreaks, for instance) did catastrophic damage because victim networks were **flat** — no internal segmentation. Once one machine was infected, the malware moved laterally to thousands of others with nothing in the way. Organizations that had segmented into zones with internal firewalls contained the blast to a single segment. This is the number-one lesson of infrastructure security: **segment so a breach in one zone can't become a breach of everything.**
+**Example 1 — The flat-network ransomware spread.** Many ransomware incidents (the 2017 *WannaCry* and *NotPetya* outbreaks, for example) did catastrophic damage because victim networks were **flat** — no internal segmentation. Once one machine was infected, the malware moved sideways to thousands of others with nothing in the way. Organizations that had segmented into zones with internal firewalls kept the damage to a single segment. This is the number-one lesson of infrastructure security: **segment so a breach in one zone can't become a breach of everything.**
 
-**Example 2 — Exposed management/RDP.** A recurring breach pattern is an admin protocol (RDP on 3389, or a database port) left reachable from the internet. Attackers scan for these constantly, brute-force or exploit them, and walk straight in. The architectural fix is exactly this module's playbook: put those services in a protected zone, expose **nothing** administrative to the internet, and require admins to come through a **VPN + jump server**.
+**Example 2 — Exposed management/RDP.** A recurring breach pattern is an admin protocol (RDP on port 3389, or a database port) left reachable from the internet. Attackers scan for these constantly, brute-force or exploit them, and walk straight in. The architectural fix is exactly this module's playbook: put those services in a protected zone, expose **nothing** administrative to the internet, and require admins to come in through a **VPN + jump server**.
 
-**Example 3 — Shift to SASE for remote work.** After 2020, many enterprises found the classic "everyone VPNs back to headquarters" model buckling. Routing a remote worker's Microsoft 365 traffic back to a central data center just to send it out to the cloud again was slow and costly — the "trombone" effect. They adopted **SASE**: users connect to a nearby cloud security edge that inspects traffic and applies zero-trust policy, then routes directly to the cloud app. Same security posture, far better performance, no data-center bottleneck.
+**Example 3 — Shift to SASE for remote work.** After 2020, many enterprises found the classic "everyone VPNs back to headquarters" model buckling. Routing a remote worker's Microsoft 365 traffic all the way back to a central data center, just to send it right back out to the cloud, was slow and costly — the "trombone" effect. They adopted **SASE**: users connect to a nearby cloud security edge that inspects traffic and applies zero-trust policy, then routes directly to the cloud app. Same security, far better performance, no data-center bottleneck.
 
 ---
 
@@ -256,7 +291,7 @@ The `-P INPUT DROP` line is the important one: it's a **fail-closed default** �
 # Run passively on a mirrored/tap interface (IDS mode) using the ET Open ruleset
 suricata -c /etc/suricata/suricata.yaml -i eth0
 ```
-On `eth0` receiving a SPAN/tap copy it only alerts; placed inline with the `-q` NFQUEUE option it can drop.
+On `eth0` receiving a SPAN/tap copy, it only alerts; placed inline with the `-q` NFQUEUE option, it can drop.
 
 **hostapd / FreeRADIUS (802.1X + EAP)** — enforce port-based NAC on Wi-Fi/switch ports.
 ```ini
@@ -282,7 +317,7 @@ wg show          # verify the tunnel: peers, last handshake, transfer counts
 # Confirm ONLY 443 is open on the DMZ web host from the outside
 nmap -Pn -p 1-1000 203.0.113.20
 ```
-If anything beyond your intended ports shows `open`, your attack surface is larger than your design says.
+If anything beyond your intended ports shows `open`, your attack surface is bigger than your design says.
 
 ---
 
@@ -290,7 +325,7 @@ If anything beyond your intended ports shows `open`, your attack surface is larg
 
 > 🔒 **Scope:** Do this entirely in an isolated lab (VirtualBox/VMware or a cloud VPC you own). Never scan or reconfigure networks you don't control.
 
-**Level-2 challenge — build and validate a three-zone network.** Chain the steps, adapt IPs to your lab, and finish with the validation step. The diagram shows the shape you're aiming for.
+**Level-2 challenge — build and validate a three-zone network.** Follow the steps, adapt the IPs to your lab, and finish with the validation step. The diagram shows the shape you're aiming for.
 
 ```mermaid
 flowchart LR
@@ -301,19 +336,19 @@ flowchart LR
     IDSs["Suricata IDS<br/>(DMZ mirror)"] -. "watches" .-> DMZv
 ```
 
-1. **Create three segments.** In your hypervisor/VPC make three networks: `untrusted` (simulated internet), `dmz` (192.168.10.0/24), and `internal` (192.168.20.0/24).
-2. **Place a firewall/router VM** (pfSense or a Linux box with `nftables`) with an interface in each segment. This is your zone chokepoint.
-3. **Deploy a web server** in the DMZ and a **database** in internal. Create the intended path only: internet → 443 → web server; web server → 3306 → database.
-4. **Write fail-closed rules:** default-deny everywhere, then explicitly allow (a) internet→DMZ:443, (b) DMZ-web→internal-DB:3306, and **nothing** internet→internal.
-5. **Stand up an IDS** (Suricata) on a mirror of the DMZ interface and generate a test alert (e.g., request a URL matching a known ET rule).
-6. **Add a jump server** in internal and configure the firewall so admin SSH to the database is allowed **only** from the jump server's IP.
+1. **Create three segments.** In your hypervisor/VPC, make three networks: `untrusted` (simulated internet), `dmz` (192.168.10.0/24), and `internal` (192.168.20.0/24).
+2. **Place a firewall/router VM** (pfSense or a Linux box with `nftables`) with one interface in each segment. This is your zone chokepoint.
+3. **Deploy a web server** in the DMZ and a **database** in internal. Create only the intended path: internet → 443 → web server; web server → 3306 → database.
+4. **Write fail-closed rules:** default-deny everywhere, then explicitly allow only (a) internet→DMZ:443, (b) DMZ-web→internal-DB:3306, and **nothing** internet→internal.
+5. **Stand up an IDS** (Suricata) on a mirror of the DMZ interface and generate a test alert (for example, request a URL that matches a known ET rule).
+6. **Add a jump server** in internal, and configure the firewall so admin SSH to the database is allowed **only** from the jump server's IP.
 7. **Validation step (the important part):**
    - From the "internet" segment, run `nmap -Pn 192.168.20.x` at the database. **Expected: all ports filtered/closed** — if the DB is reachable, your zoning failed.
-   - From the "internet" segment, `curl https://<dmz-web>` — **expected: success**.
+   - From the "internet" segment, run `curl https://<dmz-web>` — **expected: success**.
    - Confirm Suricata logged your test alert in `/var/log/suricata/fast.log`.
    - Try SSH to the DB from a non-jump internal host — **expected: blocked**; from the jump server — **expected: allowed**.
 
-**Solution check / interpretation:** If step 7 gives exactly those four results, you've correctly implemented segmentation, fail-closed defaults, detection, and jump-server-mediated admin access. If the DB answered the internet scan, re-check your default-deny rule ordering — an early `allow` can shadow a later `deny`.
+**Solution check / interpretation:** If step 7 gives exactly those four results, you've correctly implemented segmentation, fail-closed defaults, detection, and jump-server-mediated admin access. If the DB answered the internet scan, re-check your default-deny rule ordering — an early `allow` can hide (shadow) a later `deny`.
 
 ---
 
@@ -321,7 +356,7 @@ flowchart LR
 
 **Placement & zones**
 - ❌ Flat networks with no internal segmentation — one infection reaches everything. ✅ Segment by trust level and function; put an internal firewall between DMZ and internal.
-- ❌ Putting a database or admin interface in the DMZ. ✅ DMZ is for *public-facing* servers only; sensitive data stays deep in the internal zone.
+- ❌ Putting a database or admin interface in the DMZ. ✅ The DMZ is for *public-facing* servers only; sensitive data stays deep in the internal zone.
 - ✅ Give management interfaces their **own** isolated zone; never expose them to users or the internet.
 
 **Attack surface & connectivity**
@@ -329,17 +364,17 @@ flowchart LR
 - ❌ Exposing RDP/SSH/DB ports directly to the internet. ✅ Require VPN + jump server.
 
 **Failure modes & device attributes**
-- ❌ Assuming every device fails safely. ✅ Explicitly choose fail-open vs fail-closed per boundary based on availability-vs-confidentiality; test what happens when the box dies.
-- ❌ Expecting an **IDS** to *stop* an attack. ✅ IDS only alerts (passive); use an **IPS** (active/inline) if you need blocking.
+- ❌ Assuming every device fails safely. ✅ Explicitly choose fail-open vs fail-closed per boundary, based on availability-vs-confidentiality; test what happens when the box dies.
+- ❌ Expecting an **IDS** to *stop* an attack. ✅ An IDS only alerts (passive); use an **IPS** (active/inline) if you need blocking.
 
 **Firewalls & inspection**
 - ❌ Relying on a Layer-4 firewall to catch application attacks. ✅ Use a WAF/NGFW (Layer 7) for web-app and content threats.
-- ⚠️ UTM "everything in one box" is convenient but is a single point of failure and can bottleneck throughput — size it and plan redundancy.
+- ⚠️ UTM "everything in one box" is convenient but is a single point of failure and can bottleneck throughput — size it correctly and plan for redundancy.
 
 **Access & tunneling**
 - ❌ Split-tunnel VPNs that let malware-laden home traffic bypass inspection when it shouldn't. ✅ Decide split vs full tunnel deliberately.
-- ❌ Weak EAP methods (e.g., unprotected passwords). ✅ Prefer **EAP-TLS** (certificates) or PEAP; back 802.1X with RADIUS.
-- ✅ For remote-first orgs, evaluate **SASE/zero-trust** instead of backhauling all traffic to a central VPN concentrator.
+- ❌ Weak EAP methods (for example, unprotected passwords). ✅ Prefer **EAP-TLS** (certificates) or PEAP; back 802.1X with RADIUS.
+- ✅ For remote-first orgs, evaluate **SASE/zero-trust** instead of hauling all traffic back to a central VPN concentrator.
 
 ---
 
@@ -389,4 +424,4 @@ flowchart LR
 
 **Further reading:** CompTIA Security+ SY0-701 Objective 3.2; NIST SP 800-41 (Guidelines on Firewalls and Firewall Policy); NIST SP 800-207 (Zero Trust Architecture); IEEE 802.1X and RFC 3748 (EAP); RFC 4301 (IPSec architecture).
 
-> 📝 **Exam tip:** When a question describes a device that only *watches* or *alerts*, it's an **IDS / passive / tap**; if it *blocks* traffic in the path, it's an **IPS / active / inline** — this active-vs-passive, inline-vs-tap distinction is a favorite SY0-701 trap.
+> 📝 **Exam tip:** When a question describes a device that only *watches* or *alerts*, it's an **IDS / passive / tap**; if it *blocks* traffic in the path, it's an **IPS / active / inline**. This active-vs-passive, inline-vs-tap distinction is a favorite SY0-701 trap.
