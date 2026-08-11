@@ -19,19 +19,21 @@
 
 ## 1. In Plain English 🗣️
 
-Picture a fire in a building. Nobody stands around arguing over who to call. There's a plan. Alarms catch the smoke. People follow the marked exits. Firefighters contain the blaze. The mess gets cleaned up. And afterward, everyone asks the same two questions: *how did this start, and how do we stop it happening again?*
+Picture a fire in a building. Nobody argues over who to call. There's a plan. Alarms catch the smoke. People follow the marked exits. Firefighters put out the blaze. The mess gets cleaned up. Afterward, everyone asks two questions: *how did this start, and how do we stop it happening again?*
 
-That whole choreographed response is **incident response** — except the "fire" is a security event. It might be malware, a data breach, a hijacked account, or a ransomware outbreak. The building is your network, and the fire drill is a rehearsed playbook.
+That whole planned response is **incident response** (IR). The only difference is that the "fire" is a security problem — malware, a data breach, a hijacked account, or a ransomware outbreak. The building is your network. The fire drill is a rehearsed playbook.
 
-So what counts as a fire? An **incident** is any event that actually harms — or seriously threatens to harm — the confidentiality, integrity, or availability of your systems or data. Not every alert is an incident. A single blocked login is just an *event*, like one smoke detector chirping. When events add up to real damage or a real threat, you have an incident, and the response machine kicks in.
+So what counts as a fire? An **incident** is any event that actually harms — or seriously threatens to harm — your systems or data.
+
+> 🔑 **In simple terms:** an incident is real trouble. A single blocked login is just an *event*, like one smoke detector chirping. When events add up to real damage, you have an incident, and the response team springs into action.
 
 > 🖼️ *Suggested image: a fire-drill evacuation map next to a network diagram, showing the same "detect → contain → recover → review" arrows over both.*
 
-Here's the insight a beginner should hold onto: **the response is planned before anything goes wrong.** You do not want to be figuring out who has the authority to unplug a server *while* attackers are stealing data. Good IR is mostly preparation — think 80% before, 20% during. When the moment comes, the team calmly runs a rehearsed script instead of panicking.
+Here's the one idea to hold onto: **you plan the response before anything goes wrong.** You don't want to be figuring out who's allowed to unplug a server *while* attackers are stealing data. Good IR is mostly preparation — think 80% before, 20% during. When trouble hits, the team calmly runs a script it has practiced instead of panicking.
 
-> 🔑 **Key idea:** Incident response is a repeatable *lifecycle*, not a one-off scramble. The same 7 steps run for every incident, and the last step feeds improvements back into the first. Each incident makes the organization a little stronger.
+> 🔑 **Key idea:** IR is a repeatable *lifecycle* (a set of steps that runs the same way every time and then loops back to the start), not a one-off scramble. The same 7 steps run for every incident, and the last step feeds improvements back into the first. Each incident makes the organization a little stronger.
 
-Why care? Because breaches are a matter of "when," not "if." The companies that survive a breach with their reputation intact are almost never the ones that dodged every attack. They're the ones that detected fast, contained cleanly, and communicated honestly. That capability is what this module teaches.
+Why care? Because a breach is a matter of "when," not "if." The companies that survive one with their reputation intact aren't the ones that dodged every attack. They're the ones that detected fast, contained cleanly, and communicated honestly. That's what this module teaches.
 
 ---
 
@@ -41,39 +43,43 @@ Why care? Because breaches are a matter of "when," not "if." The companies that 
 
 > 📺 **Watch this topic —** [Incident Response (Professor Messer 4.8)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-response-sy0-701/)
 
-CompTIA teaches a **7-phase IR process**. Learn them in order. The exam loves to hand you a scenario and ask "which phase is this?" Think of it as the life of a house fire, from smoke detector to insurance review.
+CompTIA teaches a **7-phase IR process**. Learn them in order — the exam loves to give you a scenario and ask "which phase is this?" Think of it as the life of a house fire, from the first wisp of smoke to the insurance review.
+
+Here's each phase, what it's for, and an example:
 
 | # | Phase | Plain-English goal | Example activity |
 |---|-------|--------------------|------------------|
 | 1 | **Preparation** | Get ready *before* anything happens | Write the IR plan, build the team, buy tools, run training |
 | 2 | **Detection** | Notice something is wrong | SIEM alert fires, user reports a phishing email |
-| 3 | **Analysis** | Confirm it's real and understand its scope | Triage the alert, decide it's a true incident, assess impact |
-| 4 | **Containment** | Stop the bleeding — limit the spread | Isolate the infected host from the network |
-| 5 | **Eradication** | Remove the threat entirely | Delete malware, close the exploited vulnerability, reset creds |
-| 6 | **Recovery** | Return to normal, safely | Restore from clean backups, monitor for reinfection |
-| 7 | **Lessons Learned** | Improve so it doesn't recur | Post-incident review, update the plan and controls |
+| 3 | **Analysis** | Confirm it's real and understand how big it is | Triage the alert, decide it's a true incident, assess impact |
+| 4 | **Containment** | Stop the bleeding — limit the spread | Isolate the infected computer from the network |
+| 5 | **Eradication** | Remove the threat entirely | Delete malware, fix the hole that let it in, reset passwords |
+| 6 | **Recovery** | Return to normal, safely | Restore from clean backups, watch for the threat coming back |
+| 7 | **Lessons Learned** | Improve so it doesn't recur | Review what happened, update the plan and defenses |
 
-In other words, the first three phases are about *knowing* (get ready, spot it, understand it), the middle three are about *acting* (stop it, remove it, restore), and the last is about *learning*. The thing to remember: it loops. Lessons Learned pours straight back into Preparation.
+The one thing to remember: the first three phases are about *knowing* (get ready, spot it, understand it), the middle three are about *acting* (stop it, remove it, restore), and the last is about *learning*. And it loops — Lessons Learned pours straight back into Preparation.
 
-> 📝 **Exam tip:** Some texts (like the older NIST SP 800-61) group these into **4 phases** — Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity. CompTIA SY0-701 expands them to **7** by splitting the combined phases. Know both framings and how they map.
+> 📝 **Exam tip:** Older texts (like NIST SP 800-61) group these into **4 phases** — Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-Incident Activity. CompTIA SY0-701 expands them to **7** by splitting those combined phases apart. Know both framings and how they line up.
 
 Now walk through each phase a little more slowly.
 
-**Preparation** is everything you do in advance. Write the plan. Define roles (who is the incident commander? who talks to the press?). Stock a "jump kit" of forensic tools. Arrange communication channels — often *out-of-band*, meaning not on the possibly-compromised network. Train people. This phase never really stops; you're always improving readiness.
+**Preparation** is everything you do in advance. Write the plan. Decide who does what (Who's in charge during an incident? Who talks to the press?). Stock a **jump kit** (a ready-to-go bag of forensic tools). Set up ways to talk that don't rely on the possibly-hacked network — this is called **out-of-band** communication (using a separate channel, like personal phones, so attackers can't listen in). Train people. This phase never really stops; you're always getting more ready.
 
-**Detection** is how you become aware. Sources include SIEM correlation alerts, IDS/IPS, antivirus/EDR, log anomalies, threat intelligence, and — very commonly — a human reporting something odd.
+**Detection** is how you first find out. It might come from a SIEM alert, an IDS/IPS, antivirus/EDR, odd patterns in the logs, threat intelligence, or — very often — a person reporting something weird.
 
-**Analysis** (sometimes called *identification*) is triage. Is this a false positive or a genuine incident? What's the scope, the affected systems, the likely severity? You classify and prioritize here so the response is proportionate. A house fire and a burnt piece of toast get very different responses.
+**Analysis** (sometimes called *identification*) is triage (sorting to decide what's urgent). Is this a false alarm or a real incident? Which systems are hit? How bad is it? You classify and rank it here so the response fits the problem. A house fire and a burnt slice of toast get very different reactions.
 
-**Containment** stops the damage from spreading. It comes in two flavors. **Short-term containment** is the quick isolation — pull the network cable, block an IP. **Long-term containment** is a temporary fix that lets the business keep running while you plan full eradication.
+**Containment** stops the damage from spreading. It comes in two flavors:
+- **Short-term containment** is the quick isolation — pull the network cable, block an IP address.
+- **Long-term containment** is a temporary patch that keeps the business running while you plan the full cleanup.
 
-**Eradication** removes the root of the problem. Wipe the malware. Patch the exploited flaw. Disable compromised accounts. Rebuild systems from known-good images.
+**Eradication** removes the root of the problem. Wipe the malware. Patch the flaw that got exploited. Disable hacked accounts. Rebuild systems from a clean image.
 
-**Recovery** carefully returns systems to production, validates they're clean, and watches closely in case the attacker comes back.
+**Recovery** carefully puts systems back into service, checks they're clean, and watches closely in case the attacker returns.
 
-**Lessons Learned** is the retrospective. It's a blameless review that answers *what happened, how well did we respond, and what do we change?* Its output loops back into Preparation.
+**Lessons Learned** is the look-back. It's a **blameless** review (no finger-pointing) that answers: *what happened, how well did we respond, and what do we change?* Its output loops back into Preparation.
 
-This whole taxonomy — the phases plus the supporting practices that surround them — fits together like this:
+This whole picture — the 7 phases plus the supporting practices around them — fits together like this:
 
 ```mermaid
 mindmap
@@ -108,49 +114,57 @@ mindmap
 
 ### Training
 
-Plans are worthless if people don't know them. A fire escape map means nothing if no one has walked the route. **IR training** ensures responders understand their roles, the tools, and the playbooks. It ranges from onboarding new team members to specialized courses (forensics, malware analysis) all the way to organization-wide **security awareness training** so ordinary employees can *report* incidents quickly. That human report is often the fastest detection channel there is.
+Plans are worthless if nobody knows them. A fire-escape map means nothing if no one has walked the route. **IR training** makes sure responders know their roles, their tools, and their playbooks. It ranges from onboarding new team members, to specialized courses (forensics, malware analysis), all the way to company-wide **security awareness training** so ordinary employees can *report* incidents quickly. That human report is often the fastest way an incident gets caught.
 
 ### Testing
 
 > 📺 **Watch this topic —** [Incident Planning (Professor Messer 4.8)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/incident-planning-sy0-701/)
 
-You test the plan *before* a real incident, because a plan that's never rehearsed always has hidden gaps. There are two main testing methods.
+You test the plan *before* a real incident, because a plan that's never rehearsed always has hidden gaps. This table shows the two main ways to test it:
 
 | Method | What it is | Disruption | Realism |
 |--------|-----------|-----------|---------|
-| **Tabletop exercise** | Discussion-based; the team walks through a hypothetical scenario "on paper" around a table | Very low | Moderate — no real systems touched |
-| **Simulation** | Hands-on; an actual (safe) event is injected — e.g. a fake phishing campaign or a red-team exercise | Higher | High — tests real reactions and tools |
+| **Tabletop exercise** | Talk-through only; the team walks a made-up scenario "on paper" around a table | Very low | Moderate — no real systems touched |
+| **Simulation** | Hands-on; a real (but safe) event is set off — e.g. a fake phishing campaign or a red-team drill | Higher | High — tests real reactions and tools |
 
-The trade-off is realism versus cost and risk. A tabletop is a fire drill you talk through in a meeting room. A simulation is a fire drill where the alarm actually goes off.
+The trade-off is realism versus cost and risk. A **tabletop** is a fire drill you talk through in a meeting room. A **simulation** is a fire drill where the alarm actually goes off.
 
-> 💡 **Tip:** A **tabletop** is cheap, safe, and great for validating roles and communication. A **simulation** (or full functional drill) is more expensive but reveals whether tools and muscle memory actually work under pressure. Mature programs use both.
+> 💡 **Tip:** A tabletop is cheap, safe, and great for checking roles and communication. A simulation (a full hands-on drill) costs more but shows whether the tools and the team's muscle memory really work under pressure. Mature programs use both.
 
 ### Root Cause Analysis (RCA)
 
-**RCA** is the disciplined hunt for the *underlying* reason an incident happened — not just the surface symptom. If ransomware got in, the symptom is "encrypted files." The root cause might be "an unpatched VPN appliance." Fix the symptom and it recurs. Fix the root cause and it's gone. Common techniques include the **5 Whys** (keep asking "why?" until you reach the origin) and fishbone/Ishikawa diagrams. RCA usually happens during Lessons Learned.
+**RCA** is the disciplined hunt for the *underlying* reason an incident happened — not just what you saw on the surface.
+
+> 🔑 **In simple terms:** don't just mop the floor, find the leaking pipe. If ransomware got in, the symptom is "encrypted files." The root cause might be "an unpatched VPN box." Fix only the symptom and it comes back. Fix the root cause and it's gone.
+
+Common techniques include the **5 Whys** (keep asking "why?" until you reach the origin) and fishbone/Ishikawa diagrams (a chart that fans out possible causes). RCA usually happens during Lessons Learned.
 
 ### Threat Hunting
 
-**Threat hunting** is *proactive*. Instead of waiting for an alert (reactive), hunters assume an attacker may already be inside and go looking. They form a hypothesis — "if an attacker were here, I'd see X" — then query logs and endpoints to prove or disprove it. It leans on **threat intelligence** and frameworks like **MITRE ATT&CK** to know which attacker behaviors to search for. Think of it as a security guard walking the halls at night instead of waiting for an alarm. Hunting often *feeds* detection: a successful hunt becomes a new automated alert rule.
+**Threat hunting** is *proactive* — you go looking for trouble instead of waiting for it. Normal detection is *reactive*: you wait for an alert. Hunters instead assume an attacker may already be inside and go searching. They form a hunch — "if an attacker were here, I'd see X" — then dig through logs and endpoints to prove or disprove it.
+
+Hunting leans on **threat intelligence** (up-to-date info on how attackers operate) and frameworks like **MITRE ATT&CK** to know which attacker behaviors to look for. Think of a night guard walking the halls instead of waiting for an alarm. A good hunt often *feeds* detection: what you find becomes a new automatic alert rule.
 
 ### Digital Forensics
 
 > 📺 **Watch this topic —** [Digital Forensics (Professor Messer 4.8)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/digital-forensics-sy0-701/)
 
-**Digital forensics** is the science of collecting, preserving, and analyzing digital evidence so it stays trustworthy — potentially for a court of law. Because evidence can be challenged, forensics is ruthlessly procedural. Treat every incident like a crime scene: don't touch anything without documenting it. Here are the key concepts.
+**Digital forensics** is the careful collection, preservation, and analysis of digital evidence so it stays trustworthy — possibly for a court of law. Because evidence can be challenged, forensics is strictly procedural. Treat every incident like a crime scene: don't touch anything without writing down what you did.
+
+Here are the key concepts:
 
 | Concept | Meaning |
 |---------|---------|
-| **Legal hold** | A formal instruction to *preserve* all relevant data (stop deletion/rotation) once litigation is anticipated |
-| **Chain of custody** | A documented, unbroken record of who handled evidence, when, and why — proves it wasn't tampered with |
+| **Legal hold** | A formal order to *preserve* all relevant data (stop deleting or overwriting it) once a lawsuit looks likely |
+| **Chain of custody** | A written, unbroken log of who handled the evidence, when, and why — proves it wasn't tampered with |
 | **Acquisition** | Making a forensic *copy* of the evidence (a bit-for-bit image), following **order of volatility** |
-| **Preservation** | Protecting the original evidence in an unaltered state (write-blockers, secure storage, hashing) |
-| **Reporting** | Documenting findings, methods, and conclusions clearly and defensibly |
-| **E-discovery** | The legal process of identifying, collecting, and producing electronic data for a lawsuit or investigation |
+| **Preservation** | Keeping the original evidence unchanged (write-blockers, secure storage, hashing) |
+| **Reporting** | Writing up findings, methods, and conclusions clearly and defensibly |
+| **E-discovery** | The legal process of finding, collecting, and handing over electronic data for a lawsuit or investigation |
 
-The common thread across all six: prove nothing changed. Every hash, every signature, every logged handoff exists so a lawyer can't argue the evidence was tampered with.
+The thread running through all six: **prove nothing changed.** Every hash, signature, and logged handoff exists so a lawyer can't argue the evidence was tampered with.
 
-> 🔑 **Key idea:** **Order of volatility** says collect the most fleeting evidence first. CPU registers/cache → RAM (memory) → network state → disk → logs/archives → physical backups. RAM vanishes on power-off, so you image it *before* pulling the plug.
+> 🔑 **In simple terms: order of volatility** means collect the evidence that disappears fastest *first*. The order is: CPU registers/cache → RAM (memory) → network state → disk → logs/archives → physical backups. RAM vanishes the instant you cut power, so you copy it *before* pulling the plug.
 
 ```mermaid
 flowchart LR
@@ -165,23 +179,23 @@ flowchart LR
     classDef dur fill:#cce5ff,stroke:#06c
 ```
 
-Read that diagram left to right: most fleeting on the left (red), most durable on the right (blue). Collect in that order.
+Read the diagram left to right: most fleeting on the left (red), most durable on the right (blue). Collect in that order.
 
 ---
 
 ## 3. How It Works (Step by Step) ⚙️
 
-Let's walk a real flow: a user clicks a phishing link and their workstation gets infected.
+Let's walk a real flow: a user clicks a phishing link and their computer gets infected.
 
-1. **Preparation** (already done): the org has an IR plan, a trained CSIRT, EDR on every endpoint, and out-of-band Slack/phone contacts.
-2. **Detection**: the EDR flags a suspicious process spawning from a browser; a SIEM alert fires. The user *also* emails the help desk saying their machine is "acting weird."
-3. **Analysis**: an analyst triages the alert, confirms it's real malware (not a false positive), identifies the affected host, and rates it *high severity* because it's beaconing to an external IP. The incident is declared.
-4. **Containment**: the analyst isolates the host via EDR (network-quarantine it) so the malware can't spread laterally or exfiltrate data — but the machine stays *on* to preserve volatile memory for forensics.
-5. **Eradication**: memory is imaged for forensics, then the host is wiped and rebuilt from a golden image; the malicious sender is blocked; the phishing email is purged from all mailboxes.
-6. **Recovery**: the rebuilt machine is restored to the network, the user's password is reset, and monitoring is tightened for 30 days to catch any reinfection.
+1. **Preparation** (already done): the org has an IR plan, a trained CSIRT (the response team), EDR on every computer, and out-of-band Slack/phone contacts.
+2. **Detection**: the EDR flags a suspicious program launching from the browser, and a SIEM alert fires. The user *also* emails the help desk saying their machine is "acting weird."
+3. **Analysis**: an analyst triages the alert, confirms it's real malware (not a false alarm), finds the affected machine, and rates it *high severity* because it's phoning home to an external IP. The incident is declared.
+4. **Containment**: the analyst isolates the machine using EDR (network-quarantines it) so the malware can't spread or steal data — but leaves it *powered on* to preserve the RAM for forensics.
+5. **Eradication**: the RAM is copied for forensics, then the machine is wiped and rebuilt from a clean "golden image"; the malicious sender is blocked; the phishing email is deleted from all mailboxes.
+6. **Recovery**: the rebuilt machine goes back on the network, the user's password is reset, and monitoring is tightened for 30 days to catch any reinfection.
 7. **Lessons Learned**: a blameless review runs RCA (root cause: no email-attachment sandboxing + gaps in awareness training), updates the plan, and adds a new detection rule. That improvement flows back into Preparation.
 
-Here is that same lifecycle as a diagram. Notice the two loops.
+Here's that same lifecycle as a diagram. Notice the two loops.
 
 ```mermaid
 flowchart TD
@@ -195,9 +209,9 @@ flowchart TD
     A -. "false positive" .-> D
 ```
 
-The first loop matters most: **Lessons Learned feeds back into Preparation**, so the program improves after every incident. The second is a safety valve: if Analysis decides it's a **false positive**, you drop back to normal monitoring instead of escalating.
+The first loop is the important one: **Lessons Learned feeds back into Preparation**, so the program gets better after every incident. The second loop is a safety valve: if Analysis decides it was a **false positive** (a false alarm), you drop back to normal monitoring instead of escalating.
 
-To see how the phases play out as an *exchange* between the attacker and the defenders, here's the same phishing incident as a back-and-forth over time.
+To see how the phases play out as a *back-and-forth* between the attacker and the defenders, here's the same phishing incident over time:
 
 ```mermaid
 sequenceDiagram
@@ -217,84 +231,84 @@ sequenceDiagram
     IR->>IR: Blameless review + RCA (Lessons Learned)
 ```
 
-The exchange makes the timing obvious: the attacker moves first, detection is the moment the defenders catch up, and everything after containment is the defenders taking back control.
+The timing becomes obvious: the attacker moves first, detection is the moment the defenders catch up, and everything after containment is the defenders taking back control.
 
 ---
 
 ## 4. Real-World Examples 🌍
 
-**Ransomware at a hospital (realistic composite).** A nurse opens a malicious invoice attachment. Within minutes, files begin encrypting. *Detection*: EDR and file-integrity monitoring alert. *Analysis*: confirmed ransomware, spreading via SMB. *Containment*: the affected VLAN is severed from the rest of the network and backups are taken offline so they can't be encrypted too. *Eradication*: infected machines are wiped. *Recovery*: systems restored from the offline backups — this is exactly why offline, tested backups matter. *Lessons Learned*: RCA finds macros weren't disabled and the awareness training was stale. Both get fixed.
+**Ransomware at a hospital (realistic composite).** A nurse opens a malicious invoice attachment. Within minutes, files start encrypting. *Detection*: EDR and file-integrity monitoring alert. *Analysis*: confirmed ransomware, spreading via SMB (a file-sharing protocol). *Containment*: the affected network segment (VLAN) is cut off from the rest, and backups are taken offline so they can't be encrypted too. *Eradication*: infected machines are wiped. *Recovery*: systems restored from the offline backups — exactly why offline, tested backups matter. *Lessons Learned*: RCA finds that macros weren't disabled and awareness training was stale. Both get fixed.
 
-**The Equifax breach (2017).** Attackers exploited an unpatched Apache Struts vulnerability, exposing roughly 147 million people's data. The failure was largely in **Preparation** (patch management) and **Detection** (an expired certificate blinded a monitoring device for months, delaying detection). It's a textbook example of how weak early phases make later phases far harder — and how RCA points to systemic fixes (patch governance, monitoring hygiene) rather than blaming one engineer.
+**The Equifax breach (2017).** Attackers exploited an unpatched Apache Struts vulnerability, exposing roughly 147 million people's data. The failures were mostly in **Preparation** (patch management) and **Detection** (an expired certificate blinded a monitoring device for months, delaying discovery). It's a textbook case of how weak early phases make later phases much harder — and how RCA points to systemic fixes (patch governance, monitoring hygiene) instead of blaming one engineer.
 
-**Insider data theft with forensics.** An employee is suspected of copying customer lists before resigning. Legal issues a **legal hold**. Forensics **acquires** a bit-for-bit image of the laptop with a write-blocker, hashes it to prove integrity, maintains a **chain of custody** form for every handoff, and produces a **report** for HR/legal. Because procedure was airtight, the evidence holds up.
+**Insider data theft with forensics.** An employee is suspected of copying customer lists before resigning. Legal issues a **legal hold**. Forensics **acquires** a bit-for-bit image of the laptop with a write-blocker, hashes it to prove integrity, keeps a **chain of custody** form for every handoff, and writes a **report** for HR/legal. Because the procedure was airtight, the evidence holds up.
 
-> 💡 **Tip:** Notice how the same phases appear in every story, just with different details. That's the point of a lifecycle — one mental model fits ransomware, breaches, and insider theft alike.
+> 💡 **Tip:** Notice how the same phases show up in every story, just with different details. That's the whole point of a lifecycle — one mental model fits ransomware, breaches, and insider theft alike.
 
 ---
 
 ## 5. Tools of the Trade 🧰
 
-> ⚠️ **Scope note:** All commands below are for **authorized responders on systems you own or are permitted to investigate** — in a lab or under an approved IR engagement only.
+> ⚠️ **Scope note:** Every command below is for **authorized responders on systems you own or are permitted to investigate** — in a lab, or under an approved IR engagement only.
 
-**SIEM (e.g., Splunk, Elastic, Microsoft Sentinel)** — aggregates and correlates logs to *detect* and support *analysis*. Think of it as the building's central alarm panel: every sensor reports here. Example Splunk search to spot beaconing:
+**SIEM (e.g., Splunk, Elastic, Microsoft Sentinel)** — gathers and connects logs to help you *detect* and *analyze*. Think of it as the building's central alarm panel: every sensor reports here. Example Splunk search to spot a machine "phoning home" (beaconing):
 ```spl
 index=firewall dest_ip=203.0.113.10 | stats count by src_ip _time
 | where count > 100
 ```
-This finds internal hosts talking to a known-bad IP more than 100 times — a beaconing indicator.
+This finds internal machines talking to a known-bad IP more than 100 times — a sign of beaconing.
 
-**EDR/XDR (e.g., CrowdStrike, Microsoft Defender for Endpoint)** — detects malicious behavior on endpoints and enables one-click *network isolation* for containment. This is the button that "quarantines" a machine without powering it off.
+**EDR/XDR (e.g., CrowdStrike, Microsoft Defender for Endpoint)** — spots bad behavior on individual computers and lets you *isolate* one from the network with a single click, for containment. It's the button that "quarantines" a machine without turning it off.
 
-**Memory acquisition — Volatility + a capture tool.** Analyze a RAM image, respecting order of volatility (capture memory *before* powering down):
+**Memory capture — Volatility + a capture tool.** Analyze a copy of RAM, respecting order of volatility (grab memory *before* powering down):
 ```bash
 # Identify the OS profile of a captured memory image, then list running processes
 volatility -f memory.raw imageinfo
 volatility -f memory.raw --profile=Win10x64 pslist
 ```
-`pslist` reveals processes that were running in memory — including malware that never touched disk.
+`pslist` reveals the programs that were running in memory — including malware that never wrote itself to disk.
 
-**Disk imaging — `dd` with a write-blocker.** Create a bit-for-bit forensic copy and hash it to prove integrity:
+**Disk imaging — `dd` with a write-blocker.** Make a bit-for-bit forensic copy and hash it to prove it's identical:
 ```bash
 # Bit-for-bit image of a source disk to an image file
 sudo dd if=/dev/sda of=/evidence/case42.img bs=4M conv=noerror,sync
 # Hash both original and copy — they MUST match to prove nothing changed
 sha256sum /dev/sda /evidence/case42.img
 ```
-Matching hashes mean the copy is faithful and the evidence is defensible.
+Matching hashes mean the copy is faithful and the evidence will hold up.
 
-**Threat-hunting frameworks/standards:**
-- **MITRE ATT&CK** — a knowledge base of real attacker tactics and techniques; hunters use it to form hypotheses.
-- **NIST SP 800-61** — the *Computer Security Incident Handling Guide*, the canonical IR reference.
-- **NIST SP 800-86** — guide to integrating forensics into IR.
-- **Playbooks / SOAR** — codified, sometimes automated, step-by-step response procedures.
+**Threat-hunting frameworks and standards:**
+- **MITRE ATT&CK** — a big library of real attacker tactics and techniques; hunters use it to form their hunches.
+- **NIST SP 800-61** — the *Computer Security Incident Handling Guide*, the go-to IR reference.
+- **NIST SP 800-86** — the guide to folding forensics into IR.
+- **Playbooks / SOAR** — written (and sometimes automated) step-by-step response procedures. SOAR = Security Orchestration, Automation, and Response.
 
 ---
 
 ## 6. Hands-On / Practice 🧪
 
-> **Level 2 — advanced.** Chain the phases together and adapt. Do this only in a lab you own (e.g., an isolated VM). **Safety:** never detonate live malware outside an isolated, snapshot-protected virtual network.
+> **Level 2 — advanced.** Chain the phases together and adapt. Do this only in a lab you own (e.g., an isolated VM). **Safety:** never run live malware outside an isolated, snapshot-protected virtual network.
 
-**Scenario:** You're the on-call analyst. Your SIEM fires: an internal host `10.0.5.44` is making repeated outbound connections to an unfamiliar IP, and EDR flags a process `svch0st.exe` (note the zero) running from a user's temp folder.
+**Scenario:** You're the on-call analyst. Your SIEM fires: an internal host `10.0.5.44` keeps making outbound connections to an unfamiliar IP, and EDR flags a process `svch0st.exe` (note the zero) running from a user's temp folder.
 
-Work the incident end-to-end. For each step, decide your action *and* your justification:
+Work the incident end to end. For each step, decide your action *and* your reason:
 
 1. **Analysis** — Is this a true incident? What tips you off?
 2. **Containment** — What do you do first, and what must you *not* do yet?
 3. **Evidence** — In what order do you collect evidence, and why?
 4. **Eradication & Recovery** — How do you clean and safely restore the host?
 5. **Validation (required check)** — How do you *prove* the host is clean and the evidence is intact?
-6. **Lessons Learned** — Run a 5 Whys RCA to the root cause.
+6. **Lessons Learned** — Run a 5 Whys RCA down to the root cause.
 
 <details>
 <summary>Solutions</summary>
 
-1. **True incident.** `svch0st.exe` masquerades as the legitimate Windows `svchost.exe` (typosquatted with a zero) and runs from a temp folder — legit `svchost.exe` lives in `C:\Windows\System32`. Combined with repeated outbound beaconing, this is malware, not a false positive.
-2. **Containment first move:** isolate `10.0.5.44` from the network using EDR quarantine (stops spread and exfiltration) — but **do not power it off**, because that destroys the volatile RAM you need for forensics.
-3. **Evidence order = order of volatility:** capture RAM (`volatility`/memory dump) → network connections/state → then image the disk (`dd`) → collect logs. Hash every image (`sha256sum`) and start a chain-of-custody record immediately.
-4. **Eradication & Recovery:** don't try to "clean" a compromised host — wipe it and rebuild from a golden image; reset the user's credentials; block the malicious IP/domain at the firewall; purge any related phishing email. Restore to the network only after it's rebuilt, then monitor closely.
-5. **Validation:** re-scan the rebuilt host with EDR (expect zero detections), confirm no beaconing to the bad IP recurs over a monitoring window, and verify evidence integrity by re-hashing the disk image and confirming it matches the acquisition-time hash. Chain of custody must be unbroken.
-6. **5 Whys RCA (example):** Files were compromised → *why?* malware ran → *why?* user launched a temp-folder executable → *why?* it arrived via phishing → *why?* the email bypassed filtering with no attachment sandboxing → **root cause:** missing email sandboxing + gaps in awareness training. Fix both, and add an EDR rule for executables launching from temp folders.
+1. **True incident.** `svch0st.exe` is pretending to be the real Windows `svchost.exe` (swapped an "o" for a zero) and runs from a temp folder — the real `svchost.exe` lives in `C:\Windows\System32`. Combined with repeated outbound beaconing, this is malware, not a false alarm.
+2. **Containment first move:** isolate `10.0.5.44` from the network using EDR quarantine (stops spread and data theft) — but **do not power it off**, because that destroys the RAM you need for forensics.
+3. **Evidence order = order of volatility:** capture RAM (`volatility`/memory dump) → network connections/state → then image the disk (`dd`) → collect logs. Hash every image (`sha256sum`) and start a chain-of-custody record right away.
+4. **Eradication & Recovery:** don't try to "clean" a compromised host — wipe it and rebuild from a golden image; reset the user's password; block the malicious IP/domain at the firewall; delete any related phishing email. Only put it back on the network after the rebuild, then monitor it closely.
+5. **Validation:** re-scan the rebuilt host with EDR (expect zero detections), confirm no beaconing to the bad IP comes back over a monitoring window, and check evidence integrity by re-hashing the disk image and confirming it matches the hash you took at acquisition time. Chain of custody must be unbroken.
+6. **5 Whys RCA (example):** Files were compromised → *why?* malware ran → *why?* user launched a temp-folder executable → *why?* it arrived via phishing → *why?* the email slipped past filtering with no attachment sandboxing → **root cause:** missing email sandboxing + gaps in awareness training. Fix both, and add an EDR rule for executables launching from temp folders.
 
 </details>
 
@@ -304,33 +318,35 @@ Work the incident end-to-end. For each step, decide your action *and* your justi
 
 **Preparation & process:**
 - ❌ Having a plan nobody has read or rehearsed. ✅ Test it with tabletops *and* simulations regularly.
-- ❌ No defined roles — everyone assumes someone else is handling comms. ✅ Name an incident commander and a communications lead in advance.
-- ❌ Using compromised systems (or their email) to coordinate the response. ✅ Use **out-of-band** communication channels.
+- ❌ No defined roles — everyone assumes someone else is handling communications. ✅ Name an incident commander and a communications lead in advance.
+- ❌ Using compromised systems (or their email) to coordinate the response. ✅ Use **out-of-band** channels.
 
 **Containment & eradication:**
 - ❌ Powering off a machine before capturing RAM — you destroy volatile evidence. ✅ Follow **order of volatility**.
-- ❌ Containing too slowly and letting malware spread laterally. ✅ Isolate fast, then investigate.
-- ❌ "Cleaning" malware in place and hoping. ✅ Wipe and rebuild from known-good images; patch the *root cause*.
+- ❌ Containing too slowly and letting malware spread. ✅ Isolate fast, then investigate.
+- ❌ "Cleaning" malware in place and hoping. ✅ Wipe and rebuild from a known-good image; patch the *root cause*.
 
 **Forensics & legal:**
-- ❌ Working on the *original* evidence. ✅ Work on a hashed forensic *copy*; protect the original (preservation, write-blockers).
-- ❌ Sloppy chain of custody — one undocumented handoff can make evidence inadmissible. ✅ Log every access.
-- ❌ Ignoring a legal hold and letting logs rotate away. ✅ Preserve relevant data the moment litigation is anticipated.
+- ❌ Working on the *original* evidence. ✅ Work on a hashed *copy*; protect the original (preservation, write-blockers).
+- ❌ Sloppy chain of custody — one undocumented handoff can make evidence useless in court. ✅ Log every access.
+- ❌ Ignoring a legal hold and letting logs rotate away. ✅ Preserve relevant data the moment a lawsuit looks likely.
 
 **Lessons learned:**
 - ❌ A "blame the intern" review. ✅ Keep it **blameless** so people speak honestly; fix systems, not scapegoats.
-- ❌ Writing a report nobody acts on. ✅ Turn RCA findings into concrete control changes that loop back into Preparation.
+- ❌ Writing a report nobody acts on. ✅ Turn RCA findings into concrete changes that loop back into Preparation.
 
-> ⚠️ **Warning:** Notifying regulators/customers is often a *legal requirement* with strict deadlines (e.g., breach-notification laws). Loop in legal and compliance early — don't let responders decide disclosure alone.
+> ⚠️ **Warning:** Telling regulators/customers about a breach is often a *legal requirement* with strict deadlines (e.g., breach-notification laws). Loop in legal and compliance early — don't let responders decide disclosure on their own.
 
 ---
 
 ## 8. Key Terms 🔑
 
+These are the must-know terms for this module:
+
 | Term | Definition |
 |------|------------|
 | **Incident** | An event that harms, or seriously threatens, the confidentiality, integrity, or availability of systems/data. |
-| **CSIRT / IRT** | Computer Security Incident Response Team; the group that executes the IR plan. |
+| **CSIRT / IRT** | Computer Security Incident Response Team; the group that carries out the IR plan. |
 | **Preparation** | Phase 1: readiness work (plan, team, tools, training) done before any incident. |
 | **Detection** | Phase 2: becoming aware that something is wrong. |
 | **Analysis** | Phase 3: triaging and confirming an incident and its scope. |
@@ -338,21 +354,21 @@ Work the incident end-to-end. For each step, decide your action *and* your justi
 | **Eradication** | Phase 5: fully removing the threat and its cause. |
 | **Recovery** | Phase 6: safely returning systems to normal operation. |
 | **Lessons Learned** | Phase 7: blameless post-incident review that improves future readiness. |
-| **Tabletop exercise** | A discussion-based, no-systems-touched IR rehearsal. |
-| **Simulation** | A hands-on test injecting a realistic (safe) event to exercise real tools and reactions. |
+| **Tabletop exercise** | A talk-through, no-systems-touched IR rehearsal. |
+| **Simulation** | A hands-on test using a realistic (safe) event to exercise real tools and reactions. |
 | **RCA (Root Cause Analysis)** | Finding the underlying cause of an incident, not just the symptom. |
 | **5 Whys** | An RCA technique of repeatedly asking "why?" to reach the origin. |
-| **Threat hunting** | Proactively searching for hidden adversaries rather than waiting for alerts. |
-| **MITRE ATT&CK** | A knowledge base of adversary tactics and techniques used to guide detection and hunting. |
+| **Threat hunting** | Proactively searching for hidden attackers rather than waiting for alerts. |
+| **MITRE ATT&CK** | A library of attacker tactics and techniques used to guide detection and hunting. |
 | **Digital forensics** | Collecting, preserving, and analyzing digital evidence in a defensible way. |
-| **Legal hold** | A formal directive to preserve potentially relevant data once litigation is anticipated. |
-| **Chain of custody** | The documented, unbroken record of who handled evidence, when, and why. |
+| **Legal hold** | A formal order to preserve possibly relevant data once a lawsuit looks likely. |
+| **Chain of custody** | The written, unbroken record of who handled evidence, when, and why. |
 | **Acquisition** | Making a bit-for-bit forensic copy of evidence. |
-| **Preservation** | Keeping the original evidence unaltered (write-blockers, hashing, secure storage). |
+| **Preservation** | Keeping the original evidence unchanged (write-blockers, hashing, secure storage). |
 | **Order of volatility** | The rule to collect the most fleeting evidence (RAM) before the most durable (disk). |
-| **E-discovery** | The legal process of identifying, collecting, and producing electronic data for legal matters. |
-| **SIEM** | Security Information and Event Management; correlates logs for detection and analysis. |
-| **EDR/XDR** | Endpoint (Extended) Detection and Response; detects endpoint threats and enables isolation. |
+| **E-discovery** | The legal process of finding, collecting, and producing electronic data for legal matters. |
+| **SIEM** | Security Information and Event Management; connects logs for detection and analysis. |
+| **EDR/XDR** | Endpoint (Extended) Detection and Response; spots endpoint threats and enables isolation. |
 
 ---
 
@@ -360,8 +376,8 @@ Work the incident end-to-end. For each step, decide your action *and* your justi
 
 - **IR is a 7-step lifecycle:** Preparation → Detection → Analysis → Containment → Eradication → Recovery → Lessons Learned — and it's a loop, feeding improvements back to the start.
 - **Preparation wins incidents.** The plan, team, tools, and training must exist *before* the crisis.
-- **Contain fast, but preserve evidence** — isolate the host, yet capture volatile memory before powering off (order of volatility).
-- **Test the plan** with low-cost **tabletop exercises** and higher-fidelity **simulations**; both reveal different gaps.
+- **Contain fast, but preserve evidence** — isolate the host, yet copy the volatile memory before powering off (order of volatility).
+- **Test the plan** with cheap **tabletop exercises** and higher-fidelity **simulations**; each reveals different gaps.
 - **RCA fixes causes, not symptoms;** the 5 Whys drives you to the real origin, and findings loop back into Preparation.
 - **Threat hunting is proactive** — assume compromise and go looking, guided by threat intel and MITRE ATT&CK.
 - **Forensics is procedural:** legal hold, acquisition of a hashed copy, unbroken chain of custody, preservation of originals, clear reporting, and e-discovery for legal matters.
@@ -369,4 +385,4 @@ Work the incident end-to-end. For each step, decide your action *and* your justi
 
 **Further reading:** CompTIA SY0-701 Objective 4.8; NIST SP 800-61 (Computer Security Incident Handling Guide); NIST SP 800-86 (Guide to Integrating Forensic Techniques into Incident Response); MITRE ATT&CK framework; SANS Incident Handler's Handbook.
 
-> 📝 **Exam tip:** Given a scenario, first identify **which IR phase** it describes, then pick the *phase-appropriate* action — e.g., "isolate the host" is **Containment**, "restore from backup" is **Recovery**, "wipe and patch" is **Eradication**.
+> 📝 **Exam tip:** Given a scenario, first work out **which IR phase** it describes, then pick the *phase-appropriate* action — e.g., "isolate the host" is **Containment**, "restore from backup" is **Recovery**, "wipe and patch" is **Eradication**.

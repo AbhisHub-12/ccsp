@@ -23,19 +23,29 @@
 
 ## 1. In Plain English 🗣️
 
-Imagine you own a small shop. You want three things to be true about it. First, only the right people can peek inside the safe. That's **confidentiality**. Second, nobody swaps your real cash for fake bills. That's **integrity**. Third, the shop is actually *open* when customers arrive. That's **availability**.
+Imagine you own a small shop. You want three things to be true about it.
+
+1. Only the right people can peek inside the safe. That's **confidentiality**.
+2. Nobody swaps your real cash for fake bills. That's **integrity**.
+3. The shop is actually *open* when customers arrive. That's **availability**.
 
 Kept secret, kept correct, kept reachable. Those three wishes are the foundation of every security decision ever made. Pros shorten them to the **CIA triad**.
 
-The rest of this module grows out of that foundation. How do you *prove* who someone is before opening the safe (AAA)? How far is your shop from "secure enough" (gap analysis)? What if you stop trusting people just because they're already inside (Zero Trust)? How do you protect the actual building — doors, fences, cameras (physical security)? And what if you leave out a fake safe full of marked bills just to catch the thief (deception technology)?
+The rest of this module grows out of that foundation. Each new topic answers a simple question:
 
-None of this needs a technical background yet. Every term is defined the first time it appears. Take it slowly. These concepts show up on nearly every page of the exam and in every real security job.
+- How do you *prove* who someone is before you open the safe? That's **AAA**.
+- How far is your shop from "secure enough"? That's **gap analysis**.
+- What if you stop trusting people just because they're already inside? That's **Zero Trust**.
+- How do you protect the actual building — doors, fences, cameras? That's **physical security**.
+- What if you leave out a fake safe full of marked bills to catch the thief? That's **deception technology**.
+
+You don't need a technical background yet. Every term gets defined the first time it appears. Take it slowly. These ideas show up on nearly every page of the exam and in every real security job.
 
 > 🔑 **Key idea:** Almost every control, policy, and tool exists to protect *confidentiality, integrity,* or *availability*. When in doubt, ask "which letter of CIA does this defend?"
 
 > 🖼️ *Suggested image: a simple shop illustration with three labeled callouts — a locked safe (Confidentiality), a cash drawer with a tamper seal (Integrity), and an OPEN sign on the door (Availability).*
 
-Here is the whole module at a glance — the branches are the topics we'll unpack.
+Here's the whole module at a glance. Each branch is a topic we'll unpack.
 
 ```mermaid
 mindmap
@@ -73,7 +83,9 @@ mindmap
 
 > 📺 **Watch this topic —** [The CIA Triad (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/the-cia-triad-sy0-701/)
 
-The **CIA triad** is the three-part goal of all information security. (No relation to the spy agency — it's just an acronym.) Read the table below, then remember the one-liner underneath it.
+The **CIA triad** is the three-part goal of all information security. (No relation to the spy agency — it's just an acronym.)
+
+The table below shows the three letters, what each means, when it breaks, and how you protect it.
 
 | Letter | Property | Plain meaning | Broken when… | Example control |
 |--------|----------|---------------|--------------|-----------------|
@@ -81,17 +93,23 @@ The **CIA triad** is the three-part goal of all information security. (No relati
 | **I** | **Integrity** | Data stays accurate and unaltered | An attacker changes a bank balance | Hashing, digital signatures |
 | **A** | **Availability** | Data/systems are reachable when needed | Ransomware locks all files | Backups, redundancy, DDoS protection |
 
-The thing to remember: **C keeps secrets secret, I keeps data honest, A keeps the lights on.** A little more on each:
+> 🔑 **In simple terms:** C keeps secrets secret, I keeps data honest, A keeps the lights on.
+
+A little more on each:
 
 - **Confidentiality** is keeping secrets secret. The main tools are **encryption** (scrambling data so only someone with the key can read it) and access controls (only letting the right accounts in).
-- **Integrity** means data is *trustworthy* — it hasn't been changed by accident or attacker. We verify it with **hashing**: a math function that turns any file into a short fixed-length fingerprint. Change one byte and the fingerprint changes completely.
-- **Availability** means the system is up and usable. Downtime is a security failure too — a website that's offline provides zero value. We defend it with backups, redundant hardware, and load balancing.
+- **Integrity** means data is *trustworthy* — it hasn't been changed by accident or attacker. We check it with **hashing** (a math function that turns any file into a short fixed-length fingerprint). Change one byte and the fingerprint changes completely.
+- **Availability** means the system is up and usable. Downtime is a security failure too. A website that's offline gives you zero value. We defend it with backups, spare (redundant) hardware, and load balancing (spreading traffic across many servers).
 
 ### Non-repudiation
 
 > 📺 **Watch this topic —** [Non-repudiation (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/non-repudiation-sy0-701/)
 
-**Non-repudiation** means someone *cannot credibly deny* that they did something. Sign a contract with a witnessed pen signature and you can't later claim "that wasn't me." In the digital world we get non-repudiation from **digital signatures** — a signature created with a private key only you hold. Only your key could have produced it, so you can't repudiate (deny) it.
+**Non-repudiation** means someone *can't credibly deny* that they did something.
+
+Think of signing a contract in front of a witness. You can't later claim "that wasn't me." In the digital world, we get the same guarantee from **digital signatures** — a signature created with a private key that only you hold. Only your key could have produced it, so you can't repudiate (deny) it.
+
+> 🔑 **In simple terms:** Non-repudiation is a receipt that proves *you*, specifically, did it — and you can't take it back.
 
 > 💡 **Tip:** A digital signature actually delivers three things at once — **integrity** (the message wasn't altered), **authentication** (we know who signed), and **non-repudiation** (they can't deny it).
 
@@ -99,7 +117,9 @@ The thing to remember: **C keeps secrets secret, I keeps data honest, A keeps th
 
 > 📺 **Watch this topic —** [Authentication, Authorization, and Accounting (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/authentication-authorization-and-accounting-sy0-701/)
 
-**AAA** is the framework for controlling and tracking access. Picture a concert: you show ID at the door, your ticket says where you may sit, and a log records when you came and went. The three A's happen in that order.
+**AAA** is the framework for controlling and tracking access.
+
+Picture going to a concert. You show ID at the door, your ticket says where you may sit, and a log records when you came and went. The three A's happen in that order.
 
 | Step | Question it answers | Everyday analogy |
 |------|--------------------|------------------|
@@ -107,11 +127,11 @@ The thing to remember: **C keeps secrets secret, I keeps data honest, A keeps th
 | **Authorization** | "What are you allowed to do?" | Your ticket says balcony, not backstage |
 | **Accounting** | "What did you actually do?" | The log of when you entered and left |
 
-**Accounting** (also called *auditing* or *logging*) records activity so you can review it later. It's critical for investigations and for non-repudiation.
+**Accounting** (also called *auditing* or *logging*) records activity so you can review it later. It's key for investigations and for non-repudiation.
 
 #### Authenticating people
 
-People prove identity using one or more **authentication factors**. There are only three families, and the trick is remembering the "something you…" phrase for each.
+People prove who they are using one or more **authentication factors**. There are only three families. The trick is remembering the "something you…" phrase for each.
 
 | Factor type | "Something you…" | Examples |
 |-------------|------------------|----------|
@@ -119,24 +139,26 @@ People prove identity using one or more **authentication factors**. There are on
 | Possession | have | security key, token, phone |
 | Inherence | are | fingerprint, face, iris |
 
-In plain terms: something in your head, something in your pocket, something on your body. The devices that carry these factors:
+> 🔑 **In simple terms:** something in your head, something in your pocket, something on your body.
 
-- **Biometrics** authenticate *who you are* physically — fingerprint readers, facial recognition, iris/retina scans, voice recognition. Strengths: hard to steal or forget. Weakness: you can't "change" a fingerprint if it leaks, and readers can produce false accepts/rejects.
-- **Hard authentication tokens** are dedicated physical devices that generate or store a secret — a keyfob showing a rotating 6-digit code, or a smart card. "Hard" = dedicated hardware.
-- **Soft authentication tokens** do the same job in software on a general-purpose device — an authenticator app on your phone (e.g. a TOTP app with rotating codes). Cheaper and convenient, but only as safe as the phone it runs on.
-- **Security keys** are small hardware devices (often USB/NFC) built on standards like **FIDO2/WebAuthn**. You tap or plug in the key to log in. They strongly resist phishing because the key checks the exact website it's talking to.
+Here are the devices that carry these factors:
+
+- **Biometrics** authenticate *who you are* physically — fingerprint readers, facial recognition, iris/retina scans, voice recognition. Strength: hard to steal or forget. Weakness: you can't "change" a fingerprint if it leaks, and readers sometimes let the wrong person in (false accept) or block the right one (false reject).
+- **Hard authentication tokens** are dedicated physical devices that generate or store a secret — like a keyfob showing a rotating 6-digit code, or a smart card. "Hard" just means dedicated hardware.
+- **Soft authentication tokens** do the same job, but in software on a device you already own — like an authenticator app on your phone (a TOTP app with rotating codes). Cheaper and convenient, but only as safe as the phone it runs on.
+- **Security keys** are small hardware devices (often USB or NFC) built on standards like **FIDO2/WebAuthn**. You tap or plug in the key to log in. They strongly resist phishing because the key checks the exact website it's talking to.
 
 > 📝 **Exam tip:** **Multifactor authentication (MFA)** means combining factors from *different* categories (e.g. password + phone code). Two passwords are NOT MFA — that's still just "something you know."
 
 #### Authenticating systems
 
-People aren't the only things that log in. Servers, devices, and services must prove *their* identity to each other too, usually with:
+People aren't the only things that log in. Servers, devices, and services must prove *their* identity to each other too. They usually do it with:
 
-- **Digital certificates** — a file, signed by a trusted authority, that vouches for a system's identity (the basis of HTTPS).
-- **Machine/device accounts** and pre-shared keys.
-- **802.1X** — port-based network access control, where a device must authenticate before it's allowed onto the network.
+- **Digital certificates** — a file, signed by a trusted authority, that vouches for a system's identity (this is the basis of HTTPS).
+- **Machine/device accounts** and pre-shared keys (a secret both sides already know).
+- **802.1X** — port-based network access control, where a device must authenticate *before* it's allowed onto the network.
 
-This stops a rogue laptop or spoofed server from silently joining the environment.
+> 🔑 **In simple terms:** this stops a rogue laptop or fake server from quietly slipping onto your network.
 
 #### Authorization models
 
@@ -150,18 +172,22 @@ Once identity is proven, an **authorization model** decides *what* that identity
 | **DAC** (Discretionary) | The data owner grants access at their discretion | File sharing on a PC |
 | **Rule-Based** | By admin-defined rules (e.g. firewall ACLs) | Network devices |
 
-In short: RBAC follows your job title, ABAC follows the situation, MAC follows a classification label the system enforces, DAC lets the owner decide, and rule-based follows fixed admin rules.
+> 🔑 **In simple terms:** RBAC follows your job title, ABAC follows the situation, MAC follows a classification label the system enforces, DAC lets the owner decide, and rule-based follows fixed admin rules.
 
 ### Gap Analysis
 
 > 📺 **Watch this topic —** [Gap Analysis (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/gap-analysis-sy0-701/)
 
-A **gap analysis** compares **where you are now** against **where you need to be**. Your current security state is one point; a target — a compliance standard or security framework — is the other. The distance between them is the **gap**, and closing those gaps becomes your action plan. Like measuring your fitness against a goal before writing a training plan.
+A **gap analysis** compares **where you are now** against **where you need to be**.
+
+Your current security state is one point. A target — a compliance standard or security framework — is the other. The distance between them is the **gap**. Closing those gaps becomes your action plan. It's like measuring your current fitness against a goal before writing a training plan.
+
+The four steps:
 
 1. Pick a benchmark (e.g. NIST CSF, ISO 27001, or your own policy).
 2. Assess your current controls honestly.
 3. List every gap between current and target.
-4. Prioritize and remediate.
+4. Prioritize and fix (remediate) them.
 
 > 💡 **Tip:** Gap analysis is *not* a one-time event. Re-run it as standards evolve and as your systems change.
 
@@ -169,21 +195,27 @@ A **gap analysis** compares **where you are now** against **where you need to be
 
 > 📺 **Watch this topic —** [Zero Trust (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/zero-trust-sy0-701/)
 
-Traditional security trusted anyone *inside* the network — a castle with a strong outer wall but no locks on the inside doors. **Zero Trust** throws that out. Its motto is **"never trust, always verify."** Every request is authenticated and authorized, every time, no matter where it comes from.
+Traditional security trusted anyone *inside* the network — like a castle with a strong outer wall but no locks on the inside doors. **Zero Trust** throws that out. Its motto is **"never trust, always verify."** Every request is authenticated and authorized, every time, no matter where it comes from.
 
-Think of an exclusive club with a bouncer for *every* door, not just the front. Zero Trust splits the work into two "planes." One decides, one enforces.
+Think of an exclusive club with a bouncer for *every* door, not just the front.
+
+Zero Trust splits the work into two "planes." One decides, one enforces.
 
 **Control Plane** — the brains that make the *decision*:
 
 - **Adjudication** — the act of judging whether a request should be allowed, based on policy and context.
 - **Policy Engine** — evaluates the request against the rules and produces a grant/deny decision.
-- **Policy Administrator** — carries out the engine's decision by establishing or shutting down the connection (issuing the "session token" that lets traffic flow).
+- **Policy Administrator** — carries out the engine's decision by opening or shutting down the connection (it issues the "session token" that lets traffic flow).
 
 **Data Plane** — where the traffic actually flows and the decision is *enforced*:
 
 - **Policy Enforcement Point (PEP)** — the gatekeeper sitting in the traffic path. It turns the connection on or off exactly as the control plane decided. Nothing gets through except what the PEP allows.
 
-You'll also meet these supporting terms: the **implicit trust zone** (the limited area a subject can reach *after* approval), the **subject/system** (who or what is requesting), and continuous evaluation (trust can be revoked mid-session).
+You'll also meet a few supporting terms:
+
+- The **implicit trust zone** — the limited area a subject can reach *after* being approved.
+- The **subject/system** — who or what is making the request.
+- **Continuous evaluation** — trust can be revoked mid-session if something changes.
 
 > 🔑 **Key idea:** The **control plane decides**; the **data plane enforces**. Keep those two roles separate in your head and Zero Trust questions become easy.
 
@@ -191,7 +223,9 @@ You'll also meet these supporting terms: the **implicit trust zone** (the limite
 
 > 📺 **Watch this topic —** [Physical Security (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/physical-security-sy0-701/)
 
-Digital controls are useless if someone can walk in and carry the server out the door. **Physical security** protects the building and the hardware. It's the fences, guards, and cameras you'd expect around a bank vault.
+Digital controls are useless if someone can walk in and carry the server out the door. **Physical security** protects the building and the hardware — the fences, guards, and cameras you'd expect around a bank vault.
+
+The table below lists the main controls and what each one is really for.
 
 | Control | What it is | Primarily provides |
 |---------|-----------|--------------------|
@@ -204,7 +238,9 @@ Digital controls are useless if someone can walk in and carry the server out the
 | **Lighting** | Well-lit areas | Deterrence + better camera footage |
 | **Sensors** | Devices that detect movement/entry | Detection |
 
-The pattern: some controls *stop* an intruder (bollards, fencing, vestibule), some *spot* them (cameras, sensors, lighting), and some *do both plus think* (a guard). Sensors deserve their own breakdown — you must know these four:
+> 🔑 **In simple terms:** some controls *stop* an intruder (bollards, fencing, vestibule), some *spot* them (cameras, sensors, lighting), and some *do both plus think* (a guard).
+
+Sensors deserve their own breakdown. You must know these four:
 
 | Sensor | Detects by… | Note |
 |--------|-------------|------|
@@ -221,7 +257,7 @@ The pattern: some controls *stop* an intruder (bollards, fencing, vestibule), so
 
 > 📺 **Watch this topic —** [Deception and Disruption (Professor Messer 1.2)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/deception-and-disruption-sy0-701/)
 
-These are traps: fake assets with no legitimate use, so *any* interaction is almost certainly an attacker. They **detect** intruders and **waste their time** (disruption). Think of a decoy wallet left on a park bench with a tracker inside.
+These are traps: fake assets with no legitimate use. Because a real user has no reason to touch them, *any* interaction is almost certainly an attacker. They **detect** intruders and **waste their time** (disruption). Think of a decoy wallet left on a park bench with a tracker inside.
 
 | Term | What it is |
 |------|-----------|
@@ -230,7 +266,7 @@ These are traps: fake assets with no legitimate use, so *any* interaction is alm
 | **Honeyfile** | A bait file (e.g. `passwords.xlsx`) that alerts you if opened/exfiltrated |
 | **Honeytoken** | A piece of fake data (fake API key, fake DB record) that alerts if ever used |
 
-Notice the scale: a honeypot is one machine, a honeynet is many, a honeyfile is a single document, and a honeytoken is one piece of bait data.
+> 🔑 **In simple terms:** watch the scale — a honeypot is one machine, a honeynet is many, a honeyfile is a single document, and a honeytoken is one piece of bait data.
 
 > 💡 **Tip:** Legitimate users have no reason to touch any of these, so alerts from them are very **low false-positive** — a huge advantage over normal intrusion alerts.
 
@@ -238,16 +274,16 @@ Notice the scale: a honeypot is one machine, a honeynet is many, a honeyfile is 
 
 ## 3. How It Works (Step by Step) ⚙️
 
-Let's walk a **Zero Trust access request** from start to finish, because it ties AAA, authorization, and enforcement together in one story.
+Let's walk a **Zero Trust access request** from start to finish. This one story ties AAA, authorization, and enforcement together.
 
 1. **Request** — A user's laptop (the *subject*) tries to reach an internal payroll app.
-2. **Interception** — The request hits the **Policy Enforcement Point (PEP)** in the data plane. The PEP decides nothing itself; it pauses the request and asks the control plane.
+2. **Interception** — The request hits the **Policy Enforcement Point (PEP)** in the data plane. The PEP decides nothing itself. It pauses the request and asks the control plane.
 3. **Evaluation** — The **Policy Engine** gathers context: Is the user authenticated (AAA)? Is their device healthy? Is it a normal time and location? It compares all this to policy and **adjudicates** — reaches a grant/deny decision.
-4. **Administration** — The **Policy Administrator** acts on the decision. If granted, it tells the PEP to open the session and issues a token; if denied, it tells the PEP to block.
+4. **Administration** — The **Policy Administrator** acts on the decision. If granted, it tells the PEP to open the session and issues a token. If denied, it tells the PEP to block.
 5. **Enforcement** — Back in the data plane, the **PEP** opens (or refuses) the connection. Only approved traffic flows, into a limited *implicit trust zone*.
 6. **Continuous check** — Trust isn't permanent. If the device's health drops mid-session, the control plane can revoke access.
 
-The map below shows those planes and the request path between them.
+The map below shows those two planes and the request path between them.
 
 ```mermaid
 flowchart LR
@@ -268,7 +304,7 @@ flowchart LR
     PEP -->|"6. allow approved traffic"| RES
 ```
 
-And here is the same exchange as a conversation over time — notice the PEP never decides on its own.
+Here's the same exchange as a conversation over time. Notice the PEP never decides on its own.
 
 ```mermaid
 sequenceDiagram
@@ -295,9 +331,9 @@ sequenceDiagram
 
 **1. Ransomware vs. Availability (CIA in the news).** In 2021 the Colonial Pipeline in the US was hit by ransomware. The attackers didn't necessarily read the fuel data (confidentiality) — they encrypted systems and made them *unavailable*, forcing a shutdown that caused regional fuel shortages. A textbook reminder that **availability** is a security goal, not just an IT convenience.
 
-**2. Phishing-resistant security keys (authentication).** Google reported that after issuing hardware **security keys** (FIDO) to all employees, it had **zero** successful phishing account takeovers. A soft token can be phished via a fake login page; a hardware security key cryptographically checks the real site, so the fake page fails. This is why high-security orgs prefer security keys over SMS or app codes.
+**2. Phishing-resistant security keys (authentication).** Google reported that after giving hardware **security keys** (FIDO) to all employees, it had **zero** successful phishing account takeovers. A soft token can be phished through a fake login page. A hardware security key cryptographically checks the real site, so the fake page fails. This is why high-security orgs prefer security keys over SMS or app codes.
 
-**3. Zero Trust in practice (BeyondCorp).** Google's *BeyondCorp* initiative moved the company away from "trust the internal network" toward per-request verification of user + device — a real-world Zero Trust architecture. Employees can work from any network because trust rests on identity and device posture, evaluated every time, not on being "inside."
+**3. Zero Trust in practice (BeyondCorp).** Google's *BeyondCorp* initiative moved the company away from "trust the internal network" toward verifying user + device on every request — a real-world Zero Trust architecture. Employees can work from any network because trust rests on identity and device health, checked every time, not on being "inside."
 
 **4. Honeytokens catching a breach.** Security teams commonly plant a fake AWS access key (a **honeytoken**) in an internal document. The key grants nothing, but the moment anyone *tries* to use it, an alert fires — revealing that an attacker has read internal files, often long before other alarms would.
 
@@ -305,7 +341,7 @@ sequenceDiagram
 
 ## 5. Tools of the Trade 🧰
 
-For a concepts-heavy objective, the "tools" are the standards, frameworks, and building blocks that put these ideas into practice.
+This objective is concepts-heavy, so the "tools" are the standards, frameworks, and building blocks that put these ideas into practice.
 
 **Hashing (integrity).** A hash produces a fixed fingerprint you can compare before and after a transfer.
 
@@ -329,7 +365,7 @@ gpg --verify report.pdf.asc report.pdf
 
 Only your private key could create that signature, so you can't later deny signing it — that's non-repudiation.
 
-**NIST CSF (gap analysis benchmark).** The NIST Cybersecurity Framework organizes controls into functions (Govern, Identify, Protect, Detect, Respond, Recover). You score your current maturity against each function, and the shortfalls are your gaps. No command — it's a document you assess against.
+**NIST CSF (gap analysis benchmark).** The NIST Cybersecurity Framework organizes controls into functions (Govern, Identify, Protect, Detect, Respond, Recover). You score your current maturity against each function, and the shortfalls are your gaps. There's no command — it's a document you assess yourself against.
 
 **NIST SP 800-207 (Zero Trust).** The authoritative Zero Trust Architecture document. It defines the *policy engine*, *policy administrator*, and *policy enforcement point* exactly as this objective lists them — worth knowing by name.
 
@@ -390,7 +426,7 @@ Only your private key could create that signature, so you can't later deny signi
 **Best practices**
 
 - Prefer **phishing-resistant** authentication (hardware security keys / FIDO2) over SMS or even app codes for high-value accounts.
-- Enable **accounting/logging** everywhere — it powers investigations *and* non-repudiation.
+- Turn on **accounting/logging** everywhere — it powers investigations *and* non-repudiation.
 - Layer physical controls (**defense in depth**): fence + lighting + camera + vestibule + guard, not just one.
 - Deploy **honeytokens** in sensitive datasets — cheap, low-false-positive early warning of a breach.
 - Re-run **gap analysis** on a schedule, not once, and prioritize gaps by risk.

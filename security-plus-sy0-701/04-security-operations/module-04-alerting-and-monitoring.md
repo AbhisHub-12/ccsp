@@ -1,6 +1,6 @@
 # Security Alerting and Monitoring 📡
 
-> **What you'll learn:** how organizations watch their systems, applications, and infrastructure for trouble — the activities (log aggregation, alerting, scanning, reporting, archiving, alert response, quarantine, tuning) and the tools (SCAP, SIEM, DLP, NetFlow, SNMP traps, vulnerability scanners, and more) that make it work.
+> **What you'll learn:** how organizations keep an eye on their systems, apps, and network so they catch trouble early. We'll cover the *activities* (log aggregation, alerting, scanning, reporting, archiving, alert response, quarantine, tuning) and the *tools* (SCAP, SIEM, DLP, NetFlow, SNMP traps, vulnerability scanners, and more).
 > **Prerequisites:** the earlier modules; basic computer literacy.
 
 | Domain | Objective | Module | Level |
@@ -18,11 +18,18 @@
 
 ## 1. In Plain English 🗣️
 
-Picture a big building — offices, hallways, storage rooms, a loading dock. You can't stand in every corner all day, so you install **cameras, motion sensors, and smoke detectors**. Those devices watch for you, around the clock. When something looks wrong — a door opens at 3 a.m., or smoke appears — a signal fires to the **security desk**. A guard there decides: real emergency, or just the cleaning crew?
+Picture a big building — offices, hallways, storage rooms, a loading dock. You can't stand in every corner all day. So you put up **cameras, motion sensors, and smoke detectors**. They watch for you, day and night. When something looks wrong — a door opens at 3 a.m., or smoke appears — a signal fires to the **security desk**. A guard there makes a call: real emergency, or just the cleaning crew?
 
-**Security monitoring** is that same idea, aimed at computers. Your systems, applications, and network are the building. Software sensors watch them non-stop, collect what they see into one place, and raise an **alert** when a pattern looks dangerous. Then a human (or automation) investigates, decides if it's real, and acts.
+**Security monitoring** is the same idea, pointed at computers. Your systems, apps, and network are the building. Software "sensors" watch them non-stop, gather what they see into one place, and raise an **alert** (an automatic heads-up) when something looks dangerous. Then a person — or automation — checks it, decides if it's real, and acts.
 
-Here's the twist. Collecting data is easy — modern systems produce oceans of it. The hard part is turning that flood into a *few meaningful* alerts a person can actually act on. Too few, and you miss the break-in. Too many, and your guard tunes out the noise — "alert fatigue" — and sleeps through the one alarm that mattered. Almost everything in this module exists to strike that balance.
+Here's the tricky part. Collecting data is easy. Modern systems spit out oceans of it. The hard part is turning that flood into a *few* alerts a human can actually act on.
+
+Get the balance wrong in either direction and you lose:
+
+- **Too few alerts** → you miss the break-in.
+- **Too many alerts** → your guard tunes out the noise (this is called **alert fatigue**) and sleeps through the one alarm that mattered.
+
+Almost everything in this module exists to hit that balance.
 
 > 🔑 **Key idea:** Monitoring is a loop — **watch → collect → detect → alert → respond → tune**. Do it well and you catch attacks early. Do it badly and you either drown in noise or stay blind.
 
@@ -36,7 +43,15 @@ Here's the twist. Collecting data is easy — modern systems produce oceans of i
 
 ### What we monitor (the resources)
 
-Before you can watch anything, you have to decide *what* to watch. Monitoring covers three broad **resource types**, and the exam expects all three. Think of them as three floors of the same building — the ground floor (machines), the rooms people work in (apps), and the plumbing and wiring behind the walls (network).
+Before you can watch anything, you have to decide *what* to watch. Monitoring covers three broad **resource types**, and the exam expects all three.
+
+Think of them as three floors of the same building:
+
+- **Ground floor** = the machines
+- **The rooms people work in** = the apps
+- **The plumbing and wiring behind the walls** = the network
+
+Here's what each floor covers and the kind of signals you'd watch for on it.
 
 | Resource | What it means | Example signals to watch |
 |----------|---------------|--------------------------|
@@ -44,64 +59,95 @@ Before you can watch anything, you have to decide *what* to watch. Monitoring co
 | **Applications** | The software running on systems (web apps, databases, business apps) | Error rates, unusual API calls, SQL errors, authentication failures, transaction anomalies |
 | **Infrastructure** | The network and platform layer — routers, switches, firewalls, cloud services, VMs | Traffic volume, dropped packets, config changes, port scans, bandwidth to unusual destinations |
 
-The thing to remember: a real attack rarely stays on one floor. It leaves footprints across all three — an infrastructure **port scan** → an application **login brute-force** → a system **privilege escalation**. Watch each floor in isolation and you see three unrelated blips. Watch them together and the blips become a story.
+> 🔑 **The one thing to remember:** a real attack rarely stays on one floor. It leaves footprints across all three — an infrastructure **port scan** (probing for open doors) → an application **login brute-force** (guessing passwords) → a system **privilege escalation** (grabbing admin rights). Watch each floor alone and you see three unrelated blips. Watch them together and the blips become a story.
 
 ### Log aggregation
 
-A **log** is a timestamped record of an event — for example, "user *jsmith* logged in from 10.0.0.5 at 09:14." Every device and app writes its own logs, in its own format, in its own location. That's like every room keeping its own diary in its own language.
+A **log** is a timestamped record of an event. For example: *"user jsmith logged in from 10.0.0.5 at 09:14."*
 
-**Log aggregation** collects all those scattered diaries into one place and *normalizes* them — converting different formats into a common structure so they can be searched and compared side by side. Without it, investigating an incident means logging into dozens of machines one at a time.
+The problem: every device and app writes its own logs, in its own format, in its own spot. That's like every room keeping its own diary, in its own language.
+
+**Log aggregation** collects all those scattered diaries into one place and *normalizes* them (converts the different formats into one common structure) so you can search and compare them side by side.
+
+> 🔑 **In simple terms:** it's one big searchable diary for the whole building. Without it, investigating an incident means logging into dozens of machines one at a time.
 
 ### Alerting
 
-An **alert** is an automated notification that a condition of interest occurred — say, "5 failed logins, then a success, on an admin account." Alerts come from **rules** (also called correlation rules or detections) that match patterns across the aggregated data. A good alert is *specific* (points to a real concern), *timely* (fires fast enough to act on), and *actionable* (tells the analyst what to look at).
+An **alert** is an automatic notification that something worth noticing happened — say, *"5 failed logins, then a success, on an admin account."*
+
+Alerts come from **rules** (also called correlation rules or detections) that watch for patterns in the aggregated data.
+
+A good alert is:
+
+- **Specific** — points to a real concern, not noise.
+- **Timely** — fires fast enough to act on.
+- **Actionable** — tells the analyst what to look at.
 
 ### Scanning
 
-**Scanning** actively probes systems to discover their state — what's running, how it's configured, and what weaknesses exist. It's the security guard walking the floor and rattling doorknobs, rather than just watching the cameras. Two kinds matter most for the exam:
+**Scanning** actively pokes at systems to find out their state — what's running, how it's set up, and what weaknesses exist.
+
+> 🔑 **In simple terms:** it's the guard walking the floor and rattling doorknobs, instead of just watching the cameras.
+
+Two kinds matter most for the exam:
 
 - **Vulnerability scanning** — checks systems against a database of known flaws (missing patches, weak configs) and reports what's exposed.
-- **Configuration/compliance scanning** — checks whether a system matches a required secure **baseline** or **benchmark**.
+- **Configuration/compliance scanning** — checks whether a system matches a required secure **baseline** (a known-good starting config) or **benchmark** (a published hardening standard).
 
-Scanning is scheduled and *point-in-time*, unlike continuous log monitoring.
+Unlike log monitoring, which runs continuously, scanning is scheduled and *point-in-time* — a snapshot, not a live feed.
 
 ### Reporting
 
-**Reporting** turns raw monitoring data into summaries for a specific audience — trend dashboards for analysts, KPIs for managers, compliance evidence for auditors. In short: reports answer "how are we doing?" over time, while alerts answer "what's happening right now?"
+**Reporting** turns raw monitoring data into summaries for a specific audience — trend dashboards for analysts, KPIs for managers, compliance evidence for auditors.
+
+> 🔑 **In simple terms:** reports answer *"how are we doing?"* over time. Alerts answer *"what's happening right now?"*
 
 ### Archiving
 
-**Archiving** moves older logs to long-term, lower-cost storage — retained, but out of the fast, expensive "hot" search index. Organizations archive to meet **retention requirements** that are legal, regulatory (e.g., PCI DSS, HIPAA), or forensic. It's the difference between the papers on your desk and the boxes in the basement: both kept, only one instantly reachable.
+**Archiving** moves older logs to cheaper long-term storage. They're kept, just not sitting in the fast, expensive "hot" search index.
 
-> ⚠️ **Warning:** If you archive or delete logs too soon, you may destroy the only proof of an attacker's activity. When a breach surfaces months later, archived logs are often the sole evidence of how it started. Retention is a security decision, not just a storage one.
+> 🔑 **In simple terms:** it's the difference between the papers on your desk and the boxes in the basement — both kept, only one instantly reachable.
+
+Organizations archive to meet **retention requirements** (rules for how long you must keep data), which can be legal, regulatory (e.g., PCI DSS, HIPAA), or forensic.
+
+> ⚠️ **Warning:** If you archive or delete logs too soon, you may destroy the only proof of an attacker's activity. When a breach surfaces months later, archived logs are often the *only* evidence of how it started. Retention is a security decision, not just a storage one.
 
 ### Alert response and remediation/validation
 
-When an alert fires, the workflow runs in four steps:
+When an alert fires, the work runs in four steps:
 
-1. **Triage** — real problem, or a false positive?
+1. **Triage** — is this a real problem, or a false alarm?
 2. **Response** — contain and investigate the alert.
 3. **Remediation** — fix the underlying issue (patch, remove malware, reset credentials, block an IP).
 4. **Validation** — *confirm the fix actually worked* (re-scan, re-check logs) before closing the ticket.
 
-Validation is the step beginners skip. A remediation you never verify may have failed silently — the malware reinstalls, or the patch never applied. **Always validate.**
+Validation is the step beginners skip. A fix you never check may have failed silently — the malware reinstalls, or the patch never applied. **Always validate.**
 
 ### Quarantine
 
-**Quarantine** isolates a suspicious file, email, or device so it can do no harm while you investigate. It's the sick-bay for infected things. Antivirus moves a suspect file to a locked quarantine folder. **Network quarantine** (often via NAC — Network Access Control) shifts an infected laptop onto a restricted VLAN with no path to production. Either way, quarantine buys time to analyze — without deleting evidence or letting the threat spread.
+**Quarantine** isolates a suspicious file, email, or device so it can't do harm while you investigate.
+
+> 🔑 **In simple terms:** it's the sick-bay for infected things.
+
+- Antivirus moves a suspect file into a locked quarantine folder.
+- **Network quarantine** (often done with NAC — Network Access Control) moves an infected laptop onto a restricted VLAN with no path to production.
+
+Either way, quarantine buys you time to analyze — without deleting evidence or letting the threat spread.
 
 ### Alert tuning
 
-**Alert tuning** adjusts your detection rules so they fire on real threats and *not* on benign activity. Two failure modes drive it:
+**Alert tuning** adjusts your detection rules so they fire on real threats and *stay quiet* on harmless activity.
 
-- **False positive** — an alert fires, but it wasn't an attack (noise). Too many of these cause **alert fatigue**.
-- **False negative** — a real attack that *didn't* trigger an alert (a dangerous blind spot).
+Two failure modes drive it:
 
-Tuning means adding exceptions for known-good behavior, raising thresholds, or writing more precise rules — carefully, so you cut noise without opening blind spots.
+- **False positive** — an alert fires, but there was no attack (noise). Too many of these cause **alert fatigue**.
+- **False negative** — a real attack that *didn't* set off an alert (a dangerous blind spot).
 
-> 📝 **Exam tip:** Know the four outcomes cold. **True positive** = correctly alerted on a real event. **True negative** = correctly stayed quiet on benign activity. **False positive** = false alarm. **False negative** = missed a real attack. Tuning trades reducing false positives against risking false negatives.
+Tuning means adding exceptions for known-good behavior, raising thresholds, or writing sharper rules — carefully, so you cut noise without opening blind spots.
 
-The eight activities above are what the exam groups under monitoring. This mindmap shows how they hang together — collection on one branch, response on another.
+> 📝 **Exam tip:** Know the four outcomes cold. **True positive** = correctly alerted on a real event. **True negative** = correctly stayed quiet on harmless activity. **False positive** = false alarm. **False negative** = missed a real attack. Tuning trades *fewer false positives* against *the risk of more false negatives*.
+
+The eight activities above (aggregation, alerting, scanning, reporting, archiving, alert response, quarantine, tuning) are what the exam groups under monitoring. This mindmap shows how they hang together — collecting on one branch, responding on another.
 
 ```mermaid
 mindmap
@@ -129,16 +175,16 @@ mindmap
 
 ## 3. How It Works (Step by Step) ⚙️
 
-Let's follow one suspicious event through a modern monitoring pipeline, usually built around a **SIEM** — Security Information and Event Management, the "security desk" that ties everything together.
+Let's follow one suspicious event through a modern monitoring pipeline. It's usually built around a **SIEM** (Security Information and Event Management) — the "security desk" that ties everything together.
 
 1. **Sources generate events.** A firewall logs a connection, a server logs a failed login, an app logs an error. Each is one raw log line.
-2. **Collection/aggregation.** Agents or collectors ship those logs to the SIEM. The SIEM **normalizes** them into a common schema (so "src_ip" from three vendors becomes one field) and **enriches** them (adding geolocation, asset owner, threat-intel reputation).
-3. **Correlation.** Rules stitch related events together across time and sources — e.g., *port scan from IP X* + *20 failed logins from IP X* + *1 success on an admin account* becomes one story, not 22 unrelated lines.
-4. **Alert.** When a correlation rule matches, the SIEM raises a prioritized alert (severity, affected asset, matched rule) and routes it to analysts or a ticketing/SOAR system.
+2. **Collection/aggregation.** Agents or collectors ship those logs to the SIEM. The SIEM **normalizes** them into a common format (so "src_ip" from three different vendors all becomes one field) and **enriches** them (adds extra context like geolocation, the asset owner, or a threat-intel reputation score).
+3. **Correlation.** Rules stitch related events together across time and sources. Example: *port scan from IP X* + *20 failed logins from IP X* + *1 success on an admin account* becomes one story, not 22 unrelated lines.
+4. **Alert.** When a correlation rule matches, the SIEM raises a ranked alert (severity, affected asset, matched rule) and routes it to analysts or a ticketing/SOAR system.
 5. **Response.** An analyst triages. If it's real: contain (quarantine the host, block the IP), remediate (patch, reset credentials), then **validate** the fix.
-6. **Tune & archive.** False positives feed back into rule tuning; raw logs are archived for retention and future forensics.
+6. **Tune & archive.** False positives feed back into rule tuning; raw logs get archived for retention and future forensics.
 
-The flow below traces that whole journey. Notice the two loops back to tuning — noise and lessons both make the rules smarter over time.
+The flow below traces that whole journey. Notice the two loops back to tuning — both noise and lessons learned make the rules smarter over time.
 
 ```mermaid
 flowchart LR
@@ -168,7 +214,7 @@ flowchart LR
 
 > 💡 **Tip:** Aggregation feeds *both* correlation (for live detection) and the archive (for retention). The same collected data catches attacks today and becomes forensic evidence next year.
 
-To make correlation concrete, here's the credential-stuffing story as a timed exchange between attacker, SIEM, and analyst — the same events, seen as they unfold.
+To make correlation concrete, here's the credential-stuffing story as a timed back-and-forth between attacker, SIEM, and analyst — the same events, seen as they happen.
 
 ```mermaid
 sequenceDiagram
@@ -190,7 +236,7 @@ sequenceDiagram
 
 ## 4. Real-World Examples 🌍
 
-**Detecting credential stuffing.** An attacker replays millions of stolen username/password pairs against a company's login page. On its own, each failed login looks harmless. But the SIEM's correlation rule spots the *pattern* — thousands of failures across many accounts from a small set of IPs — and fires one high-severity alert. Analysts block the source IPs and force password resets on any account that succeeded. Without aggregation and correlation, this would stay invisible, scattered across separate web-server logs.
+**Detecting credential stuffing.** An attacker replays millions of stolen username/password pairs against a company's login page. On its own, each failed login looks harmless. But the SIEM's correlation rule spots the *pattern* — thousands of failures across many accounts, all from a small set of IPs — and fires one high-severity alert. Analysts block the source IPs and force password resets on any account that succeeded. Without aggregation and correlation, this would stay invisible, scattered across separate web-server logs.
 
 **DLP stopping a leak.** An employee attaches a spreadsheet full of customer credit-card numbers to a personal webmail message. A **Data Loss Prevention** rule recognizes the card-number pattern heading to an unapproved destination, blocks the send, and alerts the security team. The data never leaves; the incident gets investigated.
 
@@ -202,12 +248,12 @@ sequenceDiagram
 
 > 📺 **Watch this topic —** [Security Tools (Professor Messer 4.4)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/security-tools-sy0-701/)
 
-Here's the toolkit at a glance. Skim it once, then read the notes below — each tool gets a plain-English explanation.
+Here's the whole toolkit at a glance. Skim it once, then read the notes below — each tool gets a plain-English explanation.
 
 | Tool / Protocol | What it does |
 |-----------------|--------------|
-| **SIEM** | Central platform: aggregates, correlates, alerts, reports on logs |
-| **SCAP** | Standard so scanners/benchmarks speak a common language |
+| **SIEM** | Central platform: aggregates, correlates, alerts, and reports on logs |
+| **SCAP** | A standard so scanners and benchmarks all speak a common language |
 | **Benchmarks** | Documented secure-config baselines (e.g., CIS Benchmarks) |
 | **Vulnerability scanners** | Find known weaknesses and missing patches |
 | **Antivirus / EDR** | Detect and quarantine malware on endpoints |
@@ -216,9 +262,11 @@ Here's the toolkit at a glance. Skim it once, then read the notes below — each
 | **NetFlow** | Flow records summarizing who-talked-to-whom on the network |
 | **Agent-based / agentless** | Two ways to collect data from monitored hosts |
 
-In short: the SIEM is the desk, scanners and benchmarks check the locks, DLP guards the exits, and NetFlow and SNMP traps watch the plumbing. Now the details.
+> 🔑 **In simple terms:** the SIEM is the desk, scanners and benchmarks check the locks, DLP guards the exits, and NetFlow and SNMP traps watch the plumbing. Now the details.
 
-**SCAP (Security Content Automation Protocol)** is a suite of open standards from NIST that lets security tools express checks and results in a common, machine-readable format. That means a scanner from one vendor and a benchmark from another can interoperate — no custom glue. A SCAP-content file for a compliance check looks, conceptually, like this:
+**SIEM (Security Information and Event Management)** is the central platform that pulls everything together — it aggregates logs, correlates them, raises alerts, and produces reports. When people say "the security desk," this is the software behind it.
+
+**SCAP (Security Content Automation Protocol)** is a set of open standards from NIST that lets security tools express their checks and results in one common, machine-readable format. Because of that shared format, a scanner from one vendor and a benchmark from another can work together — no custom glue needed. A SCAP content file for a compliance check looks, roughly, like this:
 
 ```xml
 <!-- SCAP/OVAL check: is the OS auto-updating? (conceptual excerpt) -->
@@ -230,18 +278,21 @@ In short: the SIEM is the desk, scanners and benchmarks check the locks, DLP gua
 
 A SCAP-capable scanner reads this and reports "pass/fail" against the benchmark — no custom scripting needed.
 
-**Benchmarks** are published secure-configuration guides — the most cited being the **CIS Benchmarks**. You scan a host against a benchmark to measure how far it has drifted from "hardened."
+**Benchmarks** are published secure-configuration guides. The most cited are the **CIS Benchmarks**. You scan a host against a benchmark to measure how far it has drifted from "hardened" (locked-down and secure).
 
 **Agent-based vs agentless** are the two ways to collect data from a host:
 
 ```text
-Agent-based:  install small software (agent) on each host -> it reports continuously
+Agent-based:  install small software (an "agent") on each host -> it reports continuously
 Agentless:    a central scanner reaches out over the network (SSH/WMI/API) -> no install
 ```
 
-Think of it as a resident nurse versus a visiting doctor. Agents give deep, continuous, offline-capable data — but you must deploy and maintain them. Agentless rolls out faster and can touch unmanaged devices — but gives shallower, point-in-time data and needs network reachability plus credentials.
+Think of it as a resident nurse versus a visiting doctor:
 
-**SNMP traps** — with the Simple Network Management Protocol, a device *pushes* an alert (a "trap") to a manager the moment something changes, instead of waiting to be polled:
+- **Agent-based** gives deep, continuous data and can work even when a host is offline — but you have to deploy and maintain agents everywhere.
+- **Agentless** rolls out faster and can reach unmanaged devices — but gives shallower, point-in-time data, and needs network access plus login credentials.
+
+**SNMP traps** — with SNMP (Simple Network Management Protocol), a device *pushes* an alert (called a "trap") to a manager the moment something changes, instead of waiting to be asked (polled):
 
 ```text
 # Conceptual: switch sends a linkDown trap the moment a port fails
@@ -249,9 +300,13 @@ snmptrap -v2c -c public monitor.example.com '' \
   IF-MIB::linkDown ifIndex i 3
 ```
 
-Traps give near-real-time infrastructure alerting — a port dies, a device reboots, you hear about it instantly.
+Traps give you near-real-time infrastructure alerting — a port dies or a device reboots, and you hear about it instantly.
 
-**NetFlow** captures **flow records** — metadata about conversations (source IP, destination IP, ports, bytes, duration) *without* the packet contents. It's the phone bill, not the recorded call. A record reads like:
+**NetFlow** captures **flow records** — metadata about network conversations (source IP, destination IP, ports, bytes, duration) *without* the actual contents.
+
+> 🔑 **In simple terms:** it's the phone bill, not the recorded call. You see who talked to whom and how much, but not what they said.
+
+A flow record reads like this:
 
 ```text
 SrcIP           DstIP           Proto  DstPort  Packets  Bytes
@@ -259,7 +314,7 @@ SrcIP           DstIP           Proto  DstPort  Packets  Bytes
 10.0.0.5        198.51.100.7    TCP    4444     50000    900M   <- suspicious volume/port
 ```
 
-NetFlow is how you spot a machine exfiltrating gigabytes to a strange host on an odd port — even when the traffic itself is encrypted.
+NetFlow is how you catch a machine quietly shipping gigabytes to a strange host on an odd port — even when the traffic itself is encrypted.
 
 **Vulnerability scanner** — a scan run (conceptual) and how to read it:
 
@@ -270,7 +325,11 @@ $ scanner scan --target 10.0.0.0/24 --policy full
 [INFO]   10.0.0.9   Open port 22 (SSH)
 ```
 
-Findings come ranked by severity, so you remediate the HIGH items first.
+Findings come ranked by severity, so you fix the HIGH items first.
+
+**Antivirus / EDR** detects malware on endpoints and quarantines it. EDR (Endpoint Detection and Response) is the more advanced, monitoring-heavy cousin of classic antivirus.
+
+**DLP (Data Loss Prevention)** watches for sensitive data (credit-card numbers, customer records) trying to leave the organization, and blocks it — as in the webmail example above.
 
 > 🖼️ *Suggested image: a simple diagram contrasting agent-based (icon inside each host) vs agentless (one central scanner with arrows reaching out to hosts).*
 
@@ -280,15 +339,15 @@ Findings come ranked by severity, so you remediate the HIGH items first.
 
 > 🔒 **Scope note:** Do this only on systems you own or in a dedicated lab (e.g., a local VM). Scanning or monitoring networks you don't control can be illegal.
 
-**Level-2 challenge — build a mini monitoring pipeline and validate it.** You'll stand up local log collection, write a detection, trigger it, respond, then tune. Adapt the steps to whatever SIEM/log tool you have — Splunk Free, Elastic/Wazuh, or Security Onion in a VM all work.
+**Level-2 challenge — build a mini monitoring pipeline and validate it.** You'll set up local log collection, write a detection, trigger it, respond, then tune. Adapt the steps to whatever SIEM/log tool you have — Splunk Free, Elastic/Wazuh, or Security Onion in a VM all work.
 
 1. **Aggregate.** Point at least two log sources at your tool — e.g., your Linux `auth`/`secure` log (system) plus a web server's `access` log (application). Confirm both are searchable in one place.
-2. **Baseline.** Search for normal activity so you know what "quiet" looks like (successful logins, typical request volume). Record it — you can't tune without a baseline.
+2. **Baseline.** Search for normal activity so you know what "quiet" looks like (successful logins, typical request volume). Write it down — you can't tune without a baseline.
 3. **Write a detection.** Create a rule for "5+ failed SSH logins from one IP within 1 minute, followed by a success." A classic brute-force correlation.
 4. **Trigger it.** From another lab host, attempt several failed SSH logins, then one correct login. Confirm your rule raises exactly one **alert** (correlated), not dozens of raw events.
-5. **Respond & quarantine.** Simulate response: block the source IP in a host firewall (`iptables`/`ufw` or a security-group rule) — that's your "quarantine" step.
-6. **Validate (required at Level 2).** Re-attempt the login from the blocked IP and confirm it now fails, *and* that no new alert path is left open. Validation = proving the remediation worked.
-7. **Tune.** Add an exception so a known automation/service account doesn't trip the rule, then re-run steps 4 and 6 to confirm you reduced false positives *without* creating a false negative for the real attack.
+5. **Respond & quarantine.** Simulate a response: block the source IP in a host firewall (`iptables`/`ufw` or a security-group rule) — that's your "quarantine" step.
+6. **Validate (required at Level 2).** Re-attempt the login from the blocked IP and confirm it now fails, *and* that no new way in is left open. Validation = proving the fix actually worked.
+7. **Tune.** Add an exception so a known automation/service account doesn't trip the rule, then re-run steps 4 and 6 to confirm you cut false positives *without* creating a false negative for the real attack.
 
 **Expected result:** one clean, high-severity alert on the attack; zero alerts on the whitelisted service account; the blocked IP verifiably unable to reconnect. If step 4 gave you a flood of alerts, your rule wasn't correlating — fix the rule, not just the noise.
 
@@ -298,13 +357,13 @@ Findings come ranked by severity, so you remediate the HIGH items first.
 
 **Collection & coverage**
 - **Pitfall:** Monitoring only servers and forgetting applications and infrastructure — attacks cross all three layers. Cover systems, applications, *and* infrastructure.
-- **Best practice:** Keep clocks synchronized (**NTP**) across all sources. Correlation is worthless if timestamps disagree.
+- **Best practice:** Keep clocks in sync (**NTP** — Network Time Protocol) across all sources. Correlation is useless if timestamps disagree.
 - **Best practice:** Aggregate centrally, so an attacker who wipes a host's local logs can't erase the copy already sitting in your SIEM.
 
 **Alerting & tuning**
 - **Pitfall:** Leaving default rules on and drowning in **false positives** → alert fatigue → analysts ignore the one alert that mattered (the Target lesson).
-- **Pitfall:** Over-tuning until rules are so narrow they miss real attacks (**false negatives**). Tune iteratively and review.
-- **Best practice:** Prioritize alerts by severity and asset criticality, so the most important ones surface first.
+- **Pitfall:** Over-tuning until rules are so narrow they miss real attacks (**false negatives**). Tune a little at a time and review.
+- **Best practice:** Rank alerts by severity and how critical the asset is, so the most important ones surface first.
 
 **Response**
 - **Pitfall:** Closing a ticket after remediation *without validation* — the fix may have failed silently. Always re-scan / re-check.
@@ -312,8 +371,8 @@ Findings come ranked by severity, so you remediate the HIGH items first.
 
 **Scanning & retention**
 - **Best practice:** Use **SCAP-based** benchmark scans for repeatable, standardized compliance checks instead of ad-hoc scripts.
-- **Best practice:** Choose credentialed scans over uncredentialed ones for accuracy — but protect and rotate those scan credentials carefully.
-- **Pitfall:** Archiving/deleting logs before the retention window ends — you may destroy breach evidence or violate regulations.
+- **Best practice:** Prefer credentialed scans (scans given a login) over uncredentialed ones for accuracy — but protect and rotate those scan credentials carefully.
+- **Pitfall:** Archiving/deleting logs before the retention window ends — you may destroy breach evidence or break regulations.
 
 ---
 
@@ -322,7 +381,7 @@ Findings come ranked by severity, so you remediate the HIGH items first.
 | Term | Definition |
 |------|------------|
 | **Log aggregation** | Collecting and normalizing logs from many sources into one central, searchable store. |
-| **Alert** | An automated notification that a rule detected a condition of interest. |
+| **Alert** | An automatic notification that a rule detected something worth noticing. |
 | **Alert tuning** | Refining detection rules to cut false positives without creating false negatives. |
 | **False positive / false negative** | A false alarm / a missed real attack, respectively. |
 | **Correlation** | Linking related events across time and sources into a single meaningful detection. |

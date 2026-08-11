@@ -1,6 +1,6 @@
 # Third-Party Risk Assessment and Management 🤝
 
-> **What you'll learn:** how organizations evaluate, contract with, and continuously watch the outside vendors and partners they depend on — and how to control the risk those third parties introduce.
+> **What you'll learn:** how organizations check, sign deals with, and keep an eye on the outside vendors and partners they depend on — and how to control the risk those vendors bring in.
 > **Prerequisites:** the earlier modules; basic computer literacy.
 
 | Domain | Objective | Module | Level |
@@ -18,15 +18,17 @@
 
 ## 1. In Plain English 🗣️
 
-Imagine you run a busy restaurant. You don't grow your own vegetables, forge your own knives, or process your own credit card payments. You rely on suppliers for all of it. Now suppose your vegetable supplier lets rats into their warehouse. Or your payment company gets hacked. Your customers get sick, or their card numbers get stolen — and it's *your* name in the news. You outsourced the work. You never outsourced the responsibility.
+Imagine you run a busy restaurant. You don't grow your own vegetables, make your own knives, or process your own credit card payments. You rely on suppliers for all of it.
 
-That is **third-party risk** in a nutshell. A "third party" is any outside organization your company relies on: a cloud provider, a payroll processor, a software vendor, a cleaning contractor with a key to the building, or a tiny startup whose code library sits deep inside your product. Every one of them can become a doorway an attacker uses to reach *you*.
+Now suppose your vegetable supplier lets rats into their warehouse. Or your payment company gets hacked. Your customers get sick, or their card numbers get stolen. And it's *your* name in the news. You handed off the work. You never handed off the responsibility.
 
-Think of it like your own house. You can lock every door and window, but the moment you hand a spare key to a plumber, a dog-walker, and a house-sitter, your security is only as good as *their* habits. A single careless key-holder can undo all your locks.
+That's **third-party risk** in a nutshell. A "third party" is any outside company you rely on. A cloud provider. A payroll processor. A software vendor. A cleaning contractor who has a key to the building. Even a tiny startup whose code sits deep inside your product. Any one of them can become a doorway an attacker uses to reach *you*.
 
-> 🔑 **Key idea:** You can delegate a task to a vendor, but you can never delegate the risk. If their weakness lets attackers into your systems or your customers' data, the accountability still lands on you.
+Think of it like your own house. You can lock every door and window. But the moment you hand a spare key to a plumber, a dog-walker, and a house-sitter, your security is only as good as *their* habits. One careless key-holder can undo all your locks.
 
-Why should a beginner care? Because some of the largest breaches in history didn't start with the victim company at all — they started with a vendor. Managing third-party risk means three simple habits: check who you let in, write the rules down in contracts, and never assume a vendor stays secure just because they looked secure the day you signed.
+> 🔑 **Key idea:** You can hand a task to a vendor, but you can never hand off the risk. If their weakness lets attackers into your systems or your customers' data, the blame still lands on you.
+
+Why should a beginner care? Because some of the biggest breaches in history didn't start with the victim company at all. They started with a vendor. Managing third-party risk comes down to three simple habits: check who you let in, write the rules down in contracts, and never assume a vendor stays secure just because they looked secure on the day you signed.
 
 > 🖼️ *Suggested image: a house with one front door heavily locked, but a side door held open by a labelled "vendor / contractor" key — showing that the weakest key-holder defines your real security.*
 
@@ -34,9 +36,11 @@ Why should a beginner care? Because some of the largest breaches in history didn
 
 ## 2. Core Concepts 📚
 
-Third-party risk management — often called **TPRM** or **vendor risk management** — is a *lifecycle*, not a one-time check. You assess a vendor before you hire them, select the best one carefully, lock the expectations into signed agreements, and then keep watching them for as long as the relationship lasts. This section walks every subtopic in that order.
+Managing vendor risk goes by a few names: **third-party risk management (TPRM)** or **vendor risk management**. The important thing is that it's a *lifecycle* — an ongoing cycle, not a one-time check. You check a vendor before you hire them, pick the best one carefully, lock the expectations into signed agreements, and then keep watching them for as long as you work together.
 
-The mindmap below groups the whole topic. Everything you need for the exam hangs off one of these four branches.
+> 🔑 **In simple terms:** it's like hiring a babysitter. You check references first, agree on the rules, then keep an eye on how things actually go.
+
+The mindmap below groups the whole topic into four branches. Everything you need for the exam hangs off one of them.
 
 ```mermaid
 mindmap
@@ -63,74 +67,74 @@ mindmap
       Rules of engagement
 ```
 
-In other words: **Assess** (get evidence), **Select** (choose wisely), **Agree** (write it down), **Monitor** (keep checking). Hold those four verbs in your head and every term below finds its home.
+Four verbs sum it up: **Assess** (get evidence), **Select** (choose wisely), **Agree** (write it down), **Monitor** (keep checking). Hold those four in your head and every term below finds its home.
 
 ### Vendor Assessment
 
 > 📺 **Watch this topic —** [Third-party Risk Assessment (Professor Messer 5.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/third-party-risk-assessment-sy0-701/)
 
-**Vendor assessment** is the process of examining a vendor's security posture — how good their defenses actually are — before and during the relationship. You don't take their word for it. You gather evidence. The main techniques:
+**Vendor assessment** means checking how good a vendor's defenses actually are — before *and* during the relationship. You don't just take their word for it. You gather evidence. Here are the main ways to do that:
 
-- **Penetration testing** — an authorized simulated attack against a system to find exploitable weaknesses before real attackers do. With a vendor, you either review the results of a pen test they already had done, or you negotiate the right to have one performed against the service they provide you. It answers one question: "if someone attacked this, would it hold?"
-- **Right-to-audit clause** — a contract term that gives *you* the legal right to inspect the vendor's security controls, processes, and sometimes their facilities — either yourself or through an appointed auditor. Without this clause in the contract, the vendor can simply refuse to let you look.
-- **Evidence of internal audits** — proof that the vendor regularly checks *itself*. A mature vendor has an internal audit function that reviews its own controls and produces reports. Asking to see these tells you whether security is a habit or a one-time show.
-- **Independent assessments** — reviews performed by a neutral outside party rather than the vendor's own staff. Because the assessor has no reason to hide problems, these carry more weight. Common examples: a **SOC 2 report** (System and Organization Controls — an independent auditor's report on a service provider's controls) and **ISO/IEC 27001 certification** (an internationally recognized information-security management standard).
-- **Supply chain analysis** — examining the *chain* of suppliers behind your vendor, because your vendor has vendors too. Software you buy may contain open-source components, cloud services, and hardware from dozens of other companies. A weakness anywhere in that chain can reach you. Supply chain analysis maps those dependencies and evaluates their risk.
+- **Penetration testing (pen test)** — a fake attack you're allowed to run against a system, to find weak spots before real attackers do. With a vendor, you either review the results of a pen test they already had done, or you get the right to run one against the service they give you. It answers one question: "if someone attacked this, would it hold?"
+- **Right-to-audit clause** — a line in the contract that gives *you* the legal right to inspect the vendor's security — their controls, their processes, sometimes even their offices — either yourself or through an auditor you appoint. Without this clause, the vendor can simply refuse to let you look.
+- **Evidence of internal audits** — proof that the vendor regularly checks *itself*. A mature vendor has its own audit team that reviews its controls and writes reports. Asking to see these tells you whether security is a real habit or a one-time show.
+- **Independent assessments** — reviews done by a neutral outsider, not the vendor's own staff. Because that outsider has no reason to hide problems, these carry more weight. Two common ones: a **SOC 2 report** (System and Organization Controls — an outside auditor's report on a service provider's controls) and **ISO/IEC 27001 certification** (a worldwide standard for managing information security).
+- **Supply chain analysis** — looking at the *chain* of suppliers behind your vendor, because your vendor has vendors too. The software you buy may contain open-source parts, cloud services, and hardware from dozens of other companies. A weak link anywhere in that chain can reach you. Supply chain analysis maps those links and rates their risk.
 
-The thing to remember: a confident answer on a form is not evidence. A signed independent report or a pen-test result is.
+> 🔑 **In simple terms:** a confident answer on a form is not evidence. A signed independent report or a pen-test result is.
 
 > 💡 **Tip:** "Trust, but verify" is the whole mindset. Treat every vendor claim like a stranger at your door saying "I'm the electrician" — you still check the ID badge before you let them in.
 
 ### Vendor Selection
 
-Before signing, you choose *which* vendor to trust. Two concepts dominate:
+Before signing, you choose *which* vendor to trust. Two ideas matter most here:
 
-- **Due diligence** — the homework you do before committing. It means investigating a vendor's financial stability, reputation, security certifications, legal history, and references, so you make an informed decision rather than a blind one. Skipping due diligence is how organizations end up bound to a vendor that quietly fails an audit six months later.
-- **Conflict of interest** — a situation where someone involved in the selection has a competing loyalty that could bias the decision. For example, if the manager choosing the vendor is related to the vendor's owner, or holds shares in the company, their judgment can't be trusted to serve your organization first. Identifying and disclosing conflicts of interest keeps vendor selection fair and defensible.
+- **Due diligence** — the homework you do before committing. You look into a vendor's finances, reputation, security certifications, legal history, and references, so you decide with your eyes open instead of blind. Skip it, and you can end up stuck with a vendor that quietly fails an audit six months later.
+- **Conflict of interest** — when someone helping pick the vendor has a competing loyalty that could bias the choice. Say the manager choosing the vendor is related to the vendor's owner, or owns shares in the company. Their judgment can't be trusted to put your organization first. Spotting and disclosing these conflicts keeps vendor selection fair and defensible.
 
 ### Agreement Types
 
 > 📺 **Watch this topic —** [Agreement Types (Professor Messer 5.3)](https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/agreement-types-sy0-701/)
 
-Once you've picked a vendor, you write the relationship down. Different documents serve different purposes, and Security+ expects you to know each acronym. Here they are in plain language first; the full comparison table is in Section 5.
+Once you've picked a vendor, you write the relationship down. Different documents do different jobs, and Security+ expects you to know each acronym. Here they are in plain language; the full comparison table is in Section 5.
 
-- **SLA — Service-Level Agreement:** commits the vendor to measurable performance levels (e.g., 99.9% uptime, four-hour response). It defines what "good enough" means, and often the penalties for missing it.
-- **MOA — Memorandum of Agreement:** a formal document describing agreed roles and responsibilities between parties. More binding and specific than an MOU.
-- **MOU — Memorandum of Understanding:** a document expressing a shared intention to work together. It signals goodwill and general direction, but is usually *not* legally enforceable.
-- **MSA — Master Service Agreement:** an overarching contract that sets the standard terms once (payment, liability, confidentiality), so individual projects don't renegotiate them every time.
-- **WO/SOW — Work Order / Statement of Work:** a document defining the specific deliverables, timeline, and scope for one piece of work — usually issued *under* an MSA.
-- **NDA — Non-Disclosure Agreement:** a legal contract obligating parties to keep shared confidential information secret.
-- **BPA — Business Partnership Agreement:** a contract between business partners defining ownership, responsibilities, profit sharing, and how disputes or exits are handled.
+- **SLA — Service-Level Agreement:** promises the vendor will hit measurable targets (like 99.9% uptime, or a four-hour response). It defines what "good enough" means, and often the penalty for missing it.
+- **MOA — Memorandum of Agreement:** a formal document spelling out agreed roles and responsibilities between the parties. More binding and specific than an MOU.
+- **MOU — Memorandum of Understanding:** a document saying two sides *intend* to work together. It shows goodwill and general direction, but usually can't be enforced in court.
+- **MSA — Master Service Agreement:** a big umbrella contract that sets the standard terms once (payment, liability, confidentiality), so you don't renegotiate them for every project.
+- **WO/SOW — Work Order / Statement of Work:** a document listing the exact deliverables, timeline, and scope for one piece of work — usually issued *under* an MSA.
+- **NDA — Non-Disclosure Agreement:** a legal contract that forces both sides to keep shared secrets secret.
+- **BPA — Business Partnership Agreement:** a contract between business partners covering ownership, responsibilities, how profits are split, and how disputes or exits are handled.
 
-A useful mental picture: an **MOU** is a handshake ("let's work together sometime"), an **MSA** is the master rulebook everyone signs once, and each **SOW** is a single game played under that rulebook. The **SLA** is the scoreboard that says exactly what "winning" looks like.
+Here's a picture that ties them together. An **MOU** is a handshake ("let's work together sometime"). An **MSA** is the master rulebook everyone signs once. Each **SOW** is a single game played under that rulebook. And the **SLA** is the scoreboard that says exactly what "winning" looks like.
 
 > 📝 **Exam tip:** Remember the enforceability spectrum — **MOU** = intentions (weakest), **MOA** = specific responsibilities, and a signed **SLA/MSA/SOW** = binding and measurable. The exam loves to ask which document *guarantees a performance metric*. The answer is the **SLA**.
 
 ### Vendor Monitoring
 
-Signing a contract is the start, not the end. A vendor secure at onboarding can drift into insecurity. **Vendor monitoring** is the ongoing verification that a vendor still meets expectations.
+Signing a contract is the start, not the end. A vendor that's secure on day one can slowly go downhill. **Vendor monitoring** is the ongoing checking that a vendor still meets your expectations.
 
-- **Questionnaires** — structured sets of security questions sent to vendors on a schedule to gauge their current posture (patching cadence, encryption, incident history). They scale well across many vendors but rely on honest self-reporting, so pair them with evidence.
-- **Rules of engagement (ROE)** — the agreed boundaries for any active testing (like a pen test) against a vendor's systems: what is in scope, what is off-limits, when testing may occur, and who to contact. ROE keeps authorized testing legal, safe, and non-disruptive.
+- **Questionnaires** — sets of security questions you send vendors on a schedule to see where they stand right now (how fast they patch, whether they encrypt, past incidents). They work well across many vendors at once, but they rely on the vendor answering honestly — so back them up with evidence.
+- **Rules of engagement (ROE)** — the agreed boundaries for any active testing (like a pen test) against a vendor's systems: what's in scope, what's off-limits, when testing can happen, and who to call. ROE keeps authorized testing legal, safe, and non-disruptive.
 
-Put simply: questionnaires are the routine check-up, and rules of engagement are the safety rules before anyone runs an actual test.
+> 🔑 **In simple terms:** questionnaires are the routine check-up. Rules of engagement are the safety rules you agree on before anyone runs an actual test.
 
 ---
 
 ## 3. How It Works (Step by Step) ⚙️
 
-The third-party risk lifecycle runs in a repeating loop. You don't just walk it once — a healthy program cycles back to monitoring forever, and re-assesses whenever something changes. Here's the mechanism, step by step:
+The third-party risk lifecycle runs in a loop. You don't just walk it once. A healthy program keeps cycling back to monitoring forever, and re-checks the vendor whenever something changes. Here's how it works, step by step:
 
-1. **Identify need & candidates** — the business decides it needs an outside service and shortlists vendors.
-2. **Due diligence** — investigate each candidate's finances, reputation, and certifications; screen for conflicts of interest.
-3. **Assess** — request independent assessments (SOC 2, ISO 27001), evidence of internal audits, and pen-test results; run supply chain analysis on their dependencies.
-4. **Select** — choose the best-fit vendor based on assessed risk versus benefit.
-5. **Contract** — negotiate agreements: MSA for umbrella terms, SOW for the specific work, SLA for performance, NDA for confidentiality, and a right-to-audit clause so you can inspect later.
-6. **Onboard** — grant only the access the vendor needs (least privilege) and record the relationship in a vendor inventory.
-7. **Monitor continuously** — send periodic questionnaires, review updated audit reports, and run authorized tests under agreed rules of engagement.
-8. **Offboard** — when the relationship ends, revoke access, retrieve or destroy your data, and confirm the NDA survives termination.
+1. **Identify need & candidates** — the business decides it needs an outside service and makes a shortlist of vendors.
+2. **Due diligence** — dig into each candidate's finances, reputation, and certifications; check for conflicts of interest.
+3. **Assess** — ask for independent assessments (SOC 2, ISO 27001), evidence of internal audits, and pen-test results; run supply chain analysis on their suppliers.
+4. **Select** — pick the best-fit vendor by weighing the risk against the benefit.
+5. **Contract** — negotiate the agreements: MSA for umbrella terms, SOW for the specific work, SLA for performance, NDA for confidentiality, and a right-to-audit clause so you can inspect later.
+6. **Onboard** — give the vendor only the access it needs (least privilege) and record the relationship in a vendor inventory (a running list of all your vendors).
+7. **Monitor continuously** — send questionnaires on a schedule, review updated audit reports, and run authorized tests under agreed rules of engagement.
+8. **Offboard** — when the relationship ends, cut off access, get back or destroy your data, and confirm the NDA still holds after the contract ends.
 
-The flowchart below shows the loop, including the two decision points where you can bounce a vendor back or exit the relationship entirely.
+The flowchart below shows the loop, including the two decision points where you can send a vendor back or exit the relationship for good.
 
 ```mermaid
 flowchart TD
@@ -148,7 +152,7 @@ flowchart TD
     J --> A
 ```
 
-The one exchange people find hardest is the *right-to-audit* moment — you asking, the vendor answering. The sequence below shows why that clause matters: without it written into the contract, the vendor can politely say no.
+The moment people find hardest is the *right-to-audit* exchange — you asking, the vendor answering. The diagram below shows why that clause matters: without it in the contract, the vendor can politely say no.
 
 ```mermaid
 sequenceDiagram
@@ -168,21 +172,21 @@ sequenceDiagram
 
 ## 4. Real-World Examples 🌍
 
-**The retail HVAC breach (2013).** A major U.S. retailer suffered one of the largest card-data breaches on record. Attackers didn't break the retailer's front door — they stole network credentials belonging to a **heating and air-conditioning contractor** that had remote access for maintenance. From that vendor's foothold, they pivoted into the payment systems. Lessons: segment vendor access, apply least privilege, and monitor third-party connections. Proper vendor assessment and network segmentation could have contained it.
+**The retail HVAC breach (2013).** A major U.S. retailer suffered one of the biggest card-data breaches on record. The attackers didn't break in through the retailer's front door. They stole network login details from a **heating and air-conditioning contractor** that had remote access for maintenance. From that vendor's foothold, they moved into the payment systems. The lessons: keep vendor access separate from the rest of your network, give vendors only what they need, and watch third-party connections. Proper vendor assessment and network segmentation could have contained it.
 
-**The software supply-chain compromise (2020).** Attackers compromised the build system of a widely used network-management software vendor and slipped malicious code into a routine software update. Thousands of organizations that trusted that update — including government agencies — installed the backdoor themselves. This is **supply chain analysis** made vivid: you inherit the security of everyone whose code runs in your environment, even code you never wrote.
+**The software supply-chain compromise (2020).** Attackers broke into the build system of a widely used network-management software vendor and slipped malicious code into a normal software update. Thousands of organizations that trusted that update — including government agencies — installed the backdoor themselves. This is **supply chain analysis** made real: you inherit the security of everyone whose code runs in your environment, even code you never wrote.
 
-**A realistic SLA scenario.** A hospital signs a cloud vendor with an SLA promising 99.99% uptime and encryption at rest. Six months in, an outage exceeds the SLA. Because the performance target and remedy were written down, the hospital invokes the SLA's service credits and, more importantly, uses the **right-to-audit clause** to inspect the vendor's incident response — turning a vague complaint into an enforceable review.
+**A realistic SLA scenario.** A hospital signs a cloud vendor with an SLA promising 99.99% uptime and encryption at rest. Six months in, an outage blows past the SLA. Because the target and the remedy were written down, the hospital claims the SLA's service credits and — more importantly — uses the **right-to-audit clause** to inspect the vendor's incident response. That turns a vague complaint into an enforceable review.
 
-> 🔑 **Key idea:** Notice the pattern across all three stories. The victim did nothing "wrong" at their own perimeter. The risk walked in through a trusted vendor door. That is exactly why assessment and monitoring exist.
+> 🔑 **Key idea:** Notice the pattern across all three stories. The victim did nothing "wrong" at its own perimeter. The risk walked in through a trusted vendor door. That's exactly why assessment and monitoring exist.
 
 ---
 
 ## 5. Tools of the Trade 🧰
 
-For governance topics like this, the "tools" are frameworks, report types, and the agreement documents themselves. Don't be intimidated by the acronyms — each one is just a named piece of paper with a specific job.
+For a governance topic like this, the "tools" are frameworks, report types, and the agreement documents themselves. Don't let the acronyms scare you. Each one is just a named piece of paper with a specific job.
 
-**Agreement-type acronyms — the must-memorize table.** Read it top to bottom by the "Binding?" column: the further down toward "usually not binding," the closer you are to a handshake rather than a contract.
+**Agreement-type acronyms — the must-memorize table.** This shows each document, what it's for, and whether it's legally binding. Read down the "Binding?" column: the closer you get to "usually not binding," the closer you are to a handshake rather than a real contract.
 
 | Acronym | Full name | Purpose | Binding? |
 |---------|-----------|---------|----------|
@@ -194,9 +198,9 @@ For governance topics like this, the "tools" are frameworks, report types, and t
 | **NDA** | Non-Disclosure Agreement | Obligates parties to keep shared confidential information secret | Yes, enforceable |
 | **BPA** | Business Partnership Agreement | Defines partner ownership, responsibilities, profit sharing, and exit terms | Yes, enforceable |
 
-The one to remember is the odd one out: the **MOU** is the only entry that is usually *not* enforceable. If an exam question describes a "non-binding statement of intent," it's pointing straight at the MOU.
+The one to remember is the odd one out: the **MOU** is the only entry that's usually *not* enforceable. If an exam question describes a "non-binding statement of intent," it's pointing straight at the MOU.
 
-**Independent assessment reports** — request one of these instead of trusting a checkbox:
+**Independent assessment reports** — ask for one of these instead of trusting a checkbox:
 
 ```text
 SOC 2 Type II   -> Independent auditor tests a service provider's controls
@@ -206,7 +210,7 @@ ISO/IEC 27001   -> Certification that a formal Information Security
                    Management System (ISMS) exists and is audited.
 ```
 
-The distinction that trips people up: a **Type II** report watches the controls *work over months*, while a **Type I** just confirms they *existed on one day*. Type II is the stronger proof. Ask for the *latest* report and check its date and scope — an old or narrowly scoped report can hide the systems you actually care about.
+Here's the part that trips people up. A **Type II** report watches the controls *work over months*. A **Type I** just confirms they *existed on one day*. So Type II is the stronger proof. Always ask for the *latest* report and check its date and scope — an old or narrow report can hide the very systems you care about.
 
 **A vendor security questionnaire (excerpt)** — the recurring monitoring tool:
 
@@ -218,7 +222,7 @@ The distinction that trips people up: a **Type II** report watches the controls 
 5. Do you use subcontractors that process our data? (list them)
 ```
 
-Question 5 is your **supply chain analysis** hook — it reveals the fourth parties hiding behind your vendor.
+Question 5 is your **supply chain analysis** hook — it reveals the "fourth parties" hiding behind your vendor.
 
 **Rules of engagement (ROE) — a scoping snippet** for authorized testing:
 
@@ -230,9 +234,9 @@ Emergency:     stop testing immediately and call +1-555-0100 on any outage
 Authorization: signed by vendor CISO on file  <- required before any test
 ```
 
-Read that last line first every time. The signed authorization is what separates a legitimate test from a crime.
+Read that last line first, every time. The signed authorization is what separates a legitimate test from a crime.
 
-> ⚠️ **Warning:** Never run a penetration test against a vendor (or anyone) without written authorization and agreed rules of engagement. Unauthorized testing is illegal, regardless of good intent.
+> ⚠️ **Warning:** Never run a penetration test against a vendor (or anyone) without written authorization and agreed rules of engagement. Unauthorized testing is illegal, no matter how good your intentions.
 
 > 🖼️ *Suggested image: a simple hierarchy diagram — "You" at the top, your direct "Vendor" below, and several smaller "Subcontractors / open-source libraries" beneath that, with the whole lower tier circled and labelled "supply chain — you inherit this risk."*
 
@@ -242,7 +246,7 @@ Read that last line first every time. The signed authorization is what separates
 
 *Scope note: this is a paper exercise. No systems are touched; all testing referenced is hypothetical and would require written authorization.*
 
-Because this is a **capstone** governance topic, your practice is to run a small third-party risk *engagement* end to end and produce the deliverables — the same skeleton a real analyst would use.
+Because this is a **capstone** governance topic, your practice is to run a small third-party risk *engagement* from start to finish and produce the deliverables — the same skeleton a real analyst would use.
 
 **Scenario:** Your company wants to adopt "PayFlow," a startup payment-processing SaaS, to handle customer card data.
 
@@ -292,20 +296,20 @@ Vendor Risk Report — PayFlow
 
 **Common mistakes**
 - **Assessing once, never again.** Vendors drift; a clean report at signing says nothing about today. Re-assess on a schedule.
-- **No right-to-audit clause.** Without it in writing, you have no lever to inspect a vendor when something looks wrong.
-- **Trusting questionnaires alone.** Self-reported answers can be optimistic or dishonest. Back them with independent evidence.
-- **Ignoring the supply chain.** Focusing only on your direct vendor while their subcontractors quietly process your data is a blind spot attackers exploit.
+- **No right-to-audit clause.** Without it in writing, you have no way to force an inspection when something looks wrong.
+- **Trusting questionnaires alone.** Self-reported answers can be too rosy or flat-out dishonest. Back them with independent evidence.
+- **Ignoring the supply chain.** Watching only your direct vendor while their subcontractors quietly handle your data is a blind spot attackers love.
 - **Over-provisioning vendor access.** Giving a contractor broad network access "for convenience" is exactly how the HVAC breach happened.
-- **Confusing MOU with a binding contract.** An MOU is a handshake in writing, not an enforceable guarantee.
-- **Undisclosed conflicts of interest** biasing vendor selection toward a friend's or relative's company.
+- **Confusing an MOU with a binding contract.** An MOU is a handshake in writing, not an enforceable guarantee.
+- **Undisclosed conflicts of interest** tilting vendor selection toward a friend's or relative's company.
 
 **Best practices**
-- Apply **least privilege** to every vendor connection and segment it from critical systems.
-- Maintain a **vendor inventory** with each vendor's data access, risk rating, and last assessment date.
-- Bake **right-to-audit, SLA, and NDA** terms into contracts by default.
+- Apply **least privilege** to every vendor connection and keep it separated from critical systems.
+- Keep a **vendor inventory** listing each vendor's data access, risk rating, and last assessment date.
+- Build **right-to-audit, SLA, and NDA** terms into contracts by default.
 - Require **independent assessments** (SOC 2 Type II / ISO 27001) and check their date and scope.
-- Define **rules of engagement** in writing before any authorized testing.
-- Plan **offboarding** up front: revoke access, reclaim or destroy data, confirm surviving NDA terms.
+- Set out **rules of engagement** in writing before any authorized testing.
+- Plan **offboarding** up front: cut off access, reclaim or destroy data, confirm the NDA still holds.
 
 > 💡 **Tip:** If you fix only one thing today, make it the **vendor inventory**. You can't monitor, re-assess, or offboard a vendor you forgot you had.
 
@@ -315,10 +319,10 @@ Vendor Risk Report — PayFlow
 
 | Term | Definition |
 |------|------------|
-| **Third-party risk** | The risk introduced to your organization by outside vendors and partners you depend on. |
-| **Vendor assessment** | Evaluating a vendor's security posture using evidence such as audits, assessments, and pen-test results. |
-| **Penetration testing** | An authorized simulated attack to find exploitable weaknesses before real attackers do. |
-| **Right-to-audit clause** | A contract term granting you the legal right to inspect a vendor's controls. |
+| **Third-party risk** | The risk brought to your organization by outside vendors and partners you depend on. |
+| **Vendor assessment** | Checking a vendor's security using evidence such as audits, assessments, and pen-test results. |
+| **Penetration testing** | An authorized fake attack to find exploitable weak spots before real attackers do. |
+| **Right-to-audit clause** | A contract term giving you the legal right to inspect a vendor's controls. |
 | **Internal audit** | A vendor's self-review of its own controls; evidence of it shows security maturity. |
 | **Independent assessment** | A security review by a neutral third party (e.g., SOC 2, ISO 27001). |
 | **Supply chain analysis** | Examining the chain of suppliers behind your vendor for inherited risk. |
