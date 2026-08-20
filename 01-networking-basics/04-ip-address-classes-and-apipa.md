@@ -334,3 +334,224 @@ flowchart LR
 - **Cloudflare Learning Center** — What is an IP address? / private vs public: https://www.cloudflare.com/learning/network-layer/what-is-an-ip-address/
 - **Microsoft Learn** — DHCP and APIPA behavior on Windows.
 - **Hands-on idea:** In **Cisco Packet Tracer**, build a small LAN with a DHCP server, assign a `192.168.1.0/24` scope, then **stop the DHCP service** and watch a PC fall back to a `169.254.x.x` APIPA address in its IP config. Confirm it can ping another APIPA host but not the gateway.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What decides the class of an IPv4 address?
+
+- A. The last octet
+- B. The subnet mask only
+- C. The value of the first octet
+- D. The number of hosts
+
+<details><summary>Answer</summary>
+
+**C.** The class is decided by the value of the first octet alone.
+
+</details>
+
+**Q2.** What is the first-octet range for Class C?
+
+- A. 1–126
+- B. 128–191
+- C. 192–223
+- D. 224–239
+
+<details><summary>Answer</summary>
+
+**C.** Class C spans first-octet values 192–223; 128–191 is Class B and 1–126 is Class A.
+
+</details>
+
+**Q3.** Which address range is used by APIPA?
+
+- A. 192.254.0.0/16
+- B. 169.254.0.0/16
+- C. 172.16.0.0/12
+- D. 127.0.0.0/8
+
+<details><summary>Answer</summary>
+
+**B.** APIPA self-assigns from 169.254.0.0/16 when DHCP fails; 192.254 is a common distractor.
+
+</details>
+
+**Q4.** What is the default subnet mask for a Class A network?
+
+- A. 255.255.255.0 (/24)
+- B. 255.255.0.0 (/16)
+- C. 255.0.0.0 (/8)
+- D. 255.255.255.255 (/32)
+
+<details><summary>Answer</summary>
+
+**C.** Class A uses 255.0.0.0 (/8); B is /16 and C is /24.
+
+</details>
+
+**Q5.** Which class is reserved for multicast?
+
+- A. Class B
+- B. Class C
+- C. Class D
+- D. Class E
+
+<details><summary>Answer</summary>
+
+**C.** Class D (224–239) is reserved for multicast; Class E (240–255) is experimental.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is the usable Class A first-octet range 1–126 rather than 1–127?
+
+- A. 127 belongs to Class B
+- B. 127.0.0.0 is reserved for loopback
+- C. 127 is a private range
+- D. 127 is the broadcast address
+
+<details><summary>Answer</summary>
+
+**B.** 127.0.0.0 is carved out for loopback, so the usable Class A range stops at 126.
+
+</details>
+
+**Q7.** Why does a /24 network have 254 usable hosts, not 256?
+
+- A. Two addresses are reserved for the gateway
+- B. Subtract the network ID (all host bits 0) and the broadcast (all host bits 1)
+- C. DHCP always reserves 2 addresses
+- D. Class C only allows 254 by law
+
+<details><summary>Answer</summary>
+
+**B.** Usable hosts = total − 2 because the network ID and broadcast address can't be assigned to devices.
+
+</details>
+
+**Q8.** Which of the following correctly lists the three RFC 1918 private ranges?
+
+- A. 10.0.0.0/8, 172.16.0.0–172.31.255.255, 192.168.0.0/16
+- B. 10.0.0.0/8, 172.0.0.0–172.255.255.255, 192.168.0.0/16
+- C. 11.0.0.0/8, 172.16.0.0/16, 193.168.0.0/16
+- D. 10.0.0.0/16, 169.254.0.0/16, 192.168.0.0/24
+
+<details><summary>Answer</summary>
+
+**A.** The private ranges are 10.0.0.0/8, only 172.16–172.31, and 192.168.0.0/16.
+
+</details>
+
+**Q9.** What does an APIPA address indicate about network configuration?
+
+- A. The device has full Internet access
+- B. DHCP failed; the address is link-local with no default gateway and no Internet
+- C. The device is on a public network
+- D. IPsec is misconfigured
+
+<details><summary>Answer</summary>
+
+**B.** APIPA is a self-assigned link-local address (no gateway, no Internet) that signals the host never reached a DHCP server.
+
+</details>
+
+**Q10.** Why was classful addressing considered wasteful?
+
+- A. Classes overlapped and caused collisions
+- B. Fixed sizes forced, e.g., a 300-host network to take a whole Class B (65,534 hosts) because Class C (254) was too small
+- C. Classes required too much CPU to compute
+- D. Classes couldn't be routed
+
+<details><summary>Answer</summary>
+
+**B.** Fixed block sizes left huge gaps — a 300-host need jumped to a Class B — which is why CIDR/subnetting replaced strict classes.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A user's PC shows `169.254.12.9` and can't reach the Internet. What happened and what should you check?
+
+- A. The PC has a public IP; check the ISP
+- B. DHCP failed (APIPA); check the cable/switch port, VLAN, and the DHCP server/scope
+- C. The subnet mask is /8; change it to /24
+- D. IPsec blocked traffic; disable it
+
+<details><summary>Answer</summary>
+
+**B.** A 169.254.x.x address means the PC never got a lease; troubleshoot the DHCP path — cabling, switch port, VLAN, and DHCP service.
+
+</details>
+
+**Q12.** A firewall logs inbound packets on its public interface with source `10.5.5.5`. What is the concern and correct action?
+
+- A. It's a valid public host; allow it
+- B. A spoofed RFC 1918 source; drop it via anti-spoofing/bogon filtering
+- C. It's a multicast group; join it
+- D. It's an APIPA host; assign it a gateway
+
+<details><summary>Answer</summary>
+
+**B.** RFC 1918 addresses are never routed publicly, so an inbound 10.x source is spoofed and should be dropped by anti-spoofing filters.
+
+</details>
+
+**Q13.** You must assign addresses to a network needing exactly 300 hosts. Under strict classful rules, what is the problem, and what modern approach solves it?
+
+- A. Class C works fine; no problem exists
+- B. Class C (254) is too small and Class B (65,534) wastes addresses; subnetting/CIDR solves it by sizing the network flexibly
+- C. Use Class D multicast to hold 300 hosts
+- D. Use APIPA to extend the host count
+
+<details><summary>Answer</summary>
+
+**B.** 300 hosts exceed a Class C but a Class B wastes tens of thousands of addresses; CIDR/subnetting lets you size the block appropriately.
+
+</details>
+
+**Q14.** A network suddenly shows a mix of APIPA addresses and hosts with wrong gateway/DNS settings. What security scenario should you suspect?
+
+- A. IPv6 tunneling is misconfigured
+- B. A rogue DHCP server handing out bad leases while the legit server is unreachable
+- C. A Class E experimental deployment
+- D. Loopback exhaustion
+
+<details><summary>Answer</summary>
+
+**B.** APIPA (legit DHCP failing) mixed with bad gateway/DNS leases is a classic sign of a rogue DHCP server.
+
+</details>
+
+**Q15.** Given the address `172.20.5.10`, is it private, and how do you know?
+
+- A. Public — the whole 172 block is public
+- B. Private — it falls within 172.16.0.0–172.31.255.255 (RFC 1918)
+- C. Private — because all 172.x.x.x is private
+- D. APIPA — 172 is the link-local range
+
+<details><summary>Answer</summary>
+
+**B.** Only 172.16–172.31 is private, and 172.20 falls inside that range, so the address is private and needs NAT to reach the Internet.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

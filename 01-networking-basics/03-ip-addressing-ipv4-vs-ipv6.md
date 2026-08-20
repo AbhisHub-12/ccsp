@@ -280,3 +280,224 @@ flowchart LR
 - **Cisco Learning Network / Microsoft Learn** — IPv6 addressing fundamentals for CCNA and enterprise deployment.
 - **IETF** — IPv6 is defined by the IETF; consult the current IPv6 specification RFCs for authoritative detail.
 - 🧪 **Hands-on idea:** In **Cisco Packet Tracer**, build a small topology, assign both IPv4 and IPv6 addresses (dual-stack), and ping across a router. Then open **Wireshark** on a real interface and compare an IPv4 packet header to an IPv6 one.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How many bits are in an IPv4 address versus an IPv6 address?
+
+- A. IPv4 = 64 bits, IPv6 = 128 bits
+- B. IPv4 = 32 bits, IPv6 = 128 bits
+- C. IPv4 = 32 bits, IPv6 = 64 bits
+- D. IPv4 = 16 bits, IPv6 = 32 bits
+
+<details><summary>Answer</summary>
+
+**B.** IPv4 is 32 bits (four octets) and IPv6 is 128 bits (eight hex groups).
+
+</details>
+
+**Q2.** How is an IPv4 address written?
+
+- A. Eight groups of hexadecimal separated by colons
+- B. Four decimal octets separated by dots
+- C. A single 32-digit decimal number
+- D. Binary with spaces
+
+<details><summary>Answer</summary>
+
+**B.** IPv4 is written in dotted decimal — four octets (0–255) separated by dots, e.g. 192.168.0.1.
+
+</details>
+
+**Q3.** Roughly how many addresses does IPv4 provide?
+
+- A. About 340 undecillion
+- B. About 4.3 billion
+- C. About 65,534
+- D. About 4.3 million
+
+<details><summary>Answer</summary>
+
+**B.** IPv4's 32-bit space yields about 4.3 billion addresses; IPv6's 128-bit space yields about 340 undecillion.
+
+</details>
+
+**Q4.** At which OSI layer is an IP address assigned?
+
+- A. Layer 2 (Data Link)
+- B. Layer 4 (Transport)
+- C. Layer 3 (Network)
+- D. Layer 7 (Application)
+
+<details><summary>Answer</summary>
+
+**C.** An IP address is a Layer 3 (Network layer) logical identifier.
+
+</details>
+
+**Q5.** What does the `::` shorthand mean in an IPv6 address?
+
+- A. A separator between network and host
+- B. One run of consecutive all-zero groups, usable once per address
+- C. The end of the address
+- D. A multicast prefix
+
+<details><summary>Answer</summary>
+
+**B.** `::` replaces one run of consecutive all-zero groups and may be used only once in an address.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does IPv4 rely on NAT but IPv6 does not?
+
+- A. IPv6 has no host portion
+- B. IPv4's address space is too small so NAT lets many devices share one public address; IPv6's 2¹²⁸ space makes NAT unnecessary
+- C. NAT is required by the IPv6 spec
+- D. IPv6 uses broadcast instead of NAT
+
+<details><summary>Answer</summary>
+
+**B.** NAT stretches IPv4's scarce ~4.3 billion addresses; IPv6's vast space removes address scarcity, so NAT isn't needed.
+
+</details>
+
+**Q7.** What replaced ARP and broadcast in IPv6?
+
+- A. DHCP replaced ARP; IPv6 keeps broadcast
+- B. NDP replaces ARP, and IPv6 has no broadcast (uses multicast/anycast)
+- C. ICMP replaced ARP; broadcast is unchanged
+- D. SLAAC replaced ARP and broadcast both
+
+<details><summary>Answer</summary>
+
+**B.** IPv6 uses NDP (Neighbor Discovery Protocol) instead of ARP and drops broadcast entirely, using multicast and anycast.
+
+</details>
+
+**Q8.** Why is the IPv6 header described as faster to route than IPv4's?
+
+- A. It is larger and carries more data
+- B. Rarely used/optional fields were moved into extension headers, keeping the main fixed header simple so routers process the common case faster
+- C. It has a header checksum that IPv4 lacks
+- D. It uses decimal instead of hex
+
+<details><summary>Answer</summary>
+
+**B.** IPv6 moved optional fields into extension headers, simplifying the main header so routers do less work per packet.
+
+</details>
+
+**Q9.** What is anycast, a delivery mode IPv6 supports but IPv4 does not?
+
+- A. One-to-all delivery
+- B. One-to-nearest delivery (data sent to the nearest node in a group)
+- C. One-to-one delivery only
+- D. Encrypted broadcast
+
+<details><summary>Answer</summary>
+
+**B.** Anycast delivers to the nearest node in a group, useful for CDNs; IPv6 supports it, IPv4 does not.
+
+</details>
+
+**Q10.** How is IPsec treated differently in IPv4 versus IPv6?
+
+- A. IPsec is mandatory in IPv4 and optional in IPv6
+- B. IPsec is optional/external in IPv4, but built-in support is mandatory in the IPv6 specification
+- C. IPsec does not exist for IPv6
+- D. Both stacks always enforce IPsec by default
+
+<details><summary>Answer</summary>
+
+**B.** IPv4 relies on external/optional IPsec; the IPv6 spec mandates IPsec support (though enforcement depends on deployment).
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Your firewall carefully filters IPv4, yet an internal host is still reachable from outside. What is the likely cause and fix?
+
+- A. NAT is disabled; re-enable NAT for security
+- B. An unfiltered IPv6 stack is bypassing IPv4-only rules; apply matching rules to both stacks or disable IPv6 if unused
+- C. The subnet mask is wrong; widen it
+- D. IPsec is enabled and must be turned off
+
+<details><summary>Answer</summary>
+
+**B.** IPv6 traffic bypasses IPv4-only rules; the material stresses firewalling both stacks or disabling the unused one.
+
+</details>
+
+**Q12.** A colleague argues "we're safe because NAT hides our internal IPv4 addresses." Why is this reasoning flawed per the notes?
+
+- A. NAT actually exposes addresses
+- B. NAT is an address-conservation trick, not a firewall — it doesn't authenticate or inspect traffic, so it isn't security
+- C. NAT only works on IPv6
+- D. NAT encrypts all traffic
+
+<details><summary>Answer</summary>
+
+**B.** NAT hides addresses as a side effect of conserving them but provides no authentication or inspection; a firewall provides security.
+
+</details>
+
+**Q13.** A network wants to migrate to IPv6 without breaking existing IPv4-only services. What approach do the notes recommend?
+
+- A. Immediately disable IPv4 everywhere
+- B. Run dual-stack (both protocols on devices) and use tunneling where needed for a gradual transition
+- C. Rely on NAT to translate IPv4 into IPv6 directly
+- D. Assign every host a Class E address
+
+<details><summary>Answer</summary>
+
+**B.** Since IPv4 and IPv6 aren't directly compatible, dual-stack plus tunneling enables gradual co-existence.
+
+</details>
+
+**Q14.** On an IPv6 LAN, an attacker sends rogue router advertisements to redirect traffic. Which category of attack is this, and what layer protocol is being abused?
+
+- A. ARP spoofing abusing IPv4 ARP
+- B. An NDP-based attack (rogue RAs / neighbor spoofing) abusing IPv6 Neighbor Discovery
+- C. A SYN flood abusing TCP
+- D. A DNS amplification abusing UDP
+
+<details><summary>Answer</summary>
+
+**B.** Rogue router advertisements and neighbor spoofing are NDP-based attacks specific to IPv6's Neighbor Discovery Protocol.
+
+</details>
+
+**Q15.** You need to explain in one line why a packet's IP address normally stays the same across routers while its MAC framing changes. Which statement is correct?
+
+- A. IP changes at every hop; MAC is end-to-end
+- B. IP is the end-to-end identity; MAC is the local delivery detail rewritten at each hop (barring NAT)
+- C. Both IP and MAC change at every hop
+- D. Neither changes because routers only forward frames
+
+<details><summary>Answer</summary>
+
+**B.** The IP address is the end-to-end identity (unchanged barring NAT), while Layer-2 MAC framing is re-done for each local hop.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

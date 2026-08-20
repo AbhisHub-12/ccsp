@@ -319,3 +319,224 @@ flowchart LR
 - **OpenSSH manual (`man ssh`, `man sshd`):** authoritative reference for the most common SSH implementation.
 - **Hands-on idea (Wireshark):** Capture a Telnet session on a lab network and reassemble the TCP stream — you'll see the password in plain text. Repeat with SSH and confirm you see only encrypted bytes. This one experiment makes the security difference unforgettable.
 - **Hands-on idea (Packet Tracer):** Configure SSH on a Cisco router/switch (`crypto key generate rsa`, `transport input ssh`) and verify Telnet is refused.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What TCP port does Telnet use?
+
+- A. TCP 21
+- B. TCP 22
+- C. TCP 23
+- D. TCP 25
+
+<details><summary>Answer</summary>
+
+**C.** Telnet operates on TCP port 23.
+
+</details>
+
+**Q2.** What TCP port does SSH use?
+
+- A. TCP 22
+- B. TCP 23
+- C. TCP 443
+- D. TCP 80
+
+<details><summary>Answer</summary>
+
+**A.** SSH operates on TCP port 22.
+
+</details>
+
+**Q3.** What is Telnet's fatal security flaw?
+
+- A. It uses too much bandwidth
+- B. It transmits all data, including credentials, in plain text
+- C. It only works on trusted LANs
+- D. It requires a private key
+
+<details><summary>Answer</summary>
+
+**B.** Telnet sends everything, including login credentials, in plaintext, so anyone sniffing can read it.
+
+</details>
+
+**Q4.** What does SSH stand for?
+
+- A. Simple Session Handler
+- B. Secure Shell
+- C. Secure Socket Host
+- D. System Shell Host
+
+<details><summary>Answer</summary>
+
+**B.** SSH = Secure Shell — a secure command-line session.
+
+</details>
+
+**Q5.** Which protocol is the recommended replacement for Telnet?
+
+- A. FTP
+- B. HTTP
+- C. SSH
+- D. SNMP
+
+<details><summary>Answer</summary>
+
+**C.** SSH is the encrypted replacement for Telnet and the modern default for remote administration.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does SSH protect the credentials that Telnet exposes?
+
+- A. It sends the password before encryption
+- B. It negotiates encryption first, so authentication and all traffic ride inside an encrypted tunnel
+- C. It uses a longer password
+- D. It changes the port number
+
+<details><summary>Answer</summary>
+
+**B.** SSH encrypts before you type your password; Telnet never encrypts, which is the single ordering difference that makes SSH safe.
+
+</details>
+
+**Q7.** What is the purpose of the SSH host key?
+
+- A. To encrypt file transfers
+- B. To let the client verify the server's identity, defeating IP/DNS spoofing
+- C. To authenticate the user
+- D. To assign the session port
+
+<details><summary>Answer</summary>
+
+**B.** The server presents its host key so the client confirms it's the right machine; an impostor can't reproduce it, defeating spoofing/MITM.
+
+</details>
+
+**Q8.** What is the advantage of key-based authentication over passwords in SSH?
+
+- A. The public key never leaves the server
+- B. The private key never crosses the network and isn't a guessable/reusable password
+- C. It disables encryption for speed
+- D. It removes the need for a host key
+
+<details><summary>Answer</summary>
+
+**B.** With key-based auth the private key stays on your machine and isn't a reusable password, reducing brute-force and credential-theft risk.
+
+</details>
+
+**Q9.** Beyond an interactive shell, what secure services does SSH also provide?
+
+- A. DNS resolution and DHCP
+- B. Secure file transfer (SFTP/SCP) and port forwarding/tunneling
+- C. Web hosting
+- D. VLAN tagging
+
+<details><summary>Answer</summary>
+
+**B.** SSH doubles as a secure transport for SFTP/SCP file transfer and for port forwarding ("SSH tunneling").
+
+</details>
+
+**Q10.** Which files store, respectively, trusted server host keys and the public keys allowed to log in?
+
+- A. `hosts` and `passwd`
+- B. `known_hosts` and `authorized_keys`
+- C. `resolv.conf` and `sshd_config`
+- D. `id_rsa` and `id_rsa.pub`
+
+<details><summary>Answer</summary>
+
+**B.** `known_hosts` caches trusted server host keys; `authorized_keys` lists the public keys permitted to log in.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A packet capture on a switch shows a router's admin password in readable text. What happened and how do you fix it?
+
+- A. The password was too short; lengthen it
+- B. The router is managed over Telnet (plaintext); disable Telnet, enable SSH, rotate the exposed credential, prefer key-based auth
+- C. The capture tool is faulty
+- D. HTTPS was misconfigured
+
+<details><summary>Answer</summary>
+
+**B.** Readable credentials on the wire point to a plaintext protocol like Telnet; the fix is to disable it, require SSH, rotate the exposed password, and use keys.
+
+</details>
+
+**Q12.** Why is "Telnet is fine on my internal network" a misconception?
+
+- A. Internal networks have no bandwidth
+- B. Internal networks aren't automatically trusted — insider threats and compromised hosts can sniff LAN traffic too
+- C. Telnet only works externally
+- D. Internal traffic is always encrypted
+
+<details><summary>Answer</summary>
+
+**B.** LAN traffic can be sniffed by insiders or compromised hosts, so plaintext Telnet is a risk internally as well; use SSH.
+
+</details>
+
+**Q13.** During SSH login with a key, when does the private key leave your machine?
+
+- A. During the key exchange
+- B. It never leaves — the client proves possession of the private key without transmitting it
+- C. When copied to authorized_keys
+- D. During host-key verification
+
+<details><summary>Answer</summary>
+
+**B.** The private key stays on your machine; the client proves possession to the server's challenge without sending the key across the network.
+
+</details>
+
+**Q14.** Why does "changing Telnet's port makes it safe" fail as a security measure?
+
+- A. Ports below 1024 require root
+- B. Moving off port 23 only hides it slightly; the traffic is still plaintext, and encryption is what actually matters
+- C. Telnet cannot change ports
+- D. It breaks the client-server model
+
+<details><summary>Answer</summary>
+
+**B.** A non-standard port is security by obscurity; the data remains unencrypted, so it's still readable — only encryption (SSH) provides real protection.
+
+</details>
+
+**Q15.** Your SSH client shows a "host key changed" warning when connecting to a server you've used before. What does this indicate?
+
+- A. A normal event to ignore
+- B. The cached host key no longer matches — possibly a legitimate rebuild, but potentially a spoofing/MITM attack that must be investigated
+- C. Your private key expired
+- D. The server switched to Telnet
+
+<details><summary>Answer</summary>
+
+**B.** SSH warns loudly when the host key differs from `known_hosts`; it can be legitimate but may signal impersonation/MITM, so investigate before trusting.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

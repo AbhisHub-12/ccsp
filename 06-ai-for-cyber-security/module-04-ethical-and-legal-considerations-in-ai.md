@@ -439,3 +439,224 @@ The defenses below map directly to the risks in Section 2 — attack/concern on 
 > 🔑 **Key idea:** Defensible AI is the goal — every consequential decision should be **justifiable, explainable, and auditable**.
 
 **Further reading:** NIST AI Risk Management Framework (AI RMF 1.0); EU AI Act (Regulation (EU) 2024/1689); EU GDPR (Regulation (EU) 2016/679); OECD AI Principles; ISO/IEC 42001:2023; NIST adversarial-ML taxonomy (NIST AI 100-2).
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Which GDPR article limits decisions based *solely* on automated processing that produce legal or similarly significant effects?
+
+- A. Article 5
+- B. Article 22
+- C. Article 35
+- D. Article 42
+
+<details><summary>Answer</summary>
+
+**B.** GDPR Article 22 limits solely automated consequential decisions and provides rights to human intervention and explanation. Article 35 is the DPIA.
+
+</details>
+
+**Q2.** What are the four functions of the **NIST AI RMF**?
+
+- A. Plan, Discover, Attack, Report
+- B. Govern, Map, Measure, Manage
+- C. Prevent, Detect, Respond, Recover
+- D. Collect, Train, Deploy, Retire
+
+<details><summary>Answer</summary>
+
+**B.** The NIST AI Risk Management Framework's four functions are Govern, Map, Measure, and Manage.
+
+</details>
+
+**Q3.** What is a **DPIA**?
+
+- A. A model card describing performance
+- B. A Data Protection Impact Assessment — a structured privacy-risk assessment (GDPR Art. 35)
+- C. A digital privacy insurance agreement
+- D. A type of adversarial attack
+
+<details><summary>Answer</summary>
+
+**B.** A DPIA is a Data Protection Impact Assessment, required by GDPR Article 35 for high-risk processing.
+
+</details>
+
+**Q4.** Which international standard defines an **AI Management System (AIMS)**?
+
+- A. ISO 27001
+- B. ISO/IEC 42001:2023
+- C. FIPS 203
+- D. SOC 2
+
+<details><summary>Answer</summary>
+
+**B.** ISO/IEC 42001:2023 defines an AI Management System — "like ISO 27001 for AI."
+
+</details>
+
+**Q5.** In the notes, what is **demographic parity**?
+
+- A. Equal precision across groups
+- B. Equal true-positive rate across groups
+- C. Equal positive-prediction (selection) rate across groups
+- D. Equal training-data size across groups
+
+<details><summary>Answer</summary>
+
+**C.** Demographic parity equalizes the positive-prediction (selection) rate across groups. Equal TPR is equal opportunity; equal precision is predictive parity.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What does the "impossibility of fairness" result mean for teams?
+
+- A. Fairness metrics are all identical, so choice doesn't matter
+- B. You generally cannot satisfy all fairness definitions at once, so teams must consciously choose which fits the context
+- C. Fairness cannot be measured at all
+- D. Only demographic parity is ever achievable
+
+<details><summary>Answer</summary>
+
+**B.** Common fairness metrics often conflict; you generally can't satisfy them all simultaneously, so teams must deliberately pick the one that fits.
+
+</details>
+
+**Q7.** How does the module distinguish ethics, law, and governance?
+
+- A. They are three words for the same thing
+- B. Ethics = "what's right," law = "what's required," governance = "how we make it happen daily and prove it"
+- C. Governance sets what's right; ethics sets what's required
+- D. Law is optional; ethics is mandatory
+
+<details><summary>Answer</summary>
+
+**B.** Ethics says what's right, law says what's required, and governance is how you make it happen every day and prove it.
+
+</details>
+
+**Q8.** What is a **proxy feature**, and why is it a bias concern?
+
+- A. A feature that speeds up training
+- B. A feature like ZIP code or device type that stands in for a protected attribute such as race
+- C. A model that proxies requests through a firewall
+- D. A synthetic label used in testing
+
+<details><summary>Answer</summary>
+
+**B.** A proxy feature (e.g., ZIP code) indirectly encodes a protected attribute like race, leading to biased predictions even without using the attribute directly.
+
+</details>
+
+**Q9.** Which adversarial-ML attacks are flagged as *also* being privacy attacks?
+
+- A. Evasion and poisoning
+- B. Membership inference / model inversion (and partly model extraction)
+- C. Only evasion
+- D. None of them
+
+<details><summary>Answer</summary>
+
+**B.** Membership inference / model inversion are privacy attacks (✅ Yes); model extraction is partly a privacy attack. Evasion and poisoning are not.
+
+</details>
+
+**Q10.** In the EU AI Act risk tiers, which category is banned outright?
+
+- A. Minimal risk
+- B. Limited risk
+- C. High risk
+- D. Unacceptable risk (e.g., social scoring)
+
+<details><summary>Answer</summary>
+
+**D.** Unacceptable-risk uses (e.g., social scoring) are banned. High-risk faces strict obligations; limited-risk requires transparency; minimal-risk has no extra obligations.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Amazon scrapped an experimental recruiting tool that down-ranked résumés containing "women's." What bias source does this illustrate, and what security parallel does the module draw?
+
+- A. Adversarial evasion; parallel to malware tweaking
+- B. Historical/data bias from a decade of mostly-male résumés; an insider-threat/risk-scoring model can similarly bake in past bias
+- C. Membership inference; parallel to model theft
+- D. Label noise only; no security parallel
+
+<details><summary>Answer</summary>
+
+**B.** The tool encoded historical/data bias; the module warns a risk-scoring or insider-threat model trained on historical investigation data can amplify past bias against groups.
+
+</details>
+
+**Q12.** Your security ML system will make consequential automated decisions about individuals. Which combination directly supports GDPR Article 22 rights in the lifecycle?
+
+- A. Maximize accuracy and skip documentation
+- B. Deploy with human-in-the-loop and an appeals/override path
+- C. Remove all logging to protect privacy
+- D. Train only on special-category data
+
+<details><summary>Answer</summary>
+
+**B.** Deploying with a human-in-the-loop and an appeals/override path supports Article 22 rights (human intervention and explanation).
+
+</details>
+
+**Q13.** Before building a security model on personal data likely to be high-risk to individuals, what does the lifecycle say GDPR may require, and when?
+
+- A. A model card, after deployment
+- B. A DPIA (Article 35), before you build — identifying legal basis, data flows, and minimization
+- C. An ISO 42001 certificate, during monitoring
+- D. Nothing, since it's for security
+
+<details><summary>Answer</summary>
+
+**B.** A DPIA (GDPR Art. 35) may be required before building when processing is high-risk to individuals; it identifies legal basis, data flows, and minimization opportunities.
+
+</details>
+
+**Q14.** In the Fairlearn lab on the Adult dataset, why must the sensitive column stay aligned with the test set during the split?
+
+- A. To increase model accuracy
+- B. Because fairness is measured on predictions for known groups, so each test row's group label must line up
+- C. To one-hot encode the target
+- D. To apply differential privacy
+
+<details><summary>Answer</summary>
+
+**B.** Fairness is measured on predictions for known groups, so the sensitive attribute must be kept aligned with the test rows.
+
+</details>
+
+**Q15.** An attacker appends benign-looking bytes to malware so its classifier score drops below the detection threshold. Which attack is this, and what does the module say it justifies?
+
+- A. Poisoning; justifies data provenance only
+- B. Evasion; justifies adversarial robustness testing (not just clean-data accuracy) before deployment
+- C. Membership inference; justifies rate-limiting
+- D. Model extraction; justifies hiding confidence scores
+
+<details><summary>Answer</summary>
+
+**B.** Restructuring malware to push its score below threshold is an evasion attack — which is why adversarial-robustness testing, not just clean-data accuracy, is essential before deployment.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

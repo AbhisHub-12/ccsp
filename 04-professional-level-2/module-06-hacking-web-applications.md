@@ -311,3 +311,224 @@ flowchart LR
 - Always confirm a fix by **re-running the attack** — attack, detect, patch, re-verify.
 
 **Further reading:** the **OWASP Top 10** and **OWASP API Security Top 10**, the **OWASP Testing Guide** and **Cheat Sheet Series**, the **MITRE ATT&CK** Enterprise matrix (Initial Access and Persistence), and **NIST SP 800-115** (Technical Guide to Information Security Testing and Assessment).
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does OWASP stand for in the notes?
+
+- A. Online Web Application Security Platform
+- B. Open Worldwide Application Security Project
+- C. Official Web Attack Standards Panel
+- D. Open Web Authentication Security Protocol
+
+<details><summary>Answer</summary>
+
+**B.** OWASP is the Open Worldwide Application Security Project, which publishes the Top 10 list of critical web app risks.
+
+</details>
+
+**Q2.** SQL injection is defined in the notes as:
+
+- A. Injecting JavaScript into another user's browser
+- B. Inserting database commands into an input field so the database runs them
+- C. Tricking a logged-in browser into a state-changing request
+- D. Uploading a malicious script to the server
+
+<details><summary>Answer</summary>
+
+**B.** SQLi inserts database commands via unsanitized input, e.g. `' OR '1'='1` to make a login query always true.
+
+</details>
+
+**Q3.** In the client/server trust boundary, which side is labeled UNTRUSTED?
+
+- A. The server / back end
+- B. The database
+- C. The client / front end (browser)
+- D. The app code
+
+<details><summary>Answer</summary>
+
+**C.** The client/front end is untrusted because the user controls it and can edit any request — "never trust the client."
+
+</details>
+
+**Q4.** Which OWASP Top 10 category sits at #1 in the notes?
+
+- A. Injection
+- B. Cryptographic Failures
+- C. Broken Access Control
+- D. Server-Side Request Forgery
+
+<details><summary>Answer</summary>
+
+**C.** Broken Access Control is #1 (e.g. changing a URL ID to view someone else's invoice).
+
+</details>
+
+**Q5.** A "reverse API" where the server sends an HTTP request to you when an event happens is a:
+
+- A. Web shell
+- B. Webhook
+- C. REST endpoint
+- D. GraphQL query
+
+<details><summary>Answer</summary>
+
+**B.** A webhook is a server-initiated callback fired on an event; if the receiver doesn't verify the sender, events can be forged.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is the difference between authentication and authorization as the notes frame it?
+
+- A. Authentication asks "what can you do?"; authorization asks "who are you?"
+- B. Authentication asks "who are you?"; authorization asks "what are you allowed to do?"
+- C. They are the same check
+- D. Authorization issues the session token; authentication checks object ownership
+
+<details><summary>Answer</summary>
+
+**B.** Authentication verifies identity ("who are you?"), authorization verifies permissions ("what are you allowed to do?") via per-request ownership checks.
+
+</details>
+
+**Q7.** Why does the notes say IDOR is a form of broken access control?
+
+- A. It injects SQL into a query
+- B. Changing an identifier (e.g. `/account?id=123` → `124`) exposes another user's data
+- C. It runs JavaScript in the victim's browser
+- D. It forges a webhook event
+
+<details><summary>Answer</summary>
+
+**B.** IDOR (Insecure Direct Object Reference) lets an attacker reach other users' data by manipulating an identifier, a classic broken-access-control flaw.
+
+</details>
+
+**Q8.** Why do APIs frequently make attractive targets according to the notes?
+
+- A. They always use HTML instead of JSON
+- B. They often have weaker access control than the main site
+- C. They cannot be scanned by tools
+- D. They never expose object identifiers
+
+<details><summary>Answer</summary>
+
+**B.** APIs return structured data (JSON via REST/GraphQL) and frequently have weaker access control, making them a top target.
+
+</details>
+
+**Q9.** What single practice does the notes say eliminates most SQL injection?
+
+- A. A WAF in front of the app
+- B. Parameterized queries / prepared statements
+- C. Disabling verbose errors
+- D. Anti-CSRF tokens
+
+<details><summary>Answer</summary>
+
+**B.** Parameterized queries/prepared statements pass data separately from SQL code, eliminating most injection; a WAF is defense-in-depth, not a substitute.
+
+</details>
+
+**Q10.** How does CSRF differ from XSS in the notes?
+
+- A. CSRF injects JavaScript; XSS forges requests
+- B. CSRF tricks a logged-in browser into a state-changing request; XSS injects JavaScript that runs in another user's browser
+- C. They are identical
+- D. CSRF only affects APIs; XSS only affects databases
+
+<details><summary>Answer</summary>
+
+**B.** CSRF abuses an authenticated session to submit an unwanted action; XSS injects script that executes in another user's browser.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A mobile app calls `GET /api/v2/users/1001/messages`; the server checks the caller is logged in but not that they *are* user 1001, so changing to `1002` leaks another user's messages. What flaw is this?
+
+- A. SQL injection
+- B. Broken object-level authorization (IDOR at the API layer)
+- C. Cross-site scripting
+- D. Cryptographic failure
+
+<details><summary>Answer</summary>
+
+**B.** This is broken object-level authorization/IDOR — authentication was checked but object-ownership authorization was not.
+
+</details>
+
+**Q12.** In the attack chain, sending `id=5 AND 1=1` (page loads) versus `id=5 AND 1=2` (page changes) accomplishes what?
+
+- A. Extracts password hashes
+- B. Confirms the database is interpreting the input as code (confirming injection)
+- C. Uploads a web shell
+- D. Cracks the hash offline
+
+<details><summary>Answer</summary>
+
+**B.** The differing behavior between a true (1=1) and false (1=2) condition confirms the input is executed as SQL — injection confirmed before extracting data with UNION SELECT.
+
+</details>
+
+**Q13.** During the lab you patch the vulnerable input to use a parameterized query and re-run `sqlmap`. What result confirms the fix?
+
+- A. sqlmap dumps the database faster
+- B. sqlmap reports the parameter is "not injectable"
+- C. The WAF blocks all requests
+- D. The page returns a 500 error
+
+<details><summary>Answer</summary>
+
+**B.** A successful fix makes sqlmap report "not injectable" — the notes stress re-running the attack to verify the fix.
+
+</details>
+
+**Q14.** Your app receives webhook calls claiming "payment received." Per the notes, how do you ensure you trust only the real sender?
+
+- A. Allow-list outbound destinations
+- B. Verify a signature / HMAC from the sender
+- C. Add anti-CSRF tokens
+- D. Encode output for its context
+
+<details><summary>Answer</summary>
+
+**B.** Webhook forgery is prevented by verifying a signature/HMAC so you only accept events from the legitimate sender.
+
+</details>
+
+**Q15.** After the SQLi-to-web-shell chain, the notes describe a layered defense order. Which sequence matches the summary diagram?
+
+- A. WAF → secure coding → logging → testing
+- B. Secure coding → WAF → logging & monitoring → continuous testing in CI/CD
+- C. Logging → WAF → secure coding → testing
+- D. Testing → logging → WAF → secure coding
+
+<details><summary>Answer</summary>
+
+**B.** The summary orders defense as secure coding first, then WAF, then logging & monitoring, then continuous testing in CI/CD (with feedback to coding).
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

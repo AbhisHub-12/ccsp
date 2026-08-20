@@ -319,3 +319,224 @@ flowchart LR
 - **Cloudflare Learning Center — "What is a computer port?"**: https://www.cloudflare.com/learning/network-layer/what-is-a-computer-port/
 - **Wireshark docs** — for filtering by port (e.g. `tcp.port == 443`).
 - **Hands-on idea:** In **Wireshark**, capture while you load an HTTPS site and filter `tcp.port == 443` and `udp.port == 53` to watch DNS resolution then the TLS handshake. Then run `nmap -sT <your-lab-host>` in a safe lab to see open ports mapped to services.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is the full range of valid logical port numbers?
+
+- A. 0 to 1023
+- B. 1 to 49151
+- C. 0 to 65535
+- D. 1 to 65536
+
+<details><summary>Answer</summary>
+
+**C.** A logical port is a 16-bit number, so values run from 0 to 65535 (2¹⁶ = 65,536 possible values).
+
+</details>
+
+**Q2.** Which port does HTTPS use?
+
+- A. TCP 80
+- B. TCP 443
+- C. TCP 8080
+- D. UDP 443
+
+<details><summary>Answer</summary>
+
+**B.** HTTPS (HTTP over TLS) runs on TCP 443; port 80 is plaintext HTTP.
+
+</details>
+
+**Q3.** Which port is the plaintext, insecure remote-login protocol?
+
+- A. SSH 22
+- B. Telnet 23
+- C. RDP 3389
+- D. FTP 21
+
+<details><summary>Answer</summary>
+
+**B.** Telnet on TCP 23 sends everything in plaintext; SSH (22) is its secure replacement.
+
+</details>
+
+**Q4.** What transport protocol and port does DNS primarily use for normal queries?
+
+- A. TCP 53
+- B. UDP 53
+- C. UDP 67
+- D. TCP 25
+
+<details><summary>Answer</summary>
+
+**B.** DNS uses UDP 53 for normal queries (TCP 53 is used for large responses and zone transfers).
+
+</details>
+
+**Q5.** Which agency divides the port range into well-known, registered, and dynamic blocks?
+
+- A. IEEE
+- B. ICANN
+- C. IANA
+- D. W3C
+
+<details><summary>Answer</summary>
+
+**C.** IANA (Internet Assigned Numbers Authority) defines the three port ranges.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What are the boundaries of the three IANA port ranges?
+
+- A. Well-known 0–1024, registered 1025–50000, dynamic 50001–65535
+- B. Well-known 0–1023, registered 1024–49151, dynamic 49152–65535
+- C. Well-known 1–1000, registered 1001–40000, dynamic 40001–65535
+- D. Well-known 0–512, registered 513–32768, dynamic 32769–65535
+
+<details><summary>Answer</summary>
+
+**B.** Well-known 0–1023, registered 1024–49151, dynamic/ephemeral 49152–65535.
+
+</details>
+
+**Q7.** Why does DNS use both UDP and TCP on port 53?
+
+- A. TCP is used for queries and UDP for replies
+- B. UDP 53 handles fast small queries; TCP 53 handles large responses and zone transfers
+- C. They are the same number space, so it must use both
+- D. UDP is used only when TCP is blocked
+
+<details><summary>Answer</summary>
+
+**B.** UDP 53 is fast/low-overhead for normal queries; TCP 53 carries responses too large for UDP and zone transfers.
+
+</details>
+
+**Q8.** A connection is uniquely identified by which combination?
+
+- A. Destination IP + destination port only
+- B. Source port + destination port only
+- C. The 4-tuple: both IP addresses and both port numbers
+- D. The MAC address plus the port
+
+<details><summary>Answer</summary>
+
+**C.** The 4-tuple (client IP + client port + server IP + server port) uniquely identifies each connection, letting many clients share one server port.
+
+</details>
+
+**Q9.** What happens when a TCP segment arrives at a port where nothing is listening?
+
+- A. An ICMP port-unreachable is returned
+- B. A TCP RST (reset) is returned
+- C. The segment is silently queued
+- D. The OS opens the port automatically
+
+<details><summary>Answer</summary>
+
+**B.** TCP replies with an RST when no process is listening; UDP is what returns an ICMP port-unreachable.
+
+</details>
+
+**Q10.** From which range does a client pick its own source port?
+
+- A. Well-known (0–1023)
+- B. Registered (1024–49151)
+- C. Dynamic/ephemeral (49152–65535)
+- D. Any port below 100
+
+<details><summary>Answer</summary>
+
+**C.** Clients allocate a temporary source port from the dynamic/ephemeral range (49152–65535).
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** `nmap` shows TCP 3389 open on a public-facing server. What is the concern and best response?
+
+- A. It's DNS; enable DNSSEC
+- B. It's exposed RDP, a brute-force target; restrict behind a VPN, limit source IPs, enforce MFA
+- C. It's HTTPS; nothing to do
+- D. It's an ephemeral port; ignore it
+
+<details><summary>Answer</summary>
+
+**B.** Port 3389 is RDP, a constant brute-force/exploit target when public; put it behind a VPN, restrict source IPs, and enforce strong auth/MFA.
+
+</details>
+
+**Q12.** A firewall log shows unexpected traffic on port 8080. What is the correct interpretation?
+
+- A. HTTP must always run on 80, so this is definitely malware
+- B. A service is bound to a non-standard port; identify the process with ss/netstat and verify it's authorized
+- C. Port 8080 is invalid and can be ignored
+- D. The connection is encrypted because it's above 1024
+
+<details><summary>Answer</summary>
+
+**B.** Standard ports are conventions, not laws; HTTP can run on 8080. Identify the process, confirm authorization, then keep/move/block it.
+
+</details>
+
+**Q13.** Why is running a service on a non-standard port (e.g. HTTP on 8080) considered weak security?
+
+- A. Non-standard ports are always blocked by firewalls
+- B. It is obscurity, not security — scanners find it anyway; harden the service instead
+- C. Ports above 1024 cannot be scanned
+- D. It automatically encrypts the traffic
+
+<details><summary>Answer</summary>
+
+**B.** Moving to an odd port is security by obscurity; scanners discover it regardless, so the service itself must be hardened.
+
+</details>
+
+**Q14.** Three simultaneous conversations (HTTPS, IMAP, RDP) run from one laptop with a single IP. How are they kept separated?
+
+- A. By using three different IP addresses
+- B. By distinct destination ports on the servers plus distinct ephemeral source ports on the laptop
+- C. By the MAC address of each service
+- D. By using TCP for one and UDP for the others
+
+<details><summary>Answer</summary>
+
+**B.** Destination ports (443, 143, 3389) separate them on the servers, and distinct ephemeral source ports keep the replies sorted on the laptop — all over one IP.
+
+</details>
+
+**Q15.** A limitation of port-based firewall rules is that they can be bypassed by which technique?
+
+- A. Using a physical port instead of a logical one
+- B. Tunneling one protocol inside another, e.g. hiding traffic inside 443
+- C. Lowering the port number below 1024
+- D. Switching from TCP to UDP on the same number
+
+<details><summary>Answer</summary>
+
+**B.** Traffic can be tunneled inside an allowed port (like 443), so port rules alone don't guarantee the expected protocol is what's actually flowing.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

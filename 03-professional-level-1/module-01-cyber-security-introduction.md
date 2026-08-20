@@ -337,3 +337,224 @@ mindmap
 - 💻 Basic **Linux command-line fluency** (`nmap`, `apt`, `ip addr`, `curl`, file navigation) is the prerequisite that makes every later module possible.
 
 > 📚 **Further reading:** OWASP Testing Guide • NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment) • MITRE ATT&CK framework • official Kali docs (kali.org/docs) • Penetration Testing Execution Standard (PTES).
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What are the three goals of the CIA triad?
+
+- A. Control, Integrity, Authorization
+- B. Confidentiality, Integrity, Availability
+- C. Confidentiality, Isolation, Authentication
+- D. Cryptography, Integrity, Access
+
+<details><summary>Answer</summary>
+
+**B.** The CIA triad is Confidentiality, Integrity, and Availability — the three goals of security.
+
+</details>
+
+**Q2.** According to the notes, what distribution is Kali Linux based on?
+
+- A. Red Hat
+- B. Arch
+- C. Debian
+- D. Gentoo
+
+<details><summary>Answer</summary>
+
+**C.** Kali Linux is a Debian-based distribution maintained by Offensive Security, so it shares Debian/Ubuntu's package system.
+
+</details>
+
+**Q3.** Which Nmap flag performs a ping sweep (find hosts, no port scan)?
+
+- A. `-sV`
+- B. `-O`
+- C. `-oN`
+- D. `-sn`
+
+<details><summary>Answer</summary>
+
+**D.** `-sn` does a ping sweep to find live hosts without scanning ports; `-sV` probes versions and `-O` attempts OS detection.
+
+</details>
+
+**Q4.** What is a hypervisor?
+
+- A. A pre-installed security tool in Kali
+- B. Software (VirtualBox/VMware) that creates and runs VMs
+- C. A saved state of a VM you can roll back to
+- D. A network mode that isolates a VM from the internet
+
+<details><summary>Answer</summary>
+
+**B.** A hypervisor is the software (VirtualBox or VMware) that carves out CPU/RAM/disk and runs guest VMs.
+
+</details>
+
+**Q5.** In the burglar analogy, which term is defined as "a weakness in a system"?
+
+- A. Threat
+- B. Exploit
+- C. Vulnerability
+- D. Risk
+
+<details><summary>Answer</summary>
+
+**C.** A vulnerability is the weakness (the unlocked window); a threat is what could exploit it and an exploit is the technique used.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** According to the notes, what is the ONLY difference between an ethical hacker and a criminal?
+
+- A. The tools they use
+- B. The operating system they run
+- C. Authorization and intent
+- D. The skill level involved
+
+<details><summary>Answer</summary>
+
+**C.** The notes stress the skills are identical; only authorization and intent differ.
+
+</details>
+
+**Q7.** Why does the module recommend host-only networking for an attack lab?
+
+- A. It gives the fastest internet access for updates
+- B. It isolates deliberately vulnerable machines so they aren't exposed to the internet
+- C. It makes the VMs reachable from the LAN for team testing
+- D. It automatically encrypts all lab traffic
+
+<details><summary>Answer</summary>
+
+**B.** Host-only (or internal) networking keeps a lab of intentionally vulnerable machines isolated from the internet.
+
+</details>
+
+**Q8.** What distinguishes how a criminal versus an ethical hacker ends an engagement, per the notes?
+
+- A. Criminals report; ethical hackers exploit
+- B. Criminals cover tracks; ethical hackers document in a clear report
+- C. Both cover their tracks identically
+- D. Ethical hackers skip the reporting phase
+
+<details><summary>Answer</summary>
+
+**B.** Criminals *cover tracks*; ethical hackers *document* — the report is the deliverable that justifies the engagement.
+
+</details>
+
+**Q9.** Verifying a Kali download's SHA-256 checksum is an example of protecting which CIA goal?
+
+- A. Confidentiality
+- B. Availability
+- C. Integrity
+- D. Authorization
+
+<details><summary>Answer</summary>
+
+**C.** The checksum proves the file wasn't corrupted or tampered with — an integrity check.
+
+</details>
+
+**Q10.** Both WannaCry and Equifax breaches share what root cause according to the real-world examples?
+
+- A. Zero-day vulnerabilities with no available fix
+- B. Insider threats leaking credentials
+- C. Known vulnerabilities that already had patches but were unpatched
+- D. Physical break-ins at data centers
+
+<details><summary>Answer</summary>
+
+**C.** Both stemmed from known, patchable vulnerabilities (Windows SMB flaw and Apache Struts) that were left unpatched.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the lab, `nmap -sV` on Metasploitable 2 returns `21/tcp open ftp vsftpd 2.3.4`. Why is the VERSION column called "gold"?
+
+- A. It confirms the port is filtered by a firewall
+- B. Old versions are publicly documented as vulnerable, revealing exploitability
+- C. It proves the service is encrypted
+- D. It shows the host's MAC address
+
+<details><summary>Answer</summary>
+
+**B.** The version detail (like vsftpd 2.3.4) maps to publicly documented vulnerabilities — that's what makes it valuable.
+
+</details>
+
+**Q12.** You find Telnet open on port 23 during a lab scan. Which CIA goal is most directly at risk and why?
+
+- A. Availability — Telnet floods the network
+- B. Integrity — Telnet corrupts files
+- C. Confidentiality — Telnet sends credentials unencrypted
+- D. Authorization — Telnet bypasses login
+
+<details><summary>Answer</summary>
+
+**C.** Telnet transmits credentials in plaintext, so the concern is confidentiality of those credentials.
+
+</details>
+
+**Q13.** After building your lab you boot Kali, update it, and want a point you can always return to before experimenting. What should you do, per the workflow?
+
+- A. Switch networking to NAT
+- B. Re-download the Kali image
+- C. Take a clean snapshot
+- D. Delete the vulnerable target VM
+
+<details><summary>Answer</summary>
+
+**C.** Step 6 of the workflow is "Boot, update, snapshot" — take a clean snapshot you can always roll back to.
+
+</details>
+
+**Q14.** In the flowchart, if the SHA-256 checksum does NOT match Kali's published value, what happens next?
+
+- A. Create/import the VM anyway
+- B. Return to downloading the Kali image
+- C. Set host-only networking
+- D. Take a snapshot and continue
+
+<details><summary>Answer</summary>
+
+**B.** A mismatch loops back to re-download the image; only a match proceeds to creating the VM.
+
+</details>
+
+**Q15.** A defender wants to counter the *reconnaissance/scanning* step specifically. Which blue-team action from the notes fits best?
+
+- A. Tested backups
+- B. IDS/IPS (Snort/Suricata) watching for noisy recon
+- C. Salted password hashing
+- D. Removing default credentials
+
+<details><summary>Answer</summary>
+
+**B.** Detection via IDS/IPS and watching for noisy recon counters the reconnaissance/scanning step; backups and default-cred removal counter other phases.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

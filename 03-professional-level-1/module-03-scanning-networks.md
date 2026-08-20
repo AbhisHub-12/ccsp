@@ -383,3 +383,224 @@ graph LR
 - Everything here is for **authorized testing only**; unauthorized scanning is illegal and unethical.
 
 **Further reading:** NIST SP 800-115 (*Technical Guide to Information Security Testing and Assessment*); the official Nmap reference guide and book by Gordon "Fyodor" Lyon; MITRE ATT&CK tactic *Reconnaissance* (T1595, Active Scanning); OWASP Web Security Testing Guide (information-gathering chapters).
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How many TCP ports does a computer have?
+
+- A. 1,024
+- B. 32,768
+- C. 65,535
+- D. 256
+
+<details><summary>Answer</summary>
+
+**C.** A computer has 65,535 TCP ports (and 65,535 UDP ports).
+
+</details>
+
+**Q2.** What is the correct order of the TCP three-way handshake?
+
+- A. ACK → SYN → SYN/ACK
+- B. SYN → SYN/ACK → ACK
+- C. SYN → ACK → FIN
+- D. RST → SYN → ACK
+
+<details><summary>Answer</summary>
+
+**B.** The client sends SYN, the server replies SYN/ACK, and the client finishes with ACK.
+
+</details>
+
+**Q3.** A "filtered" port state means what?
+
+- A. A service is listening and accepting connections
+- B. The host is reachable but nothing is listening
+- C. A firewall blocks the probe so the scanner can't tell open from closed
+- D. The port number is above 1024
+
+<details><summary>Answer</summary>
+
+**C.** Filtered means a firewall blocked the probe; the scanner can't distinguish open vs. closed because the probe disappears.
+
+</details>
+
+**Q4.** Which Nmap flag scans all 65,535 ports?
+
+- A. `-sS`
+- B. `-p-`
+- C. `-O`
+- D. `-sn`
+
+<details><summary>Answer</summary>
+
+**B.** `-p-` scans all 65,535 ports; `-sS` is a SYN scan and `-O` is OS detection.
+
+</details>
+
+**Q5.** What does banner grabbing read?
+
+- A. The MAC address of the target
+- B. The service's greeting text to identify software and version
+- C. The CAM table of a switch
+- D. The routing table
+
+<details><summary>Answer</summary>
+
+**B.** Banner grabbing reads the greeting text a service sends to identify its software and version.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is the SYN (half-open) scan considered stealthier than a TCP Connect scan?
+
+- A. It uses UDP instead of TCP
+- B. It sends RST instead of completing the handshake, so many old systems don't log it
+- C. It requires no privileges
+- D. It scans only closed ports
+
+<details><summary>Answer</summary>
+
+**B.** The SYN scan aborts with RST after SYN/ACK instead of finishing the connection, so many old systems never log it.
+
+</details>
+
+**Q7.** Why are NULL, FIN, and Xmas scans unreliable against Windows?
+
+- A. Windows blocks all UDP
+- B. Windows replies with RST to every such packet, so open can't be told from closed
+- C. Windows requires a full handshake for every scan
+- D. Windows randomizes its TTL values
+
+<details><summary>Answer</summary>
+
+**B.** Windows sends RST to those flag combinations regardless of port state, so the scans can't distinguish open from closed.
+
+</details>
+
+**Q8.** Why is ARP the most reliable host-discovery method on a LAN?
+
+- A. It uses encryption
+- B. It can't easily be firewalled off on a local network
+- C. It scans all 65,535 ports at once
+- D. It works only across the internet
+
+<details><summary>Answer</summary>
+
+**B.** ARP requests are hard to firewall on a LAN, making ARP the most reliable local host-discovery technique.
+
+</details>
+
+**Q9.** Why does the module say version detection matters more than just "open/closed"?
+
+- A. Closed ports are never a risk
+- B. The version determines exploitability (e.g., Apache 2.4.49 vs. a newer build)
+- C. Version detection is faster than a ping sweep
+- D. Only versions reveal the OS
+
+<details><summary>Answer</summary>
+
+**B.** A specific version like "Apache 2.4.49" may map to a known exploit while a newer build does not — exploitability hinges on version.
+
+</details>
+
+**Q10.** What is the limitation of decoy scanning as an evasion technique?
+
+- A. It only works on UDP ports
+- B. The real source address is still in the mix
+- C. It cannot bypass any firewall
+- D. Replies never return to the scanner
+
+<details><summary>Answer</summary>
+
+**B.** Decoys make the scan appear to come from many spoofed sources, but the real source is still among them.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A UDP scan returns silence for a port. What are the two possibilities, per the notes?
+
+- A. Open or closed
+- B. Open or filtered
+- C. Closed or filtered
+- D. Filtered only
+
+<details><summary>Answer</summary>
+
+**B.** For UDP, silence means open *or* filtered; an ICMP "port unreachable" indicates closed.
+
+</details>
+
+**Q12.** WannaCry swept networks for which open port, and what does the notes' lesson conclude?
+
+- A. Port 3306; block MySQL externally
+- B. Port 445 (SMB); organizations that blocked it at the edge were far less exposed
+- C. Port 22 (SSH); use key-based auth
+- D. Port 80 (HTTP); enforce HTTPS
+
+<details><summary>Answer</summary>
+
+**B.** WannaCry scanned for TCP 445 (SMB) then exploited EternalBlue; blocking 445 at the edge greatly reduced exposure.
+
+</details>
+
+**Q13.** In the lab, you run `sudo nmap -sX -p 80,3306` against a Linux target. On open ports the target stays silent and closed ports return RST. What kind of scan is `-sX`?
+
+- A. SYN scan
+- B. TCP Connect scan
+- C. Xmas scan
+- D. Ping sweep
+
+<details><summary>Answer</summary>
+
+**C.** `-sX` is the Xmas scan (FIN+PSH+URG); on a Linux target open ports stay silent while closed ports return RST.
+
+</details>
+
+**Q14.** A tester finds port 3306 (MySQL) open to the entire internal network on an old, vulnerable version. What remediation does the example give?
+
+- A. Change the MySQL banner text
+- B. Restrict the database to only the application servers that need it
+- C. Move MySQL to a random high port
+- D. Enable a decoy scan on the server
+
+<details><summary>Answer</summary>
+
+**B.** The company restricted the database to only the app servers that need it, closing the path to customer data.
+
+</details>
+
+**Q15.** Why does the module call a *small attack surface* the strongest defense?
+
+- A. It makes scans run faster for the defender
+- B. The smallest set of exposed ports and services gives attackers the least to find and exploit
+- C. It prevents any packet capture
+- D. It removes the need for patching
+
+<details><summary>Answer</summary>
+
+**B.** Fewer exposed ports/services means less for an attacker to discover and exploit — the smallest attack surface is the best defense.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

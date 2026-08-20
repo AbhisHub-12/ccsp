@@ -372,3 +372,224 @@ It flags issues like missing input validation *before* the app is ever deployed.
 **Further reading:** CompTIA Security+ SY0-701 Objective 4.1; NIST SP 800-123 (server security) and NIST SP 800-124 (mobile device security); CIS Benchmarks and DISA STIGs; OWASP Secure Coding Practices and OWASP Application Security Verification Standard (ASVS).
 
 > 📝 **Exam tip:** When a question describes a device you *can't* patch or take offline (ICS/SCADA, older IoT, embedded/RTOS), the expected answer is almost always **network segmentation/isolation**, not patching or antivirus.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** According to the module, what does "hardening" mean?
+
+- A. Encrypting all data at rest on a device
+- B. Applying security measures to reduce a system's attack surface
+- C. Backing up a device before it is deployed
+- D. Installing every available feature so the device is fully capable
+
+<details><summary>Answer</summary>
+
+**B.** Hardening = shrinking the attack surface by turning off what isn't needed and locking to a known-good setup.
+
+</details>
+
+**Q2.** What are the three lifecycle stages of a secure baseline that CompTIA wants you to know?
+
+- A. Establish, Deploy, Maintain
+- B. Plan, Build, Test
+- C. Acquire, Assign, Dispose
+- D. Identify, Protect, Recover
+
+<details><summary>Answer</summary>
+
+**A.** The baseline lifecycle is Establish → Deploy → Maintain, and it forms a loop, not a one-time task.
+
+</details>
+
+**Q3.** What handshake does WPA3 use to replace WPA2's weak 4-way handshake?
+
+- A. EAP-TLS
+- B. RADIUS
+- C. SAE (Simultaneous Authentication of Equals)
+- D. CCMP
+
+<details><summary>Answer</summary>
+
+**C.** WPA3 uses SAE, which gives forward secrecy and resistance to offline password-guessing.
+
+</details>
+
+**Q4.** What does the acronym AAA stand for in wireless security?
+
+- A. Authentication, Access, Auditing
+- B. Authorization, Accounting, Availability
+- C. Authentication, Authorization, Accounting
+- D. Access, Authentication, Availability
+
+<details><summary>Answer</summary>
+
+**C.** AAA = Authentication, Authorization, Accounting; RADIUS is the protocol/server that provides it.
+
+</details>
+
+**Q5.** Which mobile deployment model means "Bring Your Own Device"?
+
+- A. COPE
+- B. CYOD
+- C. MDM
+- D. BYOD
+
+<details><summary>Answer</summary>
+
+**D.** BYOD is the employee's own device — cheap and popular, but the hardest to secure and control.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the module say ICS/SCADA, RTOS, and many IoT/embedded devices rely on segmentation rather than direct hardening?
+
+- A. They are already secure by default and need no hardening
+- B. They often can't be patched easily or taken offline, so you wall them off instead
+- C. Segmentation is cheaper than patching
+- D. They use proprietary operating systems that resist all malware
+
+<details><summary>Answer</summary>
+
+**B.** Since you can't patch or reboot them safely (e.g., a heart monitor mid-surgery), you contain a break-in with network segmentation.
+
+</details>
+
+**Q7.** In a WPA3-Enterprise login, what role does the access point play?
+
+- A. It checks the user's password directly against a local database
+- B. It relays the EAP conversation to the RADIUS server, which does the authentication
+- C. It generates the session keys and stores all user credentials
+- D. It performs accounting but not authentication
+
+<details><summary>Answer</summary>
+
+**B.** The AP never checks the password itself — it forwards credentials to RADIUS, keeping the authentication "brains" on one central server.
+
+</details>
+
+**Q8.** How does a WPA3-Enterprise setup with RADIUS improve on a WPA2-Personal shared password?
+
+- A. It removes the need for any encryption
+- B. It lets you revoke one user without changing everyone's key
+- C. It makes the Wi-Fi signal reach farther
+- D. It eliminates the need for a site survey
+
+<details><summary>Answer</summary>
+
+**B.** Per-user credentials are like personal badges — revoke one without changing the shared "front-door key" for everyone.
+
+</details>
+
+**Q9.** Why is a heat map more than just a coverage tool from a security standpoint?
+
+- A. It encrypts the wireless signal
+- B. It shows where the signal leaks outside the building, where an attacker could connect from the parking lot
+- C. It authenticates users before they join
+- D. It measures CPU load on the access points
+
+<details><summary>Answer</summary>
+
+**B.** The security-relevant insight is signal bleed past exterior walls — a real attack vector from outside.
+
+</details>
+
+**Q10.** What is the relationship between the `HttpOnly` cookie flag and XSS attacks?
+
+- A. It forces the cookie to be sent only over HTTPS
+- B. It blocks the cookie from being sent on cross-site requests
+- C. It hides the cookie from JavaScript, blocking cookie theft via XSS
+- D. It signs the cookie so it can't be tampered with
+
+<details><summary>Answer</summary>
+
+**C.** `HttpOnly` prevents JavaScript from reading the cookie, defeating cookie theft through XSS.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A hospital runs an older heart monitor that cannot be rebooted for patching and has no antivirus support. What is the expected control?
+
+- A. Install EDR and schedule nightly patch windows
+- B. Enroll it in MDM and force full-disk encryption
+- C. Isolate it with network segmentation so a compromise can't spread
+- D. Change its default password and enable a host firewall
+
+<details><summary>Answer</summary>
+
+**C.** When a device can't be patched or taken offline, the module's rule is segmentation/isolation — the "can't patch it → wall it off" pattern.
+
+</details>
+
+**Q12.** A monthly compliance scan shows a laptop that previously passed now fails the host-firewall rule because a user turned it off. What phase of the baseline lifecycle caught this, and what is it called?
+
+- A. Establish caught new-baseline creation
+- B. Deploy caught a failed push
+- C. Maintain caught configuration drift
+- D. Establish caught a false positive
+
+<details><summary>Answer</summary>
+
+**C.** The Maintain stage catches configuration drift — the device wandering from its approved baseline — and triggers re-baselining.
+
+</details>
+
+**Q13.** During the hands-on lab you induce drift by disabling the firewall, rescan, and the report shows three new failures instead of one. What does the module tell you to do?
+
+- A. Accept it, since more failures means a more thorough scan
+- B. Investigate before continuing, because something else drifted too
+- C. Re-run the establish step from scratch
+- D. Ignore the extra two and remediate only the firewall
+
+<details><summary>Answer</summary>
+
+**B.** The expected result is exactly one new failure; more than one means additional drift you must investigate.
+
+</details>
+
+**Q14.** A retail store's Wi-Fi is bleeding into the parking lot and uses one shared WPA2 password company-wide. Which combined fix does the module describe?
+
+- A. Raise AP transmit power and rotate the shared password weekly
+- B. Lower/reposition AP power (physical change) plus upgrade to WPA3-Enterprise so a shared password alone isn't enough
+- C. Switch to WPA2-Personal with a longer password and add a captive portal
+- D. Disable the SSID broadcast and rely on MAC filtering
+
+<details><summary>Answer</summary>
+
+**B.** The real-world fix pairs a physical change (lower power / reposition) with WPA3-Enterprise so per-user credentials replace the shared key.
+
+</details>
+
+**Q15.** The Mirai botnet (2016) took over hundreds of thousands of IoT devices. According to the module, what basic hardening step would have prevented most of those takeovers?
+
+- A. Enabling WPA3 on the devices' Wi-Fi
+- B. Running SAST on the device firmware
+- C. Changing default credentials (and updating firmware)
+- D. Installing MDM on each camera and DVR
+
+<details><summary>Answer</summary>
+
+**C.** Mirai logged in with factory-default usernames/passwords — the fix owners skipped was changing default credentials and updating firmware ("Mirai just walked in").
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

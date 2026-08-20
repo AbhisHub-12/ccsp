@@ -480,3 +480,224 @@ Only your private key could create that signature, so you can't later deny signi
 **Further reading:** CompTIA Security+ SY0-701 Objective 1.2; NIST SP 800-207 (Zero Trust Architecture); NIST Cybersecurity Framework (CSF); NIST SP 800-63 (Digital Identity Guidelines).
 
 > 📝 **Exam tip:** When a Zero Trust question describes a component, decide first whether it *decides* (control plane: policy engine/administrator) or *enforces* (data plane: PEP) — that single distinction answers most of them.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What do the three letters in the CIA triad stand for?
+
+- A. Control, Integrity, Access
+- B. Confidentiality, Integrity, Availability
+- C. Confidentiality, Identity, Authorization
+- D. Cryptography, Integrity, Accounting
+
+<details><summary>Answer</summary>
+
+**B.** The CIA triad is Confidentiality, Integrity, and Availability — the three core goals of information security.
+
+</details>
+
+**Q2.** Which of the three authentication factor families corresponds to "something you are"?
+
+- A. Knowledge
+- B. Possession
+- C. Inherence
+- D. Location
+
+<details><summary>Answer</summary>
+
+**C.** Inherence = something you are (fingerprint, face, iris). Knowledge is "know," possession is "have."
+
+</details>
+
+**Q3.** In AAA, which step answers the question "What did you actually do?"
+
+- A. Authentication
+- B. Authorization
+- C. Accounting
+- D. Adjudication
+
+<details><summary>Answer</summary>
+
+**C.** Accounting (also called auditing/logging) records activity so it can be reviewed later.
+
+</details>
+
+**Q4.** What is a honeytoken?
+
+- A. A whole fake network of decoy systems
+- B. A single decoy machine made to look tempting
+- C. A piece of fake data (like a fake API key) that alerts if ever used
+- D. A bait file that alerts when opened
+
+<details><summary>Answer</summary>
+
+**C.** A honeytoken is fake data (fake API key, fake DB record). A honeynet is a network, a honeypot is one system, and a honeyfile is a bait file.
+
+</details>
+
+**Q5.** What is the motto of Zero Trust?
+
+- A. "Trust but verify"
+- B. "Never trust, always verify"
+- C. "Defense in depth"
+- D. "Least privilege first"
+
+<details><summary>Answer</summary>
+
+**B.** Zero Trust's motto is "never trust, always verify" — every request is authenticated and authorized every time.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why do two passwords NOT count as multifactor authentication?
+
+- A. Passwords are never allowed as a factor
+- B. MFA requires factors from different categories, and both passwords are "something you know"
+- C. MFA requires at least three factors
+- D. Passwords are a possession factor, not knowledge
+
+<details><summary>Answer</summary>
+
+**B.** MFA combines factors from *different* categories; two passwords are both knowledge factors, so it's still single-factor.
+
+</details>
+
+**Q7.** According to the notes, a digital signature delivers which three things at once?
+
+- A. Confidentiality, availability, and accounting
+- B. Integrity, authentication, and non-repudiation
+- C. Encryption, hashing, and key exchange
+- D. Authorization, auditing, and adjudication
+
+<details><summary>Answer</summary>
+
+**B.** A digital signature provides integrity (unaltered), authentication (who signed), and non-repudiation (can't deny it).
+
+</details>
+
+**Q8.** In Zero Trust, what is the role of the Policy Enforcement Point (PEP)?
+
+- A. It evaluates requests against policy and decides grant/deny
+- B. It issues the session token
+- C. It sits in the traffic path and turns the connection on/off as the control plane decided
+- D. It adjudicates based on context
+
+<details><summary>Answer</summary>
+
+**C.** The PEP is the gatekeeper in the data plane; it enforces but does not decide — the control plane makes the decision.
+
+</details>
+
+**Q9.** Which authorization model decides access by system-enforced labels like Secret and Top Secret?
+
+- A. RBAC
+- B. DAC
+- C. MAC
+- D. Rule-Based
+
+<details><summary>Answer</summary>
+
+**C.** MAC (Mandatory Access Control) uses system-enforced classification labels, typically in military/government settings.
+
+</details>
+
+**Q10.** What is the specific countermeasure for tailgating/piggybacking?
+
+- A. Fencing
+- B. Bollards
+- C. An access control vestibule (mantrap)
+- D. Lighting
+
+<details><summary>Answer</summary>
+
+**C.** A two-door access control vestibule (mantrap) is the specific control for tailgating — a fence provides perimeter deterrence/delay, a different job.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A ransomware attack encrypts a company's files and forces a shutdown without the attackers reading any data. Which part of the CIA triad was primarily attacked?
+
+- A. Confidentiality
+- B. Integrity
+- C. Availability
+- D. Non-repudiation
+
+<details><summary>Answer</summary>
+
+**C.** As in the Colonial Pipeline example, the systems were made unavailable; the data wasn't necessarily read (confidentiality) or altered (integrity).
+
+</details>
+
+**Q12.** A user's laptop tries to reach an internal payroll app under Zero Trust. Order the components that act on the request.
+
+- A. PEP intercepts → Policy Engine evaluates/adjudicates → Policy Administrator acts → PEP enforces
+- B. Policy Engine intercepts → PEP evaluates → Policy Administrator enforces
+- C. Policy Administrator intercepts → PEP evaluates → Policy Engine enforces
+- D. PEP evaluates and enforces on its own without the control plane
+
+<details><summary>Answer</summary>
+
+**A.** The PEP pauses and asks the control plane; the Policy Engine adjudicates; the Policy Administrator carries out the decision; the PEP then enforces it.
+
+</details>
+
+**Q13.** Google reported zero successful phishing account takeovers after issuing hardware security keys. Why does a hardware security key beat a soft token against a fake login page?
+
+- A. The key uses a longer password
+- B. The key cryptographically checks the exact website it's talking to, so the fake page fails
+- C. The key cannot be lost or stolen
+- D. Soft tokens don't rotate their codes
+
+<details><summary>Answer</summary>
+
+**B.** A hardware security key (FIDO2/WebAuthn) verifies the real site, so a phishing page can't complete the login; a soft token's code can be relayed through a fake page.
+
+</details>
+
+**Q14.** A security team plants a fake AWS access key inside an internal document and it grants no real access. What is the main advantage the notes highlight for this approach?
+
+- A. It encrypts the document
+- B. It provides very low false-positive early warning, since legitimate users have no reason to touch it
+- C. It authenticates the user who opens the file
+- D. It performs a gap analysis automatically
+
+<details><summary>Answer</summary>
+
+**B.** Because no real user would use the fake key, any use is almost certainly an attacker — a very low false-positive alert (deception/honeytoken advantage).
+
+</details>
+
+**Q15.** An organization wants to measure how far its current controls fall short of ISO 27001 before writing a remediation plan. Which fundamental concept describes this exercise, and is it a one-time task?
+
+- A. Zero Trust; yes, one-time
+- B. Gap analysis; no, it should be re-run as standards and systems change
+- C. AAA; yes, one-time
+- D. Non-repudiation; no, continuous
+
+<details><summary>Answer</summary>
+
+**B.** Comparing current state to a target standard is gap analysis, and the notes stress it is not a one-time event — re-run it as things evolve.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -298,3 +298,224 @@ flowchart LR
 - **Check Point — 5 Types of Firewalls:** https://www.checkpoint.com/cyber-hub/network-security/what-is-firewall/5-types-of-firewalls-which-one-do-you-need/
 - **Fortinet — What Is a Stateful Firewall?** https://www.fortinet.com/resources/cyberglossary/stateful-firewall
 - **Hands-on idea:** In **Cisco Packet Tracer**, build inside/DMZ/outside zones and configure an extended ACL that permits only TCP/443 to the DMZ web server, with an implicit deny for everything else — then verify with `ping`/browser tests and read the ACL hit counters.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is a firewall's core purpose?
+
+- A. To speed up network traffic
+- B. To filter traffic between trusted and untrusted networks based on predefined rules
+- C. To assign IP addresses
+- D. To encrypt all data at rest
+
+<details><summary>Answer</summary>
+
+**B.** A firewall filters traffic between trusted (internal) and untrusted (external) networks, permitting or denying based on security rules.
+
+</details>
+
+**Q2.** In what order are firewall rules evaluated?
+
+- A. Bottom to top, last match wins
+- B. Top to bottom, first match wins
+- C. Randomly
+- D. By lowest port number first
+
+<details><summary>Answer</summary>
+
+**B.** Rules are walked top to bottom and the first matching rule wins; evaluation then stops.
+
+</details>
+
+**Q3.** What is the recommended default policy for a firewall?
+
+- A. Default-allow
+- B. Default-deny
+- C. Log-only
+- D. Reject-all-with-error
+
+<details><summary>Answer</summary>
+
+**B.** Best practice is default-deny — anything not explicitly allowed is blocked.
+
+</details>
+
+**Q4.** Where should a public-facing web server be placed?
+
+- A. On the internal trusted LAN
+- B. In the DMZ
+- C. On the firewall itself
+- D. Outside the perimeter entirely
+
+<details><summary>Answer</summary>
+
+**B.** Public servers go in the DMZ so the firewall still separates them from the trusted LAN if compromised.
+
+</details>
+
+**Q5.** On routers, the ordered list of allow/deny rules is called what?
+
+- A. State table
+- B. Access Control List (ACL)
+- C. Routing table
+- D. CAM table
+
+<details><summary>Answer</summary>
+
+**B.** On routers the rulebase is literally an Access Control List (ACL).
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does a stateful firewall differ from a stateless packet filter?
+
+- A. Stateful judges each packet in isolation; stateless tracks connections
+- B. Stateful tracks connection state in a table and auto-allows valid return traffic; stateless judges each packet alone
+- C. They are identical
+- D. Stateless operates at Layer 7
+
+<details><summary>Answer</summary>
+
+**B.** A stateful firewall records connections (the 5-tuple + TCP state) and allows matching return traffic; a stateless filter has no memory and judges each packet independently.
+
+</details>
+
+**Q7.** Why does a stateful firewall not need an explicit "allow the reply back in" rule for each outbound rule?
+
+- A. Because it blocks all inbound traffic
+- B. Because it remembers the connection it already let out via its state table
+- C. Because replies use a different firewall
+- D. Because it operates at Layer 2
+
+<details><summary>Answer</summary>
+
+**B.** The state table remembers the outbound connection, so matching return packets are allowed automatically.
+
+</details>
+
+**Q8.** How does a proxy (application-level gateway) firewall fundamentally differ from the others?
+
+- A. It only reads IP headers
+- B. It terminates the connection, inspects full application content, then opens a new connection to the server
+- C. It is always stateless
+- D. It cannot inspect payloads
+
+<details><summary>Answer</summary>
+
+**B.** A proxy breaks the connection in two — inspecting the full Layer 7 content in the middle — unlike header-focused packet filters/stateful firewalls.
+
+</details>
+
+**Q9.** What is the difference between a "deny/drop" and a "reject" action?
+
+- A. Deny sends an error; reject is silent
+- B. Deny silently discards (sender times out); reject discards and returns an error like ICMP unreachable/TCP RST
+- C. They are identical
+- D. Reject allows the packet with a warning
+
+<details><summary>Answer</summary>
+
+**B.** Deny/drop silently discards (sender sees a timeout, good for hiding existence); reject discards and sends an error so the sender gets an immediate "connection refused."
+
+</details>
+
+**Q10.** Which describes the inspection-depth progression of firewall types?
+
+- A. NGFW → proxy → stateful → packet filter
+- B. Packet-filtering (headers, no memory) → stateful (connection context) → NGFW (full context, app-aware)
+- C. Proxy → packet filter → NGFW → stateful
+- D. Stateful → packet filter → NGFW → proxy
+
+<details><summary>Answer</summary>
+
+**B.** The progression climbs from packet-filtering (L3/4, stateless) to stateful (tracks sessions) up to NGFW (DPI, IPS, app/user awareness).
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Users can browse the web, but on a new firewall the replies get dropped. What is the likely cause?
+
+- A. The default policy is set to allow
+- B. A stateless config or disabled stateful inspection — with statefulness, an outbound allow implicitly permits the matching reply
+- C. The DMZ is misconfigured
+- D. The web server is down
+
+<details><summary>Answer</summary>
+
+**B.** Without stateful inspection there's no automatic return-traffic handling; confirm stateful inspection is enabled so replies to outbound connections are allowed.
+
+</details>
+
+**Q12.** A specific "deny" rule seems to be ignored. What is the most likely reason?
+
+- A. The deny rule is corrupt
+- B. A broader "allow" rule placed above it matches first (first-match-wins), so reorder the specific rule higher
+- C. Deny rules never work on firewalls
+- D. The firewall is stateless
+
+<details><summary>Answer</summary>
+
+**B.** Because the first matching rule wins, a broad allow above the specific deny silently overrides it; move the specific rule above the broad one.
+
+</details>
+
+**Q13.** An attacker floods a stateful firewall with half-open SYN connections. Which risk is this and what mitigates it?
+
+- A. IP spoofing; use encryption
+- B. State-table exhaustion (DoS); mitigate with SYN cookies / connection limits
+- C. Fragmentation evasion; use a VLAN
+- D. Misconfiguration; reorder rules
+
+<details><summary>Answer</summary>
+
+**B.** A SYN flood fills the state table (state-table exhaustion / DoS); SYN cookies and connection limits mitigate it.
+
+</details>
+
+**Q14.** Why is a plain packet-filtering firewall unable to "block viruses"?
+
+- A. It inspects too many layers
+- B. A basic packet filter blocks connections, not content; malware inspection needs a proxy or NGFW with DPI/antivirus
+- C. Viruses only travel over UDP
+- D. It always uses default-allow
+
+<details><summary>Answer</summary>
+
+**B.** Packet filters match headers and permit/deny connections; detecting malicious content requires deep inspection (proxy/NGFW with DPI/antivirus).
+
+</details>
+
+**Q15.** Malware is being delivered over permitted HTTPS. What does this reveal about firewall limits and what helps?
+
+- A. The firewall failed; replace it
+- B. A firewall doesn't stop threats riding allowed traffic; NGFWs can decrypt/inspect TLS (with performance/privacy trade-offs), paired with IDS/IPS and endpoint protection
+- C. Blocking port 443 entirely is the only fix
+- D. VLANs would have stopped it
+
+<details><summary>Answer</summary>
+
+**B.** Firewalls don't block threats inside allowed channels; an NGFW can decrypt and inspect TLS (accepting latency/privacy trade-offs), and layered defenses (IDS/IPS, endpoint) are needed.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

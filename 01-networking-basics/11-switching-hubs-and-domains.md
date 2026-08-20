@@ -349,3 +349,224 @@ flowchart LR
 - **CBT Nuggets — CAM Table Overflow Attack Explained:** https://www.cbtnuggets.com/blog/technology/networking/cam-table-overflow-attack-explained
 - **Cloudflare Learning Center** and **Cisco documentation** for hubs, switches, and network segmentation.
 - **Hands-on idea:** In **Cisco Packet Tracer**, build a 3-PC switch topology, ping between PCs, then run `show mac address-table` to watch entries appear and age out. Add a hub in a second topology and open **Wireshark** on a bystander PC to *see* that it receives traffic not addressed to it — the visual difference between flooding and switching.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** At which OSI layer does a switch operate?
+
+- A. Layer 1 (Physical)
+- B. Layer 2 (Data Link)
+- C. Layer 3 (Network)
+- D. Layer 4 (Transport)
+
+<details><summary>Answer</summary>
+
+**B.** A switch operates at Layer 2 (Data Link) and forwards frames using MAC addresses; a hub is the Layer 1 device.
+
+</details>
+
+**Q2.** What does CAM stand for in "CAM table"?
+
+- A. Central Address Memory
+- B. Content-Addressable Memory
+- C. Connection Access Map
+- D. Cached Address Mapping
+
+<details><summary>Answer</summary>
+
+**B.** CAM = Content-Addressable Memory, searched by content (the MAC address) rather than by memory location, making lookups extremely fast.
+
+</details>
+
+**Q3.** A hub is best described as which type of device?
+
+- A. A Layer 2 forwarding device
+- B. A Layer 3 routing device
+- C. A Layer 1 electrical signal repeater
+- D. A Layer 4 load balancer
+
+<details><summary>Answer</summary>
+
+**C.** A hub is a Layer 1 (Physical) device with no addressing intelligence; it simply repeats every incoming signal to all ports.
+
+</details>
+
+**Q4.** What is the typical CAM entry aging timeout on Cisco switches?
+
+- A. 30 seconds
+- B. 60 seconds
+- C. About 5 minutes (300 seconds)
+- D. 1 hour
+
+<details><summary>Answer</summary>
+
+**C.** CAM entries commonly age out after about 5 minutes (300 seconds) if the MAC isn't seen again.
+
+</details>
+
+**Q5.** Which field does a switch read to *learn* a MAC-to-port mapping?
+
+- A. The destination MAC address
+- B. The source MAC address
+- C. The destination IP address
+- D. The FCS
+
+<details><summary>Answer</summary>
+
+**B.** The switch learns from the source MAC of each incoming frame ("learn source, look up destination").
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** A switch receives a frame whose destination MAC is not in its CAM table. What does it do?
+
+- A. Drops the frame
+- B. Sends an ARP request
+- C. Floods the frame out all ports except the incoming one
+- D. Returns the frame to the sender
+
+<details><summary>Answer</summary>
+
+**C.** For an unknown unicast, the switch floods out all ports except the ingress port until it learns the destination's location.
+
+</details>
+
+**Q7.** Which statement correctly summarizes domain separation?
+
+- A. Switches break broadcast domains; routers break collision domains
+- B. Switches break collision domains; routers (and VLANs) break broadcast domains
+- C. Both switches and hubs break broadcast domains
+- D. Only hubs break collision domains
+
+<details><summary>Answer</summary>
+
+**B.** Switches split collision domains (one per port); routers and VLANs split broadcast domains.
+
+</details>
+
+**Q8.** How do the CAM table and the ARP table differ?
+
+- A. They are the same table with different names
+- B. CAM maps MAC→port on a switch; ARP maps IP→MAC on hosts/routers
+- C. CAM maps IP→MAC; ARP maps MAC→port
+- D. Both map IP→port on routers
+
+<details><summary>Answer</summary>
+
+**B.** The CAM table lives on the switch (MAC→port); the ARP table lives on hosts/routers (IP→MAC).
+
+</details>
+
+**Q9.** In store-and-forward switching, what is the key trade-off versus cut-through?
+
+- A. Lower latency but forwards corrupt frames
+- B. Higher latency but drops corrupt frames after checking the FCS
+- C. It reads only the first 64 bytes
+- D. It never checks integrity
+
+<details><summary>Answer</summary>
+
+**B.** Store-and-forward reads the entire frame and checks the FCS/CRC (higher latency) but drops corrupt frames; cut-through is faster but can forward corrupted frames.
+
+</details>
+
+**Q10.** Why do all ports on a single switch share one broadcast domain?
+
+- A. Because a switch always drops unicast traffic
+- B. Because a switch floods broadcast frames (FF:FF:FF:FF:FF:FF) to every port
+- C. Because switches operate at Layer 3
+- D. Because each port has its own collision domain
+
+<details><summary>Answer</summary>
+
+**B.** A switch does not stop broadcasts; it floods broadcast frames to every port, so all ports remain in one broadcast domain (only a router or VLAN contains it).
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A user reports another machine can suddenly see all LAN traffic. Which attack and fix best fit?
+
+- A. ARP timeout; reboot the switch
+- B. MAC flooding / CAM overflow forcing fail-open; mitigate with port security
+- C. IP spoofing; enable NAT
+- D. DNS poisoning; use DNSSEC
+
+<details><summary>Answer</summary>
+
+**B.** MAC flooding overflows the finite CAM table, forcing a fail-open (hub-like) state; port security (limiting MACs per port) is the primary countermeasure.
+
+</details>
+
+**Q12.** At cold start the CAM table is empty. PC-A (port 1) sends to PC-C. What happens first?
+
+- A. The frame is dropped because PC-C is unknown
+- B. The switch floods the frame to all other ports and learns PC-A→port 1
+- C. The switch forwards only to port 3
+- D. The switch broadcasts an ARP for PC-A
+
+<details><summary>Answer</summary>
+
+**B.** With PC-C unknown, the switch floods to the other ports while simultaneously learning PC-A→port 1 from the source MAC.
+
+</details>
+
+**Q13.** You add a hub to extend a busy segment and throughput drops sharply. Why?
+
+- A. The hub creates one shared, half-duplex collision domain, so collisions and back-offs choke throughput
+- B. The hub blocks all broadcasts, starving the segment
+- C. The hub's CAM table overflowed
+- D. The hub routes at Layer 3, adding latency
+
+<details><summary>Answer</summary>
+
+**A.** A hub puts everything in a single half-duplex collision domain; simultaneous transmissions collide and retransmit, crippling performance. Replace it with a switch.
+
+</details>
+
+**Q14.** Which scenario correctly requires a router rather than a switch?
+
+- A. Forwarding frames between two PCs on the same LAN
+- B. Learning MAC-to-port mappings dynamically
+- C. Routing traffic between two different IP networks
+- D. Eliminating collisions on a port
+
+<details><summary>Answer</summary>
+
+**C.** A switch forwards within one network using MAC (L2); routing between different IP networks requires a router (L3). A Layer 3 switch adds only limited routing.
+
+</details>
+
+**Q15.** After MAC flooding succeeds, which switch behavior lets the attacker sniff traffic?
+
+- A. The switch begins encrypting all frames
+- B. The switch enters fail-open and floods all traffic out all ports
+- C. The switch disables all its ports
+- D. The switch routes traffic to the attacker at Layer 3
+
+<details><summary>Answer</summary>
+
+**B.** Once the CAM table is full, the switch can no longer look up legitimate MACs and fails open, flooding all traffic out every port so any connected attacker can capture it.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

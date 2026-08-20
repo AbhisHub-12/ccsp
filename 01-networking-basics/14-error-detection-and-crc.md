@@ -339,3 +339,224 @@ flowchart LR
 - **Wikipedia — Cyclic redundancy check:** https://en.wikipedia.org/wiki/Cyclic_redundancy_check (solid on generator polynomials and standard CRC variants like CRC-32).
 - **GeeksforGeeks — Modulo-2 Binary Division / CRC:** https://www.geeksforgeeks.org/dsa/modulo-2-binary-division/ (clean worked examples).
 - **Hands-on idea (Wireshark):** Capture Ethernet traffic and inspect a frame's **Frame Check Sequence (FCS)** field. Enable FCS validation in Wireshark's Ethernet preferences to see real CRC checks pass/fail on live frames.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does CRC stand for?
+
+- A. Cyclic Redundancy Check
+- B. Cyclic Recovery Code
+- C. Checksum Remainder Calculation
+- D. Corrected Redundant Content
+
+<details><summary>Answer</summary>
+
+**A.** CRC = Cyclic Redundancy Check, an error-detection technique based on binary division.
+
+</details>
+
+**Q2.** What is a single-bit error?
+
+- A. Two or more consecutive bits flipped
+- B. Exactly one bit in the data has changed
+- C. An entire frame lost
+- D. A parity bit that failed
+
+<details><summary>Answer</summary>
+
+**B.** A single-bit error is exactly one flipped bit; a burst error is two or more consecutive bits.
+
+</details>
+
+**Q3.** Which three error-detection methods are listed from weakest to strongest?
+
+- A. Checksum, parity, CRC
+- B. Parity bit, checksum, CRC
+- C. CRC, checksum, parity
+- D. Parity, CRC, checksum
+
+<details><summary>Answer</summary>
+
+**B.** Weakest to strongest: parity bit, checksum, CRC.
+
+</details>
+
+**Q4.** In an Ethernet frame, where is the CRC stored?
+
+- A. In the preamble
+- B. In the FCS (Frame Check Sequence) field
+- C. In the source MAC field
+- D. In the TTL field
+
+<details><summary>Answer</summary>
+
+**B.** Ethernet stores its CRC-32 result in the FCS (Frame Check Sequence) field.
+
+</details>
+
+**Q5.** At the receiver, a CRC remainder of zero means what?
+
+- A. The frame is corrupt and must be dropped
+- B. No error was detected — accept the frame
+- C. The divisor was wrong
+- D. Retransmission is required
+
+<details><summary>Answer</summary>
+
+**B.** A remainder of zero means no error detected, so the frame is accepted; a non-zero remainder means it's discarded.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What arithmetic does CRC use, and why?
+
+- A. Decimal division, for accuracy
+- B. Modulo-2 (XOR), because it has no carries/borrows and is cheap in hardware
+- C. Floating-point math, for precision
+- D. Two's-complement addition, for speed
+
+<details><summary>Answer</summary>
+
+**B.** CRC uses modulo-2 (XOR) arithmetic — no carries or borrows — so it maps to simple shift registers and XOR gates in hardware.
+
+</details>
+
+**Q7.** Why is a simple parity bit weak against burst errors?
+
+- A. It requires too many extra bits
+- B. It fails to detect an even number of bit flips
+- C. It only works on fiber links
+- D. It cannot be computed in software
+
+<details><summary>Answer</summary>
+
+**B.** If an even number of bits flip, the parity still looks correct, so parity misses those errors — a key reason CRC exists.
+
+</details>
+
+**Q8.** How does the sender ensure the receiver's division yields a zero remainder on clean data?
+
+- A. By encrypting the data first
+- B. By appending the computed remainder so the combined frame is exactly divisible by the divisor
+- C. By sending the divisor along with the data
+- D. By padding the data to a fixed length
+
+<details><summary>Answer</summary>
+
+**B.** The sender appends the remainder (CRC) so that data + CRC is perfectly divisible by G; the receiver re-dividing gets remainder 0 if nothing changed.
+
+</details>
+
+**Q9.** How many zero bits does the sender append to the data before dividing?
+
+- A. Exactly 32 bits
+- B. n bits, where n = length of the divisor minus 1
+- C. The same number of bits as the data
+- D. One bit
+
+<details><summary>Answer</summary>
+
+**B.** The sender appends n zeros, where n = (length of the generator/divisor) − 1; the remainder is then n bits long.
+
+</details>
+
+**Q10.** Which statement about a burst error is correct?
+
+- A. Every bit within the span must be flipped
+- B. It is defined by the span from the first flipped bit to the last flipped bit; some in between may be fine
+- C. It always involves exactly two bits
+- D. Parity reliably catches all burst errors
+
+<details><summary>Answer</summary>
+
+**B.** A burst error is measured by the span from first to last flipped bit; intermediate bits need not all be wrong.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A team wants to "use CRC so attackers can't modify our data." What's wrong with that plan?
+
+- A. Nothing — CRC is cryptographically secure
+- B. CRC isn't cryptographic; an attacker can recompute a valid CRC for altered data — use an HMAC or digital signature
+- C. CRC is too slow for real-time use
+- D. CRC only works on Ethernet, not the internet
+
+<details><summary>Answer</summary>
+
+**B.** CRC has no secret key, so an attacker forges a valid CRC for tampered data; integrity against adversaries needs a keyed HMAC or a digital signature.
+
+</details>
+
+**Q12.** A Wi-Fi frame gets three adjacent bits flipped by microwave interference. What happens?
+
+- A. The frame is silently accepted with wrong data
+- B. The receiver's CRC yields a non-zero remainder, drops the frame, and higher layers (TCP) retransmit
+- C. The frame is corrected in place by the CRC
+- D. The sender is notified by ICMP
+
+<details><summary>Answer</summary>
+
+**B.** That burst error makes the CRC non-zero, so the receiver drops the frame and a higher-layer protocol like TCP retransmits — the user just sees a slight slowdown.
+
+</details>
+
+**Q13.** Given data `M` and divisor `G = 10011` (5 bits), how long is the appended CRC and what is transmitted?
+
+- A. 5-bit CRC; transmit CRC only
+- B. 4-bit CRC; transmit the original data with the appended zeros replaced by the remainder
+- C. 8-bit CRC; transmit data plus divisor
+- D. 1-bit CRC; transmit data plus parity
+
+<details><summary>Answer</summary>
+
+**B.** With a 5-bit divisor, n = 4, so the CRC is 4 bits; the transmitted frame is the data with the 4 appended zeros replaced by that 4-bit remainder.
+
+</details>
+
+**Q14.** WEP relied on CRC-32 for integrity and was broken. What lesson does this illustrate?
+
+- A. CRC-32 is too short; use CRC-64
+- B. Using a non-cryptographic checksum for integrity lets an attacker forge a valid value — the wrong tool for the job
+- C. WEP should have used parity instead
+- D. CRC works only on wired networks
+
+<details><summary>Answer</summary>
+
+**B.** WEP's CRC-32 offered no protection against a deliberate adversary who could recompute the checksum — a textbook case of using a noise-detection tool for security.
+
+</details>
+
+**Q15.** If a CRC check passes, is the received data guaranteed to be perfect?
+
+- A. Yes, always — CRC catches 100% of errors
+- B. Almost certainly, but not guaranteed — rare error patterns produce a zero remainder and slip through
+- C. No, CRC only checks the header
+- D. Only if parity is also used
+
+<details><summary>Answer</summary>
+
+**B.** No detection scheme is foolproof; some rare error patterns leave a zero remainder and pass undetected, though this is very unlikely.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

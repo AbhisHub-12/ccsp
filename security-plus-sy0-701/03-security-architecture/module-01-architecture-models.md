@@ -440,3 +440,224 @@ These are the terms most likely to show up on the exam. Cover the right column a
 **Further reading:** CompTIA Security+ SY0-701 Objective 3.1; NIST SP 800-145 (*The NIST Definition of Cloud Computing*); NIST SP 800-82 (*Guide to Operational Technology / ICS Security*); NIST SP 800-190 (*Application Container Security Guide*).
 
 > 📝 **Exam tip:** When a question describes an unpatchable device (ICS, medical, embedded, legacy OT), the right answer is almost always **isolate/segment it and add monitoring (compensating controls)** — not "patch it."
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** In the cloud shared responsibility model, which two things are ALWAYS the customer's responsibility no matter the service tier?
+
+- A. Physical hardware and networking
+- B. Data and identity/access management
+- C. Virtualization and the facility
+- D. The hypervisor and core network
+
+<details><summary>Answer</summary>
+
+**B.** The notes stress that data and identity/access management never leave the customer's hands; the other options are always provider-owned.
+
+</details>
+
+**Q2.** What does an air-gapped system have?
+
+- A. A dedicated encrypted VPN link to untrusted networks
+- B. No network cable or wireless link to untrusted networks at all
+- C. A Layer 7 firewall between it and the internet
+- D. A hypervisor isolating it from other VMs
+
+<details><summary>Answer</summary>
+
+**B.** Air-gapped means physically cut off with no network path in or out; it is the strongest isolation.
+
+</details>
+
+**Q3.** Which tool is given as an example of serverless / Function as a Service?
+
+- A. Docker
+- B. Terraform
+- C. AWS Lambda
+- D. Kubernetes
+
+<details><summary>Answer</summary>
+
+**C.** The notes name AWS Lambda as the FaaS/serverless example; Docker and Terraform are containerization and IaC.
+
+</details>
+
+**Q4.** In virtualization, what software manages the multiple virtual machines on one physical host?
+
+- A. The orchestrator
+- B. The hypervisor
+- C. The supplicant
+- D. The reverse proxy
+
+<details><summary>Answer</summary>
+
+**B.** A hypervisor manages the guest VMs, each a full separate OS, on a single physical computer.
+
+</details>
+
+**Q5.** According to the notes, what is the umbrella term (OT) for the whole world of physical-process technology like ICS and SCADA?
+
+- A. Internet of Things
+- B. Operational Technology
+- C. Real-Time Operating System
+- D. Embedded systems
+
+<details><summary>Answer</summary>
+
+**B.** OT stands for Operational Technology, the umbrella term covering ICS/SCADA and related physical-process tech.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** As you move from IaaS to PaaS to SaaS, how does the responsibility line shift?
+
+- A. The customer takes over progressively more layers
+- B. The provider takes over progressively more layers
+- C. The line stays fixed regardless of tier
+- D. Only the networking layer changes hands
+
+<details><summary>Answer</summary>
+
+**B.** The further down the tiers you go, the more the provider manages; only data and access always stay with the customer.
+
+</details>
+
+**Q7.** Why are containers described as having weaker isolation than VMs?
+
+- A. They each carry their own full operating system
+- B. They share the host's OS kernel, so one kernel exploit can hit all of them
+- C. They require a hypervisor that is a single point of failure
+- D. They cannot be scanned for vulnerabilities
+
+<details><summary>Answer</summary>
+
+**B.** Containers share the host OS kernel, so a single kernel exploit can affect all of them, unlike fully-walled-off VMs.
+
+</details>
+
+**Q8.** What is the security trade-off of Software-Defined Networking (SDN)?
+
+- A. It cannot apply policy consistently
+- B. It is slow to reprogram the network
+- C. The central control-plane brain becomes one very tempting target
+- D. It requires physically separate networks per zone
+
+<details><summary>Answer</summary>
+
+**C.** SDN centralizes decisions in software, making the network fast to reprogram but concentrating risk in that central control plane.
+
+</details>
+
+**Q9.** Why do ICS/SCADA systems prioritize availability and safety over patching?
+
+- A. They have unlimited compute for encryption
+- B. You cannot just reboot a power plant to install a patch mid-shift, and a breach can cause physical harm
+- C. They are always air-gapped and immune to attack
+- D. They use serverless architecture that patches itself
+
+<details><summary>Answer</summary>
+
+**B.** ICS run critical physical processes for decades on often-unpatchable gear, so availability/safety comes first and breaches can cause real physical damage.
+
+</details>
+
+**Q10.** In a hybrid cloud setup, where does the notes say the dangerous part usually is?
+
+- A. Inside the provider's data center
+- B. At the seams where the two worlds join
+- C. In the customer's IAM policies only
+- D. In the version-control system
+
+<details><summary>Answer</summary>
+
+**B.** The seams — where on-prem meets cloud — are where mismatched rules, dual logins, and control-ownership confusion create weakness.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A company suffers a data leak. Investigation shows the provider's infrastructure was never breached — a storage bucket was left publicly readable. Under the shared responsibility model, whose failure is this?
+
+- A. The provider's, for not securing the facility
+- B. The customer's, because configuration of their layer is their responsibility
+- C. Shared equally, so neither is at fault
+- D. The network carrier's
+
+<details><summary>Answer</summary>
+
+**B.** A misconfigured bucket is on the customer's side of the line; the notes call customer-side misconfiguration the #1 cause of cloud breaches.
+
+</details>
+
+**Q12.** You must host a legacy medical device with an RTOS that the vendor no longer patches. What is the recommended approach?
+
+- A. Replace it immediately with a patched cloud service
+- B. Apply a modern OS patch to the RTOS
+- C. Isolate/segment it and add heavy monitoring as compensating controls
+- D. Expose it to the internet so it can auto-update
+
+<details><summary>Answer</summary>
+
+**C.** When you can't patch, fall back to compensating controls — segmentation, air-gapping, and heavy monitoring.
+
+</details>
+
+**Q13.** A retail startup with no data center needs to launch fast and scale for holiday spikes. Which model best fits, and what is the main trade-off?
+
+- A. On-prem — total control, but slow to scale
+- B. Air-gapped — strongest isolation, but impossible for a public web app
+- C. Cloud (IaaS/PaaS) — fast deployment and scalability, but you accept shared responsibility
+- D. Decentralized on-prem — resilient, but high upfront CapEx
+
+<details><summary>Answer</summary>
+
+**C.** Cloud wins on ease of deployment, scalability, and pay-as-you-go cost; the trade-off is accepting the shared responsibility model and locking down your own layer.
+
+</details>
+
+**Q14.** The Stuxnet incident is used to teach which specific lesson about architecture?
+
+- A. Weak IoT defaults scale into huge botnets
+- B. An air gap is not invincible and an ICS breach can cause real physical harm
+- C. Most cloud breaches are provider failures
+- D. Containers share a kernel and spread exploits
+
+<details><summary>Answer</summary>
+
+**B.** Stuxnet crossed an air gap via infected USB drives and physically damaged centrifuges, showing air gaps aren't invincible and ICS breaches can cause physical harm.
+
+</details>
+
+**Q15.** From the considerations checklist, which pairing correctly matches a consideration to its example trade-off?
+
+- A. Cost → cloud is a big upfront CapEx expense
+- B. Resilience → decentralized/multicloud survives an outage better than one data center
+- C. Scalability → on-prem scales instantly
+- D. Ease of recovery → ICS recovers fastest of all
+
+<details><summary>Answer</summary>
+
+**B.** The notes pair resilience with decentralized/multicloud surviving outages; cloud is OpEx (not upfront CapEx), on-prem needs new hardware to scale, and ICS may not recover fast.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

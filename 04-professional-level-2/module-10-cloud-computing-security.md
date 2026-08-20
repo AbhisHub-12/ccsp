@@ -341,3 +341,224 @@ aws s3api get-bucket-acl --bucket my-bucket
 - Accountability cannot be outsourced: even when a task is the provider's, you remain answerable for the outcome.
 
 **Further reading:** NIST SP 800-145 (cloud definitions) and NIST SP 800-210 (cloud access control); the ISC2 **CCSP** Official Study Guide; the **Cloud Security Alliance** "Top Threats to Cloud Computing" report and Cloud Controls Matrix; **OWASP** Cloud-Native Application Security Top 10 and Kubernetes Security Cheat Sheet; **MITRE ATT&CK** for Cloud and Containers matrices; CIS Benchmarks for AWS, Azure, GCP, Docker, and Kubernetes.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** In the shared responsibility model, who secures the physical data centers and virtualization layer?
+
+- A. The customer
+- B. The cloud provider
+- C. A third-party auditor
+- D. The end user
+
+<details><summary>Answer</summary>
+
+**B.** The provider secures *of* the cloud — physical data centers, hardware, virtualization, and the global network.
+
+</details>
+
+**Q2.** According to the notes, what is the #1 cause of cloud breaches?
+
+- A. Provider hardware failure
+- B. Misconfiguration
+- C. Zero-day exploits in the hypervisor
+- D. Insider physical theft
+
+<details><summary>Answer</summary>
+
+**B.** Misconfiguration (e.g., a public storage bucket) is the #1 cause of cloud breaches.
+
+</details>
+
+**Q3.** What is the smallest unit in Kubernetes?
+
+- A. A container
+- B. A Docker image
+- C. A pod
+- D. A node
+
+<details><summary>Answer</summary>
+
+**C.** A pod (one or more containers sharing networking) is Kubernetes' smallest unit.
+
+</details>
+
+**Q4.** Which service model leaves you managing only your data and user settings while the provider manages everything else?
+
+- A. IaaS
+- B. PaaS
+- C. SaaS
+- D. On-prem
+
+<details><summary>Answer</summary>
+
+**C.** In SaaS (e.g., Gmail, Salesforce) you manage just your data and settings; the provider handles everything else.
+
+</details>
+
+**Q5.** What does CASB stand for and do?
+
+- A. Cloud Access Security Broker — a policy checkpoint between users and cloud services
+- B. Container Analysis Security Bench — scans images
+- C. Central Audit Security Backend — stores logs
+- D. Cloud API Signing Bureau — signs API calls
+
+<details><summary>Answer</summary>
+
+**A.** A CASB (Cloud Access Security Broker) sits between users and cloud services, enforcing policy, detecting shadow IT, and spotting risky behavior.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the dividing line of the shared responsibility model "move"?
+
+- A. It changes randomly each billing cycle
+- B. It shifts with the service model — e.g., you patch the OS in IaaS but the provider does in SaaS
+- C. It depends on the customer's country
+- D. It only applies to private clouds
+
+<details><summary>Answer</summary>
+
+**B.** The line moves by service model: as you go IaaS → SaaS, tasks like OS patching slide from your side to the provider's — but data and identity never move.
+
+</details>
+
+**Q7.** Why do containers change the security picture compared to virtual machines?
+
+- A. They each carry a full guest OS, making them larger targets
+- B. They share the host's OS kernel, so a container breakout can compromise the whole host
+- C. They cannot be scanned for vulnerabilities
+- D. They provide stronger isolation than VMs
+
+<details><summary>Answer</summary>
+
+**B.** Containers share the host kernel, so a breakout flaw can compromise the whole host and every other container — weaker isolation than a VM.
+
+</details>
+
+**Q8.** What is the danger of a leaked cloud API key specifically?
+
+- A. It only exposes billing data
+- B. The cloud is controlled entirely through APIs, so a leaked key is effectively a master key
+- C. It can only be used from the provider's console
+- D. It expires within seconds automatically
+
+<details><summary>Answer</summary>
+
+**B.** Because cloud is controlled entirely through APIs, a leaked API key acts as a master key to the environment.
+
+</details>
+
+**Q9.** The notes distinguish CSPM from CASB. What does each govern?
+
+- A. CSPM governs SaaS/shadow IT; CASB scans your cloud configuration
+- B. CSPM governs your own cloud configuration (misconfiguration scanning); CASB governs SaaS usage and shadow IT
+- C. Both govern the same thing
+- D. CSPM manages encryption keys; CASB manages containers
+
+<details><summary>Answer</summary>
+
+**B.** CSPM continuously scans your own cloud config for misconfigurations; CASB governs SaaS usage and detects shadow IT — use both.
+
+</details>
+
+**Q10.** Even when a security task is the provider's responsibility, what does the ISC2 CCSP guide stress about the customer?
+
+- A. The customer has no obligations at all
+- B. The customer can never fully outsource accountability and remains answerable to regulators and customers
+- C. The provider assumes all legal liability
+- D. Accountability transfers with the workload
+
+<details><summary>Answer</summary>
+
+**B.** You can outsource the work but never the accountability — the customer remains answerable to regulators and customers for the outcome.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the Capital One (2019) breach, which chain of the customer's own gaps enabled the compromise?
+
+- A. AWS hardware failure plus a hypervisor bug
+- B. A misconfigured WAF allowing SSRF to the instance metadata service, an over-privileged role, and reachable metadata
+- C. A cracked WPA2 handshake
+- D. A poisoned container base image
+
+<details><summary>Answer</summary>
+
+**B.** A misconfigured WAF enabled an SSRF attack against the instance metadata service, yielding temporary creds with broad S3 permissions — all customer-side configuration gaps.
+
+</details>
+
+**Q12.** In the attack chain, after authenticating with a stolen key the attacker calls the cloud API to ask "what am I allowed to do?" What is this step called, and what defense limits its usefulness?
+
+- A. Exfiltration; encryption limits it
+- B. Enumerating permissions; least-privilege IAM limits what the key can do
+- C. Lateral movement; network segmentation limits it
+- D. Reconnaissance; MFA limits it
+
+<details><summary>Answer</summary>
+
+**B.** This is enumerating permissions; least-privilege IAM ensures the key can do little, and CloudTrail alerts the blue team.
+
+</details>
+
+**Q13.** From a compromised VM, an attacker queries the instance metadata service. What are they trying to obtain, and which architectural defense blocks it?
+
+- A. The SSID; disable WPS
+- B. Temporary credentials to pivot; block/restrict the metadata service (IMDSv2-style hardening)
+- C. The Docker image digest; scan with Trivy
+- D. The KMS master key; rotate certificates
+
+<details><summary>Answer</summary>
+
+**B.** They harvest temporary credentials to move laterally; restricting the metadata service (IMDSv2-style) from untrusted processes blocks it.
+
+</details>
+
+**Q14.** The Tesla (2018) incident is a classic example of what, and via what exposure?
+
+- A. A public bucket leaking customer PII
+- B. Cryptojacking via an exposed, unauthenticated Kubernetes administrative console
+- C. A KRACK protocol flaw
+- D. An SQL injection into a historian database
+
+<details><summary>Answer</summary>
+
+**B.** Tesla's Kubernetes admin console was exposed without a password; attackers ran crypto-mining containers — a classic cryptojacking via an exposed orchestration plane.
+
+</details>
+
+**Q15.** You are hardening a Kubernetes deployment. Which combination from the notes correctly reduces container blast radius and cluster exposure?
+
+- A. Run containers as root, expose the dashboard, use latest tags
+- B. Scan images with Trivy, never run as root, harden with kube-bench, keep the API/dashboard off the public internet, and keep secrets out of images
+- C. Disable RBAC and allow all network traffic for simplicity
+- D. Bake secrets into images so they deploy faster
+
+<details><summary>Answer</summary>
+
+**B.** Image scanning (Trivy), non-root execution, kube-bench hardening, no public API/dashboard, and secrets outside images together shrink blast radius and exposure.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

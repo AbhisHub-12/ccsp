@@ -341,3 +341,224 @@ flowchart LR
 - Have an incident-response runbook ready *before* an attack; mitigation speed is what limited GitHub's downtime to minutes.
 
 **📚 Further reading:** OWASP "Denial of Service" Cheat Sheet and Application DoS resources; NIST SP 800-61 (Computer Security Incident Handling Guide); MITRE ATT&CK techniques T1498 (Network Denial of Service) and T1499 (Endpoint Denial of Service); Cloudflare and AWS DDoS protection documentation; IETF BCP 38 (RFC 2827) on ingress filtering.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Which pillar of the CIA triad does a DoS attack primarily target?
+
+- A. Confidentiality
+- B. Integrity
+- C. Availability
+- D. Authentication
+
+<details><summary>Answer</summary>
+
+**C.** DoS attacks availability — making a service unusable rather than stealing or altering data.
+
+</details>
+
+**Q2.** In the notes, what is the difference between DoS and DDoS?
+
+- A. DoS steals data; DDoS denies availability
+- B. DoS comes from a single origin; DDoS comes from many sources at once
+- C. DoS is Layer 7 only; DDoS is Layer 3/4 only
+- D. There is no difference
+
+<details><summary>Answer</summary>
+
+**B.** DoS is a single origin (easier to block); DDoS is distributed across many sources, so blocking one address barely helps.
+
+</details>
+
+**Q3.** A network of malware-infected devices controlled by a bot-herder is called what?
+
+- A. A honeynet
+- B. A botnet
+- C. A scrubbing center
+- D. An anycast pool
+
+<details><summary>Answer</summary>
+
+**B.** A botnet is the network of infected bots/zombies directed through Command-and-Control (C2).
+
+</details>
+
+**Q4.** According to the notes, volumetric attacks are measured in which unit?
+
+- A. Packets per second (pps)
+- B. Requests per second (rps)
+- C. Bits per second (bps)
+- D. Connections per minute
+
+<details><summary>Answer</summary>
+
+**C.** Volumetric (Layer 3/4 "fill the pipe") attacks are measured in bits per second; protocol attacks use pps and application attacks use rps.
+
+</details>
+
+**Q5.** What does a SYN flood exploit?
+
+- A. Oversized ICMP packets
+- B. The TCP three-way handshake, leaving many half-open connections
+- C. Large DNS replies from open resolvers
+- D. Slow HTTP header delivery
+
+<details><summary>Answer</summary>
+
+**B.** A SYN flood sends many SYNs without completing the handshake, filling the connection table with half-open connections.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How do reflection and amplification differ, and why are they often combined?
+
+- A. Reflection enlarges replies; amplification hides the attacker — never combined
+- B. Reflection spoofs the victim's IP to bounce replies off third parties; amplification picks protocols whose replies dwarf the request — combined for huge floods
+- C. Both are Layer 7 techniques that only affect HTTP
+- D. They are two names for the same thing
+
+<details><summary>Answer</summary>
+
+**B.** Reflection bounces replies at the victim via a spoofed source IP; amplification chooses protocols with large reply-to-request ratios; big volumetric attacks use both.
+
+</details>
+
+**Q7.** Why are application-layer (Layer 7) attacks described as stealthy and needing less traffic?
+
+- A. They use spoofed source IPs exclusively
+- B. Each request looks legitimate but is deliberately expensive to answer
+- C. They saturate the network pipe with raw bandwidth
+- D. They only work against DNS servers
+
+<details><summary>Answer</summary>
+
+**B.** Because each request is valid-looking but costly (e.g. heavy DB work), far less traffic is needed and they blend in.
+
+</details>
+
+**Q8.** Why did attacking Dyn in 2016 knock out Twitter, Reddit, Spotify, and GitHub at once?
+
+- A. All four shared the same web server
+- B. Dyn was a shared managed-DNS provider those sites relied on to resolve their domains
+- C. The Mirai botnet directly infected each site
+- D. They all used the same TLS certificate
+
+<details><summary>Answer</summary>
+
+**B.** Attacking shared infrastructure (DNS provider Dyn) indirectly cut off every site that depended on it — broader impact than hitting one site.
+
+</details>
+
+**Q9.** What does enabling SYN cookies accomplish against a protocol attack?
+
+- A. It rewrites malicious HTTP requests
+- B. It responds to handshakes without storing state until the handshake completes
+- C. It reroutes traffic through a scrubbing center
+- D. It blocks all spoofed source addresses at the ISP
+
+<details><summary>Answer</summary>
+
+**B.** SYN cookies avoid allocating state for incomplete handshakes, so the connection table isn't exhausted by half-open connections.
+
+</details>
+
+**Q10.** Why can a Slowloris-style attack take down a web server from a single laptop with almost no bandwidth?
+
+- A. It amplifies traffic via memcached reflectors
+- B. It holds all available worker connections open by sending data very slowly
+- C. It floods the link with UDP packets
+- D. It forges the victim's source IP
+
+<details><summary>Answer</summary>
+
+**B.** Low-and-slow attacks exhaust connection slots/worker threads by drip-feeding data, proving bandwidth isn't the only resource that runs out.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Your monitoring shows a flood of inbound SYN packets with no matching ACKs and highly varied source IPs. Which family is this, and what's the primary defense?
+
+- A. Volumetric; deploy a WAF
+- B. Protocol attack; enable SYN cookies and kernel tuning
+- C. Application attack; add bot challenges
+- D. Reflection only; close open DNS resolvers
+
+<details><summary>Answer</summary>
+
+**B.** SYNs without ACKs are the signature of a protocol-layer SYN flood; SYN cookies plus kernel tuning is the primary defense (firewall rate limits as backup).
+
+</details>
+
+**Q12.** GitHub survived a ~1.35 Tbps memcached attack with only minutes of downtime. According to the notes, what most directly limited the damage?
+
+- A. Blocking a single source IP
+- B. Pre-arranged scrubbing capacity that traffic was quickly rerouted through
+- C. Turning off HTTPS
+- D. Randomizing TCP sequence numbers
+
+<details><summary>Answer</summary>
+
+**B.** Pre-arranged scrubbing/mitigation capacity, plus fast rerouting, is what kept downtime to minutes — mitigation speed matters.
+
+</details>
+
+**Q13.** You run `sudo hping3 -S -p 80 --flood --rand-source 10.0.0.50` in your lab. What are you simulating and why does `--rand-source` matter?
+
+- A. A Slowloris attack; it slows the connections
+- B. A SYN flood; random source IPs simulate a distributed origin
+- C. A DNS amplification; it enlarges replies
+- D. An HTTP GET flood; it randomizes URLs
+
+<details><summary>Answer</summary>
+
+**B.** `-S --flood` generates a SYN flood as fast as possible, and `--rand-source` randomizes source addresses to mimic a distributed attack.
+
+</details>
+
+**Q14.** You operate a public-facing NTP/memcached service and want to stop others weaponizing it in reflection attacks. Which measure from the notes applies?
+
+- A. Enable SYN cookies on your web server
+- B. Don't expose open resolvers/NTP/memcached and implement BCP 38 anti-spoofing ingress filtering
+- C. Lower Nginx client_header_timeout
+- D. Add a bot CAPTCHA challenge
+
+<details><summary>Answer</summary>
+
+**B.** Closing amplification vectors you operate and applying BCP 38 ingress filtering prevents your servers from becoming reflectors and blocks spoofed sources.
+
+</details>
+
+**Q15.** During an active volumetric attack that is saturating your upstream link, which combination of responses does the notes recommend as primary and backup?
+
+- A. WAF as primary; limit_req caps as backup
+- B. Scrubbing service / anycast as primary; ISP/upstream filtering or blackhole as backup
+- C. SYN cookies as primary; kernel tuning as backup
+- D. bot challenge as primary; connection caps as backup
+
+<details><summary>Answer</summary>
+
+**B.** For volumetric attacks the primary defense is scrubbing/anycast, with ISP/upstream filtering or blackhole routing as backup.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -370,3 +370,224 @@ graph LR
 **Further reading:** CompTIA Security+ SY0-701 Objective 3.3; NIST SP 800-57 (key management); NIST SP 800-122 (protecting PII); PCI DSS (tokenization & segmentation of cardholder data); GDPR (data sovereignty/residency).
 
 > 📝 **Exam tip:** When a question hands you a data **state**, jump straight to the method: *at rest → encryption*, *in transit → TLS/VPN*, *in use → masking/tokenization*. And remember **hashing is one-way** while **encryption is reversible** — that one distinction shows up again and again.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How many data states does the module say every byte is in at any single moment?
+
+- A. Two
+- B. Three
+- C. Four
+- D. Five
+
+<details><summary>Answer</summary>
+
+**B.** The three states are data at rest, data in transit, and data in use.
+
+</details>
+
+**Q2.** What does PHI stand for, and which law protects it?
+
+- A. Personal Health Identifier, protected under PCI DSS
+- B. Protected Health Information, protected under HIPAA
+- C. Private Health Index, protected under GDPR
+- D. Personally Held Information, protected under SOX
+
+<details><summary>Answer</summary>
+
+**B.** PHI is Protected Health Information, a regulated data type protected under the HIPAA health-privacy law.
+
+</details>
+
+**Q3.** Which protection method is described as one-way and NOT reversible?
+
+- A. Encryption
+- B. Tokenization
+- C. Hashing
+- D. Masking
+
+<details><summary>Answer</summary>
+
+**C.** Hashing runs data through a one-way function (like SHA-256) and cannot be reversed; encryption and tokenization are reversible.
+
+</details>
+
+**Q4.** Data sovereignty means data must obey the laws of what?
+
+- A. The company's headquarters country
+- B. The country where the data is physically stored
+- C. The country the customer is a citizen of
+- D. Whichever country has the strictest privacy rules
+
+<details><summary>Answer</summary>
+
+**B.** Data sovereignty ties data to the laws of the country where it is physically stored, so location becomes a legal decision.
+
+</details>
+
+**Q5.** Masking a card number typically produces which of the following?
+
+- A. A vault-stored random token
+- B. `****-****-****-1234` with only the last four digits shown
+- C. An encrypted ciphertext blob
+- D. A SHA-256 digest
+
+<details><summary>Answer</summary>
+
+**B.** Masking hides part of a value for display while showing some of it, such as the last four digits.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is "data in use" described as the hardest state to protect?
+
+- A. It is always stored on removable media
+- B. The data has to be readable to be useful, so it sits as plaintext in memory or on screen
+- C. It cannot be encrypted at any layer
+- D. It is governed by more laws than the other states
+
+<details><summary>Answer</summary>
+
+**B.** Data in use must be readable to be worked on, so it is exposed as plaintext in memory/registers or on screen — hence masking, tokenization, and enclaves.
+
+</details>
+
+**Q7.** How does tokenization differ from encryption?
+
+- A. Tokenization uses a key to scramble the value in place
+- B. Tokenization swaps the value for a meaningless stand-in, with the real value kept in a separate secure vault
+- C. Tokenization is a one-way function like hashing
+- D. Tokenization only changes the displayed value, not the stored one
+
+<details><summary>Answer</summary>
+
+**B.** A token is a vault-backed placeholder; a stolen token is useless on its own because the real value lives in a separate vault.
+
+</details>
+
+**Q8.** The notes call "human-readable vs non-human-readable" a matter of what?
+
+- A. Sensitivity level
+- B. Format, not sensitivity
+- C. Whether the data is encrypted
+- D. Data state
+
+<details><summary>Answer</summary>
+
+**B.** It is about format — whether a person can read it as-is. A barcode is non-human-readable but not encrypted, which is the classic trap.
+
+</details>
+
+**Q9.** What is the relationship between "type" and "sensitivity" labels for a piece of data?
+
+- A. They are the same label expressed differently
+- B. Type answers what the data is; sensitivity answers how scary a leak would be — two separate labels
+- C. Sensitivity always determines the type automatically
+- D. A record can only have one of each
+
+<details><summary>Answer</summary>
+
+**B.** Type and sensitivity are separate labels; one record (like a card number) can carry several — regulated, financial, and restricted at once.
+
+</details>
+
+**Q10.** How is geolocation related to data sovereignty?
+
+- A. Geolocation is the law; sovereignty is the technical lever
+- B. Sovereignty is the law; geolocation is the practical lever (region pinning, geofencing) used to obey it
+- C. They are unrelated concepts
+- D. Both are forms of encryption
+
+<details><summary>Answer</summary>
+
+**B.** Sovereignty is the legal rule; geolocation (pinning to a region, restricting access by location) is how you enforce it.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** An attacker breaches a retailer's app database that used tokenization. What do they get, and why is the breach contained?
+
+- A. Real card numbers, because tokens are reversible without the vault
+- B. Only tokens and masked values, which are worthless without the separate vault
+- C. Hashed card numbers they can reverse offline
+- D. Full plaintext, because tokenization only protects data in transit
+
+<details><summary>Answer</summary>
+
+**B.** The app DB holds only tokens (and masked values); the real numbers stay in the vault, so stolen tokens are useless and the breach is contained.
+
+</details>
+
+**Q12.** A team copies production data into a weakly-secured test system and it gets compromised, spilling real PII. What is the recommended fix?
+
+- A. Encrypt the production database at rest
+- B. Mask the data — copy the shape with fake-yet-realistic values so developers never touch the real thing
+- C. Add a Layer 7 firewall in front of the test system
+- D. Move the test system to a hot site
+
+<details><summary>Answer</summary>
+
+**B.** Data masking (fake-yet-realistic values) lets developers work without exposing real customer data — the fix for the classic unmasked-test-database failure.
+
+</details>
+
+**Q13.** A scenario states "the German subsidiary's records can't be stored in the US." What controls does the exam tip point to?
+
+- A. Full-disk encryption and hashing
+- B. Data sovereignty / geographic restrictions — pick the cloud region and add geolocation-based access controls
+- C. Tokenization of every field
+- D. A jump server plus 802.1X
+
+<details><summary>Answer</summary>
+
+**B.** Keeping data in-country is a sovereignty/geographic-restriction problem, enforced by choosing the region and geofencing access.
+
+</details>
+
+**Q14.** For a credit-card number that arrives over the web, is processed at checkout, and is stored for refunds, which per-state method mapping is correct?
+
+- A. In transit → masking; in use → TLS; at rest → hashing
+- B. In transit → TLS; in use → masking + permissions; at rest → encryption + tokenization
+- C. In transit → tokenization; in use → encryption; at rest → TLS
+- D. All three states → hashing
+
+<details><summary>Answer</summary>
+
+**B.** The step-by-step maps in transit to TLS, in use to masking plus strict permissions, and at rest to encryption plus tokenization (with the whole zone segmented).
+
+</details>
+
+**Q15.** During the hands-on lab, you change one byte of `people.csv` and re-run `sha256sum -c people.sha256`. What result proves the integrity control works, and why?
+
+- A. OK — because hashing is reversible and reconstructs the original
+- B. FAILED — because hashing detects that the data changed, since a different input yields a different digest
+- C. OK — because the file was encrypted at rest
+- D. FAILED — because tokenization removed the real values
+
+<details><summary>Answer</summary>
+
+**B.** Any change to the input changes the one-way digest, so `sha256sum -c` reports FAILED, proving hashing catches tampering.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

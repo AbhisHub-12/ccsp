@@ -386,3 +386,224 @@ These are the must-know terms for this module:
 **Further reading:** CompTIA SY0-701 Objective 4.8; NIST SP 800-61 (Computer Security Incident Handling Guide); NIST SP 800-86 (Guide to Integrating Forensic Techniques into Incident Response); MITRE ATT&CK framework; SANS Incident Handler's Handbook.
 
 > 📝 **Exam tip:** Given a scenario, first work out **which IR phase** it describes, then pick the *phase-appropriate* action — e.g., "isolate the host" is **Containment**, "restore from backup" is **Recovery**, "wipe and patch" is **Eradication**.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What are the 7 phases of the CompTIA IR lifecycle, in order?
+
+- A. Detection, Preparation, Analysis, Recovery, Containment, Eradication, Review
+- B. Preparation, Detection, Analysis, Containment, Eradication, Recovery, Lessons Learned
+- C. Preparation, Containment, Detection, Eradication, Analysis, Recovery, Lessons Learned
+- D. Analysis, Detection, Preparation, Containment, Recovery, Eradication, Lessons Learned
+
+<details><summary>Answer</summary>
+
+**B.** The order is Preparation → Detection → Analysis → Containment → Eradication → Recovery → Lessons Learned.
+
+</details>
+
+**Q2.** What is a "jump kit"?
+
+- A. A backup power supply for servers
+- B. A ready-to-go bag of forensic tools prepared in advance
+- C. A cloud storage bucket for logs
+- D. A list of on-call phone numbers
+
+<details><summary>Answer</summary>
+
+**B.** A jump kit is a ready-to-go set of forensic tools stocked during Preparation.
+
+</details>
+
+**Q3.** What does "out-of-band" communication mean during IR?
+
+- A. Communicating only by email
+- B. Using a separate channel (like personal phones) so attackers on the network can't listen in
+- C. Encrypting all internal chat
+- D. Shutting down all communications
+
+<details><summary>Answer</summary>
+
+**B.** Out-of-band uses a channel independent of the possibly-hacked network.
+
+</details>
+
+**Q4.** What is the order of volatility, from most to least fleeting?
+
+- A. Disk → RAM → CPU registers → logs → backups
+- B. CPU registers/cache → RAM → network state → disk → logs/archives → physical backups
+- C. Logs → RAM → disk → network state → backups
+- D. Physical backups → disk → RAM → CPU cache
+
+<details><summary>Answer</summary>
+
+**B.** Collect the most fleeting first: registers/cache → RAM → network state → disk → logs → physical backups.
+
+</details>
+
+**Q5.** What is chain of custody?
+
+- A. A backup rotation schedule
+- B. A written, unbroken log of who handled evidence, when, and why
+- C. The order in which systems are recovered
+- D. A list of approved forensic tools
+
+<details><summary>Answer</summary>
+
+**B.** Chain of custody documents every handoff to prove evidence wasn't tampered with.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How do the older NIST SP 800-61 4 phases map to CompTIA's 7?
+
+- A. They are unrelated frameworks
+- B. NIST's combined phases (Detection & Analysis; Containment, Eradication & Recovery) are split apart into 7 by CompTIA
+- C. CompTIA merges NIST's phases into fewer steps
+- D. NIST has 7 and CompTIA has 4
+
+<details><summary>Answer</summary>
+
+**B.** SY0-701 expands NIST's 4 combined phases into 7 by splitting the grouped ones.
+
+</details>
+
+**Q7.** What is the difference between short-term and long-term containment?
+
+- A. Short-term rebuilds systems; long-term isolates them
+- B. Short-term is quick isolation (pull the cable, block an IP); long-term is a temporary patch that keeps the business running during cleanup
+- C. They are the same thing
+- D. Long-term happens before short-term
+
+<details><summary>Answer</summary>
+
+**B.** Short-term is immediate isolation; long-term is a stopgap fix that sustains operations while planning full cleanup.
+
+</details>
+
+**Q8.** Why is a Lessons Learned review kept "blameless"?
+
+- A. So the report can be skipped
+- B. So people speak honestly and the fix targets systems, not scapegoats
+- C. Because regulations forbid naming individuals
+- D. To make it faster
+
+<details><summary>Answer</summary>
+
+**B.** Blameless reviews encourage honest input and drive systemic fixes rather than finger-pointing.
+
+</details>
+
+**Q9.** How does threat hunting differ from normal detection?
+
+- A. Hunting waits for alerts; detection goes looking
+- B. Hunting is proactive — it assumes an attacker may already be inside and searches; detection is reactive, waiting for an alert
+- C. They are identical
+- D. Hunting only uses dashboards
+
+<details><summary>Answer</summary>
+
+**B.** Threat hunting proactively searches (guided by threat intel and MITRE ATT&CK); detection reacts to alerts.
+
+</details>
+
+**Q10.** Why does the module contrast a tabletop exercise with a simulation?
+
+- A. Tabletops touch real systems; simulations are talk-only
+- B. A tabletop is a low-disruption talk-through; a simulation is a hands-on drill that tests real tools and muscle memory
+- C. Only simulations check communication roles
+- D. Tabletops are more realistic than simulations
+
+<details><summary>Answer</summary>
+
+**B.** Tabletop = cheap talk-through of a scenario; simulation = higher-fidelity hands-on drill. Mature programs use both.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** During containment of an infected laptop, why does the module say to network-quarantine it but leave it powered on?
+
+- A. To let the malware finish so it can be studied
+- B. To preserve the volatile RAM for forensics before it's lost at power-off (order of volatility)
+- C. Because EDR can't isolate a powered-off machine
+- D. To keep the user working
+
+<details><summary>Answer</summary>
+
+**B.** Powering off destroys RAM; you image memory first, so the host stays on while isolated.
+
+</details>
+
+**Q12.** In the Equifax breach (2017), which IR phases does the module say failed, and what does RCA point to?
+
+- A. Recovery and Lessons Learned; blame one engineer
+- B. Preparation (patch management) and Detection (an expired certificate blinded monitoring); RCA points to systemic fixes like patch governance and monitoring hygiene
+- C. Containment and Eradication; the fix was faster backups
+- D. Analysis only; the fix was more staff
+
+<details><summary>Answer</summary>
+
+**B.** Weak Preparation (unpatched Struts) and Detection (expired cert) failed; RCA drives systemic fixes, not scapegoating.
+
+</details>
+
+**Q13.** You find `svch0st.exe` (with a zero) running from a temp folder and beaconing out. What is your first containment move and what must you NOT do?
+
+- A. Power off immediately to stop the malware
+- B. Delete the file and clean the host in place
+- C. Isolate the host via EDR quarantine, but do NOT power it off (preserve RAM)
+- D. Reset the user's password and leave the host online
+
+<details><summary>Answer</summary>
+
+**C.** Isolate to stop spread/exfil, but keep it powered so RAM can be captured for forensics.
+
+</details>
+
+**Q14.** For an insider suspected of stealing customer lists, what sequence keeps the evidence defensible?
+
+- A. Image the disk, then issue a legal hold afterward
+- B. Legal hold → acquire a bit-for-bit image with a write-blocker → hash it → maintain chain of custody → report
+- C. Analyze the original disk directly, then hash it
+- D. Delete non-relevant files first to reduce data volume
+
+<details><summary>Answer</summary>
+
+**B.** Preserve first (legal hold), image a hashed copy with a write-blocker, log chain of custody, and report — never work the original.
+
+</details>
+
+**Q15.** A validation step after recovery should confirm what two things, per the lab solution?
+
+- A. That the user is happy and the ticket is closed
+- B. That the rebuilt host shows zero EDR detections and no beaconing returns, AND that the disk image re-hash still matches the acquisition hash with unbroken chain of custody
+- C. That backups are offline and macros are disabled
+- D. That the firewall blocked the IP and the report was emailed
+
+<details><summary>Answer</summary>
+
+**B.** Validation proves the host is clean (no detections/beaconing) and the evidence is intact (matching hashes, unbroken custody).
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

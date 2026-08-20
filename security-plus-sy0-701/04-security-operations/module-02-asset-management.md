@@ -328,3 +328,224 @@ This table is your quick-reference glossary for the whole module.
 **Further reading:** CompTIA Security+ SY0-701 Objective 4.2; NIST SP 800-88 Rev. 1 (Guidelines for Media Sanitization); NIST SP 800-53 (control families CM — Configuration Management, and MP — Media Protection); ISO/IEC 27001 Annex A (asset management controls).
 
 > 📝 **Exam tip:** When a question asks how to dispose of data, decide two things first — the **media type** (magnetic vs. solid-state) and whether the media will be **reused** — then pick the method (sanitize vs. destroy) accordingly.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How does the module define an "asset"?
+
+- A. Only physical hardware the company can touch
+- B. Anything of value the organization owns or controls: hardware, software, or data
+- C. Any device connected to the internet
+- D. Only data classified as Confidential or Restricted
+
+<details><summary>Answer</summary>
+
+**B.** An asset is anything of value — hardware, software, or data — that the org owns or controls.
+
+</details>
+
+**Q2.** What is the correct order of the asset lifecycle stages?
+
+- A. Assign → Procure → Track → Sanitize → Decommission
+- B. Procure → Assign → Track → Decommission → Sanitize/Destroy
+- C. Track → Assign → Procure → Destroy → Report
+- D. Procure → Track → Assign → Sanitize → Decommission
+
+<details><summary>Answer</summary>
+
+**B.** The lifecycle runs procure → assign → track → decommission → sanitize/destroy, and it loops when assets are reused.
+
+</details>
+
+**Q3.** What term describes leftover data that survives after files are "deleted"?
+
+- A. Shadow IT
+- B. Configuration drift
+- C. Data remanence
+- D. Enumeration
+
+<details><summary>Answer</summary>
+
+**C.** Data remanence is residual data that survives ordinary deletion or formatting.
+
+</details>
+
+**Q4.** What is a "certificate of destruction"?
+
+- A. A vendor's warranty on a new drive
+- B. A signed record proving sanitization or destruction was performed
+- C. A license confirming software is legally owned
+- D. An asset tag with a barcode
+
+<details><summary>Answer</summary>
+
+**B.** It's signed proof — often from a third-party vendor — of what was destroyed, when, how, and by whom; your audit evidence.
+
+</details>
+
+**Q5.** According to the module, what does a "legal hold" do?
+
+- A. Speeds up disposal of old records
+- B. Freezes data tied to a lawsuit so it can't be deleted, overriding normal retention
+- C. Encrypts data during transit
+- D. Assigns an owner to an orphaned asset
+
+<details><summary>Answer</summary>
+
+**B.** A legal hold overrides normal retention/disposal to preserve data relevant to a lawsuit.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is the difference between the inventory and enumeration?
+
+- A. Inventory finds live hosts; enumeration is the written list
+- B. Inventory is what you *think* you have; enumeration finds what you *actually* have
+- C. They are two names for the same spreadsheet
+- D. Inventory applies to data only; enumeration applies to hardware only
+
+<details><summary>Answer</summary>
+
+**B.** The inventory is the believed list; enumeration actively discovers reality, and the gap between them is where trouble hides.
+
+</details>
+
+**Q7.** How do the roles of owner and custodian differ?
+
+- A. The owner does day-to-day work; the custodian is accountable
+- B. The owner is accountable for the asset; the custodian operates and maintains it day to day
+- C. They are the same role with different names
+- D. The custodian classifies the asset; the owner destroys it
+
+<details><summary>Answer</summary>
+
+**B.** Ownership assigns accountability; the custodian/steward does the hands-on work (like a rental car's leasing company vs. driver).
+
+</details>
+
+**Q8.** Why does classification drive so much of what happens to an asset?
+
+- A. It sets the purchase price
+- B. It decides required protection controls and the eventual disposal method
+- C. It determines which vendor supplied the asset
+- D. It only matters for public web pages
+
+<details><summary>Answer</summary>
+
+**B.** Classification decides both downstream protections (e.g., encryption, tight access) and how the asset must eventually be wiped or destroyed.
+
+</details>
+
+**Q9.** Why does the module say "delete" and "format" are not sanitization?
+
+- A. They corrupt the operating system
+- B. They only remove pointers to the data, leaving recoverable bits behind (data remanence)
+- C. They require special vendor tools
+- D. They physically damage the media
+
+<details><summary>Answer</summary>
+
+**B.** Delete/format remove the index but leave the pages — data remanence means the bits stay recoverable with free tools.
+
+</details>
+
+**Q10.** Why is degaussing ineffective on SSDs and flash memory?
+
+- A. SSDs are too large to degauss
+- B. Flash memory isn't magnetic, so a magnetic field doesn't scramble it
+- C. SSDs automatically re-encrypt after degaussing
+- D. Degaussing only works on encrypted drives
+
+<details><summary>Answer</summary>
+
+**B.** Degaussing scrambles magnetic media (HDD, tape); SSD/flash aren't magnetic, so it does nothing.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** You must retire 50 SSDs holding Restricted data that must be unrecoverable, and the drives will be resold. Which approach fits?
+
+- A. Degauss each drive, then resell
+- B. Quick-format and overwrite once with zeros
+- C. Cryptographic erase or vendor secure-erase (NIST 800-88 Purge), then verify and certify
+- D. Physically shred all 50 drives
+
+<details><summary>Answer</summary>
+
+**C.** Degaussing fails on solid-state; destruction is off the table because they're resold — so crypto-erase/secure-erase (Purge) with verification and a certificate is correct.
+
+</details>
+
+**Q12.** A developer spins up a cloud test database that never enters the inventory, and months later an attacker's internet scan finds it wide open. What is the root cause the module names?
+
+- A. A missing certificate of destruction
+- B. An asset-tracking gap — the org didn't know the asset existed (shadow IT)
+- C. Failure to degauss the storage
+- D. An expired data retention policy
+
+<details><summary>Answer</summary>
+
+**B.** This is the shadow-IT / enumeration-gap failure: an untracked asset nobody patched or firewalled.
+
+</details>
+
+**Q13.** In the "tug-of-war" the module describes, why does regular enumeration matter so much?
+
+- A. It reduces electricity costs of running scanners
+- B. Both your team and attackers enumerate the same network; whoever finds the unmanaged asset first wins
+- C. It replaces the need for an inventory entirely
+- D. It automatically patches discovered hosts
+
+<details><summary>Answer</summary>
+
+**B.** Frequent automated discovery is a race — it lets your team reach a forgotten asset before an attacker's scan does.
+
+</details>
+
+**Q14.** A hospital under HIPAA wants to delete patient records to save storage, but a lawsuit is in progress touching those records. What should happen?
+
+- A. Delete them immediately since storage cost is a business risk
+- B. Destroy them but keep a certificate of destruction as defense
+- C. Preserve them under a legal hold, which overrides normal retention
+- D. Degauss the drives and resell them
+
+<details><summary>Answer</summary>
+
+**C.** A legal hold freezes data tied to a lawsuit so it can't be deleted, overriding the normal retention/disposal timeline.
+
+</details>
+
+**Q15.** You're about to overwrite an SSD with `dd if=/dev/zero`. Why might this still leave recoverable data, per the module?
+
+- A. `dd` only writes to the first partition
+- B. Wear-leveling can leave overwritten data hidden in spare cells, so a vendor secure-erase or crypto-erase is better
+- C. Zeros are always reversible
+- D. SSDs require degaussing first
+
+<details><summary>Answer</summary>
+
+**B.** Because of wear-leveling, a single-pass overwrite can miss spare cells; for SSDs a vendor secure-erase or cryptographic erase is preferred.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

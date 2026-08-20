@@ -398,3 +398,224 @@ vault read database/creds/readonly    # returns a username/password that auto-ex
 **Further reading:** CompTIA SY0-701 Objective 4.6; NIST SP 800-63 (Digital Identity Guidelines, especially 800-63B on authentication); NIST SP 800-162 (ABAC); RFC 6749 (OAuth 2.0) and RFC 6750 (Bearer Tokens); OASIS SAML 2.0 specification.
 
 > 📝 **Exam tip:** When a question gives you a scenario, first decide whether it's about **authentication** (proving identity — factors, MFA, SSO login) or **authorization** (what's permitted — MAC/DAC/RBAC/ABAC, least privilege). Sorting it into the right pillar eliminates half the wrong answers instantly.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What are the three pillars of IAM, in order?
+
+- A. Encryption, hashing, signing
+- B. Identification, Authentication, Authorization
+- C. Provisioning, Monitoring, Disposal
+- D. Confidentiality, Integrity, Availability
+
+<details><summary>Answer</summary>
+
+**B.** IAM answers who are you (identification), can you prove it (authentication), and what may you do (authorization).
+
+</details>
+
+**Q2.** Which authentication factor is a fingerprint?
+
+- A. Something you know
+- B. Something you have
+- C. Something you are
+- D. Somewhere you are
+
+<details><summary>Answer</summary>
+
+**C.** A biometric trait of your body is "something you are."
+
+</details>
+
+**Q3.** What does TOTP stand for?
+
+- A. Trusted One-Time Passcode
+- B. Time-based One-Time Password
+- C. Token-Only Transfer Protocol
+- D. Two-factor One-Time Passphrase
+
+<details><summary>Answer</summary>
+
+**B.** TOTP = Time-based One-Time Password, the rotating code from a soft-token app.
+
+</details>
+
+**Q4.** In RBAC, what determines a user's permissions?
+
+- A. The resource owner's discretion
+- B. System-enforced security labels
+- C. The user's assigned role/job function
+- D. A mix of user, resource, and environment attributes
+
+<details><summary>Answer</summary>
+
+**C.** Role-Based Access Control keys permissions off the user's role (e.g., "Accountant," "Nurse").
+
+</details>
+
+**Q5.** What does the module recommend doing to an account immediately on termination?
+
+- A. Delete it right away
+- B. Disable it first, delete later
+- C. Change its role to "guest"
+- D. Leave it active for 30 days
+
+<details><summary>Answer</summary>
+
+**B.** Disable first cuts access instantly while preserving the account for audits and recovery.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is a password plus a PIN *not* multifactor authentication?
+
+- A. PINs are too short to count
+- B. Both are "something you know" — MFA needs factors from *different* categories
+- C. A PIN is "something you have"
+- D. Passwords don't count as a factor
+
+<details><summary>Answer</summary>
+
+**B.** True MFA combines different categories; two "know" secrets are still one factor type.
+
+</details>
+
+**Q7.** Why does the module say weak identity proofing can't be fixed by strong authentication later?
+
+- A. Proofing and authentication are the same step
+- B. If someone fakes their way past proofing once, every later login looks perfectly legit
+- C. Authentication happens before proofing
+- D. Proofing is only for privileged accounts
+
+<details><summary>Answer</summary>
+
+**B.** Proofing happens once at sign-up; a faked identity then authenticates cleanly forever after.
+
+</details>
+
+**Q8.** What distinguishes OAuth 2.0 from SAML?
+
+- A. OAuth is XML-based enterprise SSO; SAML is API authorization
+- B. OAuth is delegated *authorization* (API access; OIDC adds authentication); SAML is XML-based federated SSO between IdP and SP
+- C. They are identical standards
+- D. SAML grants API access without a password; OAuth proves identity
+
+<details><summary>Answer</summary>
+
+**B.** SAML = enterprise web SSO (XML, IdP↔SP); OAuth = delegated authorization, with OIDC layered on for authentication.
+
+</details>
+
+**Q9.** Why are FIDO2 security keys considered phishing-resistant?
+
+- A. They generate a longer TOTP code
+- B. The key locks onto the real website and won't respond to a fake one
+- C. They require a fingerprint every time
+- D. They can't be lost or stolen
+
+<details><summary>Answer</summary>
+
+**B.** FIDO2/WebAuthn binds the key to the legitimate site, so a spoofed site gets no response.
+
+</details>
+
+**Q10.** In federated SSO, why doesn't the Service Provider ever see your password?
+
+- A. The password is encrypted in the URL
+- B. The IdP does the proving and hands the SP a signed assertion the SP simply trusts
+- C. The SP stores a cached copy instead
+- D. Passwords are replaced by the user's role name
+
+<details><summary>Answer</summary>
+
+**B.** The IdP authenticates and issues a signed SAML/OIDC assertion; the SP verifies the signature and trusts it — the heart of federation.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** The Colonial Pipeline breach (2021) came through a single VPN account. Which two IAM controls does the module say would have prevented it?
+
+- A. RBAC and ABAC
+- B. Password vaulting and JIT elevation
+- C. MFA everywhere and de-provisioning unused accounts
+- D. Identity proofing and attestation
+
+<details><summary>Answer</summary>
+
+**C.** The account had no MFA and was a stale/legacy account still switched on — the textbook case for MFA + de-provisioning.
+
+</details>
+
+**Q12.** You need a rule: "Allow if department=Finance AND device=managed AND time=business hours." Which access-control model is this?
+
+- A. MAC
+- B. DAC
+- C. RBAC
+- D. ABAC
+
+<details><summary>Answer</summary>
+
+**D.** Combining user, device, and environment attributes is Attribute-Based Access Control — the most fine-grained model.
+
+</details>
+
+**Q13.** Over years, employees change jobs and keep piling up access nobody removes. What is this called, and what control catches it?
+
+- A. Stale accounts; caught by identity proofing
+- B. Privilege creep; caught by periodic access reviews / attestation
+- C. Shadow IT; caught by enumeration
+- D. Data remanence; caught by sanitization
+
+<details><summary>Answer</summary>
+
+**B.** Privilege creep breaks least privilege; attestation/access reviews formally re-confirm access is still needed.
+
+</details>
+
+**Q14.** During the lab validation step, you cancel Alice's MFA prompt but she still gets in. What does the module say this means?
+
+- A. SSO is working correctly
+- B. A misconfiguration — MFA is enforced only if canceling it refuses access; a passing negative test is a bug to fix
+- C. Alice's role was set too high
+- D. The SAML signature failed
+
+<details><summary>Answer</summary>
+
+**B.** A negative test that *passes* when it should fail signals a misconfiguration — MFA must be non-bypassable.
+
+</details>
+
+**Q15.** An admin must occasionally perform root actions but should not hold always-on admin rights. Which PAM technique fits best?
+
+- A. Discretionary Access Control
+- B. Just-in-time (JIT) permissions raised for a short approved window, then removed
+- C. Rule-based access control by time of day
+- D. Federation via SAML
+
+<details><summary>Answer</summary>
+
+**B.** JIT elevation grants privilege only for a short, approved window and revokes it automatically — no standing admin rights.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -354,3 +354,224 @@ graph LR
 - 📋 The deliverable is a **correlated target profile** that feeds the scanning phase.
 
 > 📚 **Further reading:** OWASP Web Security Testing Guide (Information Gathering); NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment); MITRE ATT&CK Reconnaissance tactic (TA0043); vendor docs for Shodan, theHarvester, and dnsrecon.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does OSINT stand for?
+
+- A. Open-Source Intrusion Network Testing
+- B. Open-Source Intelligence
+- C. Online Security Intelligence
+- D. Operational System Internal Test
+
+<details><summary>Answer</summary>
+
+**B.** OSINT is Open-Source Intelligence — intelligence collected from publicly available, legal sources.
+
+</details>
+
+**Q2.** Which Google dork operator finds open directory listings?
+
+- A. `site:example.com`
+- B. `filetype:pdf`
+- C. `intitle:"index of"`
+- D. `cache:example.com`
+
+<details><summary>Answer</summary>
+
+**C.** `intitle:"index of"` surfaces open directory listings.
+
+</details>
+
+**Q3.** What is WHOIS?
+
+- A. A tool that maps routers to a target
+- B. A public registry of domain registration details
+- C. A search engine for internet-connected devices
+- D. A protocol for zone transfers
+
+<details><summary>Answer</summary>
+
+**B.** WHOIS is a public directory of domain registration records (registrant, registrar, name servers, dates).
+
+</details>
+
+**Q4.** Which DNS record type points to a domain's mail servers?
+
+- A. `A`
+- B. `NS`
+- C. `MX`
+- D. `CNAME`
+
+<details><summary>Answer</summary>
+
+**C.** The `MX` record lists mail servers; `NS` lists name servers and `A` maps a host to an IPv4 address.
+
+</details>
+
+**Q5.** Which service is described as a search engine for internet-connected *devices*?
+
+- A. Netcraft
+- B. Wayback Machine
+- C. Shodan / Censys
+- D. theHarvester
+
+<details><summary>Answer</summary>
+
+**C.** Shodan / Censys are search engines for internet-connected devices — open ports, banners, and services per IP.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is passive footprinting usually undetectable?
+
+- A. It encrypts all queries to the target
+- B. The attacker reads public records/search results without sending packets to the target
+- C. It only runs at night when logs are off
+- D. It spoofs the source IP of every request
+
+<details><summary>Answer</summary>
+
+**B.** Passive footprinting reads public data and third-party sources, so no packet reaches the target and it leaves almost no trace.
+
+</details>
+
+**Q7.** How do reconnaissance and footprinting relate, per the notes?
+
+- A. They are unrelated phases
+- B. Footprinting is the broad phase; reconnaissance is one activity within it
+- C. Reconnaissance is the broad first phase; footprinting is the structured info-gathering activity within it
+- D. Both are purely active techniques
+
+<details><summary>Answer</summary>
+
+**C.** Reconnaissance is the broad first phase of the attack lifecycle; footprinting is the structured information-gathering step inside it.
+
+</details>
+
+**Q8.** Why does the module warn that `robots.txt` is not a security control?
+
+- A. It encrypts pages weakly
+- B. It only hides pages from polite crawlers, not from attackers
+- C. It exposes WHOIS data
+- D. It disables DNS zone transfers
+
+<details><summary>Answer</summary>
+
+**B.** `robots.txt` is a hint to polite search engines; attackers ignore it, so it must be paired with real authentication.
+
+</details>
+
+**Q9.** Why can a LinkedIn/job-post disclosing "Apache Struts 2.x" help an attacker without touching the network?
+
+- A. It provides the company's WHOIS record
+- B. It reveals the exact software/versions to research for known vulnerabilities — a free tech-stack disclosure
+- C. It triggers a zone transfer
+- D. It grants VPN access
+
+<details><summary>Answer</summary>
+
+**B.** Job posts naming specific products/versions are a free tech-stack disclosure, letting an attacker research known vulns passively.
+
+</details>
+
+**Q10.** Which defense set is mapped to countering *email* footprinting?
+
+- A. Restrict zone transfers and split-horizon DNS
+- B. Enable WHOIS privacy/redaction
+- C. Configure SPF, DKIM, DMARC and block tracking pixels
+- D. Shredding and clean-desk policy
+
+<details><summary>Answer</summary>
+
+**C.** Email footprinting is countered by SPF/DKIM/DMARC and blocking tracking pixels / external image auto-load.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the lab, `dig AXFR yourlabdomain.example @ns1.yourprovider.example` returns "Transfer failed." Why is this the success condition?
+
+- A. The domain doesn't exist
+- B. A refusal means zone transfers are properly restricted — your defense works
+- C. It means the attacker's IP is blocked
+- D. It confirms the MX record is missing
+
+<details><summary>Answer</summary>
+
+**B.** A refused AXFR is the secure result; a full dump would be a misconfiguration to remediate.
+
+</details>
+
+**Q12.** An engagement proceeds from broad-and-passive to narrow-and-active. Which sequence matches the notes' order?
+
+- A. Zone transfer → WHOIS → search-engine sweep → scope
+- B. Define scope → OSINT sweep → WHOIS → DNS enumeration → network mapping
+- C. Network mapping → define scope → email footprinting → WHOIS
+- D. WHOIS → define scope → OSINT sweep → DNS enumeration
+
+<details><summary>Answer</summary>
+
+**B.** The flow is define scope, then OSINT sweep, WHOIS, DNS enumeration, network mapping, website/email footprinting, correlate and report.
+
+</details>
+
+**Q13.** A misconfigured DNS server allows an unrestricted AXFR. What is the concrete danger, per the notes?
+
+- A. It leaks the WHOIS registrant's home address
+- B. It hands over the entire list of records — a goldmine of internal hostnames
+- C. It disables SPF/DKIM
+- D. It exposes the CVSS score of the domain
+
+<details><summary>Answer</summary>
+
+**B.** An unrestricted zone transfer dumps every record, exposing internal hostnames (mail, VPN, dev, staging) as candidate targets.
+
+</details>
+
+**Q14.** You need employee emails and subdomains gathered from certificate-transparency logs and public sources. Which tool fits best?
+
+- A. `whatweb`
+- B. `whois`
+- C. `theHarvester`
+- D. `traceroute`
+
+<details><summary>Answer</summary>
+
+**C.** theHarvester collects emails, subdomains, and hostnames from public sources including certificate-transparency (crtsh) logs.
+
+</details>
+
+**Q15.** In the passive sequence diagram, which statement is true about the target org?
+
+- A. The target logs every WHOIS lookup
+- B. No packet ever reaches the target — the phase is fully passive
+- C. The target must approve each social-media browse
+- D. The target's DNS server performs the correlation
+
+<details><summary>Answer</summary>
+
+**B.** The diagram notes that data flows only between attacker and third parties (search engines, registries, social media) — no packet reaches the target.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -336,3 +336,224 @@ graph LR
 - **Hands-on idea:** In **Cisco Packet Tracer**, configure a **site-to-site IPsec VPN** between two routers, then capture traffic to observe the encrypted ESP packets versus cleartext.
 
 ---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does VPN stand for?
+
+- A. Verified Private Node
+- B. Virtual Private Network
+- C. Virtual Public Network
+- D. Variable Protocol Network
+
+<details><summary>Answer</summary>
+
+**B.** VPN = Virtual Private Network, extending a private network over a public one via an encrypted tunnel.
+
+</details>
+
+**Q2.** What are the three pillars a VPN uses?
+
+- A. Encryption, authentication, and tunneling protocols
+- B. Routing, switching, and NAT
+- C. Firewalls, proxies, and ACLs
+- D. Compression, caching, and load balancing
+
+<details><summary>Answer</summary>
+
+**A.** A VPN relies on encryption, authentication, and tunneling protocols ("E-A-T").
+
+</details>
+
+**Q3.** At which OSI layer does IPsec operate?
+
+- A. Layer 2 (Data Link)
+- B. Layer 3 (Network)
+- C. Layer 4 (Transport)
+- D. Layer 7 (Application)
+
+<details><summary>Answer</summary>
+
+**B.** IPsec secures IP traffic at the network layer (Layer 3), protecting all IP traffic between endpoints.
+
+</details>
+
+**Q4.** Which IPsec protocol provides encryption plus integrity and authentication?
+
+- A. AH (Authentication Header)
+- B. IKE (Internet Key Exchange)
+- C. ESP (Encapsulating Security Payload)
+- D. TLS
+
+<details><summary>Answer</summary>
+
+**C.** ESP provides encryption plus integrity/authentication; AH provides only integrity and authentication (no encryption).
+
+</details>
+
+**Q5.** What was the old, expensive alternative to a VPN for connecting sites?
+
+- A. A dedicated leased line
+- B. A VLAN
+- C. A proxy server
+- D. A DMZ
+
+<details><summary>Answer</summary>
+
+**A.** A dedicated leased line — a private physical circuit — was secure but expensive and didn't scale.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is "tunneling" in a VPN?
+
+- A. Compressing a packet before sending
+- B. Wrapping an (encrypted) original packet inside a new outer packet addressed to the far endpoint
+- C. Splitting traffic across multiple links
+- D. Assigning a private IP to a public host
+
+<details><summary>Answer</summary>
+
+**B.** Tunneling is a packet inside a packet — the original is encrypted and encapsulated in a new outer packet; encryption makes the inner packet unreadable in transit.
+
+</details>
+
+**Q7.** How do IPsec transport mode and tunnel mode differ?
+
+- A. Transport encrypts the entire packet; tunnel encrypts only the payload
+- B. Transport encrypts only the payload; tunnel encrypts the entire original packet and wraps it in a new one
+- C. They are identical
+- D. Only tunnel mode uses ESP
+
+<details><summary>Answer</summary>
+
+**B.** Transport mode encrypts only the payload (host-to-host); tunnel mode encrypts the whole original packet and adds a new IP header (site-to-site/gateway).
+
+</details>
+
+**Q8.** Why might an SSL/TLS VPN work where IPsec is blocked?
+
+- A. SSL VPN is faster
+- B. SSL VPN rides on HTTPS, which public networks almost always allow
+- C. IPsec requires no client
+- D. SSL VPN operates at Layer 2
+
+<details><summary>Answer</summary>
+
+**B.** SSL/TLS VPNs use HTTPS, which is rarely blocked on public Wi-Fi, whereas IPsec is sometimes blocked.
+
+</details>
+
+**Q9.** What is the key difference between a VPN and a VLAN?
+
+- A. VPNs segment a local network; VLANs encrypt across the internet
+- B. VPNs encrypt/tunnel across untrusted networks; VLANs segment traffic within a local network without encryption
+- C. Both encrypt traffic identically
+- D. VLANs operate at Layer 3; VPNs at Layer 2
+
+<details><summary>Answer</summary>
+
+**B.** A VPN encrypts and tunnels across untrusted networks; a VLAN only segments a local network at Layer 2 and does not encrypt.
+
+</details>
+
+**Q10.** What does IKE do in an IPsec VPN?
+
+- A. Encrypts the actual data payload
+- B. Authenticates both peers and negotiates the shared keys and ciphers used by ESP
+- C. Strips the outer header at the receiver
+- D. Assigns VLAN tags
+
+<details><summary>Answer</summary>
+
+**B.** IKE (Internet Key Exchange) is the handshake that authenticates peers and negotiates shared keys/ciphers for ESP.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A remote worker on café Wi-Fi must reach internal apps safely. What is the best deployment and why?
+
+- A. A VLAN, because it segments traffic
+- B. A remote-access VPN (often SSL/TLS) with MFA, so traffic is encrypted across untrusted Wi-Fi and identity is verified
+- C. A leased line to the café
+- D. A proxy without encryption
+
+<details><summary>Answer</summary>
+
+**B.** A remote-access VPN (SSL/TLS for firewall-friendliness) with MFA encrypts traffic over untrusted Wi-Fi and verifies the user's identity.
+
+</details>
+
+**Q12.** Two offices need a permanent secure link over the internet without leased lines. What fits best?
+
+- A. A remote-access SSL VPN per user
+- B. A site-to-site IPsec VPN in tunnel mode between the two gateways
+- C. A VLAN trunk between the offices
+- D. A clientless browser VPN
+
+<details><summary>Answer</summary>
+
+**B.** A site-to-site IPsec VPN in tunnel mode links the two networks gateway-to-gateway as an always-on connection.
+
+</details>
+
+**Q13.** A user claims "I'm on the VPN, so I'm completely safe and anonymous." What's the correct correction?
+
+- A. Correct — the VPN protects everything
+- B. The VPN protects data in transit between endpoints only; it doesn't secure the endpoint, traffic after the tunnel, or provide anonymity
+- C. VPNs only protect against phishing
+- D. The VPN makes the laptop immune to malware
+
+<details><summary>Answer</summary>
+
+**B.** A VPN secures transit between endpoints; it doesn't make you anonymous, doesn't protect the endpoint itself, and doesn't protect traffic once it exits the tunnel.
+
+</details>
+
+**Q14.** Why is the VPN gateway considered a prime attack target requiring hardening?
+
+- A. It is on the internal LAN and never exposed
+- B. It is internet-facing and terminates tunnels, so a compromise grants network access
+- C. It only handles VLAN tagging
+- D. It cannot be patched
+
+<details><summary>Answer</summary>
+
+**B.** The gateway is internet-facing and terminates tunnels; if breached it can hand attackers network access, so it must be patched and hardened.
+
+</details>
+
+**Q15.** A compromised laptop connects via VPN into the corporate network. What risk does this illustrate?
+
+- A. The VPN encryption failed
+- B. A VPN protects transit but not endpoints, and broad VPN access can over-expose the network — hence segmentation and Zero Trust/ZTNA
+- C. VLANs would have encrypted the traffic
+- D. IPsec tunnel mode caused the breach
+
+<details><summary>Answer</summary>
+
+**B.** The VPN faithfully tunnels the compromised host's traffic inside; broad flat access is the problem, which is why least-privilege segmentation and ZTNA are replacing broad VPN access.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.
+
+---

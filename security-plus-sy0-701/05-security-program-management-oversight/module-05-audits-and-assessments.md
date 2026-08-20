@@ -382,3 +382,224 @@ This is the one distinction examiners love. Read it this way: the more the teste
 **Further reading:** CompTIA Security+ SY0-701 Objective 5.5; NIST SP 800-115 (*Technical Guide to Information Security Testing and Assessment*); NIST SP 800-53A (assessing security controls); the PTES (Penetration Testing Execution Standard); the OWASP Web Security Testing Guide.
 
 > 📝 **Exam tip:** Match the vocabulary fast — *formal signed declaration* = **attestation**; *own staff, lowest assurance* = **self-assessment**; *outside firm, highest assurance* = **independent third-party audit**; *no info given* = **unknown/black box**; *public-data-only gathering* = **passive recon**. And every offensive activity is legal only with signed authorization.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is attestation?
+
+- A. An authorized simulated attack
+- B. A formal, often signed statement that something (like controls being in place) is true
+- C. A port scan against a target
+- D. A board-level oversight group
+
+<details><summary>Answer</summary>
+
+**B.** Attestation is putting your name and accountability behind a claim that controls are in place; the audit is the examination behind it.
+
+</details>
+
+**Q2.** Which form of review provides the LOWEST assurance to outsiders?
+
+- A. Independent third-party audit
+- B. Regulatory examination
+- C. Self-assessment
+- D. External audit
+
+<details><summary>Answer</summary>
+
+**C.** A self-assessment is marking your own homework — the least independent form, so outsiders trust it least.
+
+</details>
+
+**Q3.** What defines a penetration test as legal?
+
+- A. Using only passive recon
+- B. Being authorized in writing with an agreed scope
+- C. Being run by the blue team
+- D. Producing a SOC 2 report
+
+<details><summary>Answer</summary>
+
+**B.** A pentest is legal only because the owner gave explicit written permission and agreed on scope; the same activity without permission is a crime.
+
+</details>
+
+**Q4.** In an "unknown environment" (black box) test, how much information is the tester given?
+
+- A. Full diagrams, source code, and credentials
+- B. Some access such as a user account
+- C. Little or nothing — they must discover everything
+- D. Only the SOC 2 report
+
+<details><summary>Answer</summary>
+
+**C.** Unknown/black box gives little or nothing, simulating an outside attacker with no inside knowledge.
+
+</details>
+
+**Q5.** What does OSINT stand for, and which recon mode uses it?
+
+- A. Open-Source Intelligence, used in passive reconnaissance
+- B. Operational Security Intelligence, used in active reconnaissance
+- C. Offensive System Integration Test, used in exploitation
+- D. Open Systems Interconnection, used in scanning
+
+<details><summary>Answer</summary>
+
+**A.** OSINT is Open-Source Intelligence — public-data gathering that is part of passive reconnaissance (no target interaction).
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does an audit differ from a penetration test in the question each asks?
+
+- A. An audit attacks the plan; a pentest checks paperwork
+- B. An audit asks "do the controls exist and are they followed?"; a pentest asks "if a real attacker tried, could they break in?"
+- C. Both ask the same question about compliance
+- D. A pentest only reviews documents
+
+<details><summary>Answer</summary>
+
+**B.** An audit checks the plan (compliance/design); a pentest attacks the plan to prove real-world exploitability.
+
+</details>
+
+**Q7.** Why should internal auditors report to an audit committee or the board rather than to the teams they audit?
+
+- A. Because the board pays them more
+- B. To preserve independence so nobody can quietly bury an inconvenient finding
+- C. Because it is legally required for all companies
+- D. To speed up the audit
+
+<details><summary>Answer</summary>
+
+**B.** Reporting up to an independent audit committee keeps auditing out of the hands of the managers whose work is reviewed.
+
+</details>
+
+**Q8.** What is the key difference between a vulnerability scan and a penetration test?
+
+- A. A scan exploits weaknesses; a pentest only lists them
+- B. A scan lists potential weaknesses; a pentest actually exploits them to prove real impact
+- C. They are identical
+- D. Only a scan requires authorization
+
+<details><summary>Answer</summary>
+
+**B.** A scan lists potential weaknesses (the inspector noting a weak latch); a pentest exploits them (actually opening the window).
+
+</details>
+
+**Q9.** Why is passive reconnaissance considered stealthy while active recon is detectable?
+
+- A. Passive uses faster tools
+- B. Passive gathers info without directly interacting with the target; active directly touches the target, so it can be logged
+- C. Active recon is illegal and passive is legal
+- D. Passive recon only runs at night
+
+<details><summary>Answer</summary>
+
+**B.** Passive pulls from public sources (target sees nothing); active probes the target directly and lights up its logs.
+
+</details>
+
+**Q10.** What distinguishes a purple team from red and blue teams?
+
+- A. Purple is the physical-security testers only
+- B. Purple is offense and defense working together and sharing findings in real time
+- C. Purple replaces the need for authorization
+- D. Purple only does passive recon
+
+<details><summary>Answer</summary>
+
+**B.** Integrated/purple teaming is red (offense) and blue (defense) collaborating closely and sharing findings.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** You must simulate an external attacker with zero inside knowledge, defenders are NOT told in advance, and only internet-facing systems are in scope. Which environment and starting recon fit, and what must exist first?
+
+- A. Known environment, active recon, and a questionnaire
+- B. Unknown (black box) environment, start with passive recon, and a signed authorization/RoE must exist first
+- C. Partially known environment, exploitation first, no paperwork needed
+- D. Known environment, passive recon, and a SOC 2 report
+
+<details><summary>Answer</summary>
+
+**B.** Zero inside knowledge = unknown/black box; start passive (stealthy) recon; and a signed authorization defining scope must exist or the engagement is illegal.
+
+</details>
+
+**Q12.** A hospital's internal audit finds 12 terminated employees still had active accounts, and it could not be quietly buried. Why not, and what was the fix?
+
+- A. Because it was an external audit; the fix was a fine
+- B. Because it was reported to the independent audit committee; deprovisioning was automated
+- C. Because a pentest exploited the accounts; the fix was encryption
+- D. Because HIPAA does not apply to hospitals
+
+<details><summary>Answer</summary>
+
+**B.** Reporting to the audit committee (independent of IT management) prevented burial, and the fix was automating deprovisioning.
+
+</details>
+
+**Q13.** A SaaS startup can't close deals until it "proves it's secure." What single engagement produces both an external independent audit AND an attestation it can hand to customers?
+
+- A. An internal self-assessment
+- B. A SOC 2 Type II audit by an independent CPA firm
+- C. An unknown-environment pentest
+- D. An MOU with each customer
+
+<details><summary>Answer</summary>
+
+**B.** A SOC 2 Type II from an independent CPA firm is both an external independent audit and a signed attestation to give customers.
+
+</details>
+
+**Q14.** In the pentest lifecycle, why are the offensive steps (recon through post-exploitation) described as "sandwiched"?
+
+- A. Because they must be done before authorization
+- B. Because authorization/scoping comes first and reporting/retest comes last; skip the front and you're a criminal, skip the back and you wasted the exercise
+- C. Because reporting always happens before recon
+- D. Because the blue team runs the offensive steps
+
+<details><summary>Answer</summary>
+
+**B.** The engagement starts and ends with paperwork — authorization up front, report/retest at the back — with the hacking only in the middle inside scope.
+
+</details>
+
+**Q15.** A covert test requires that defenders not detect the tester early. Which recon discipline supports this, and what is the risk of the alternative?
+
+- A. Start with active scanning; the risk is it is too slow
+- B. Do passive recon first (invisible); noisy active scanning is logged and can blow a covert operation
+- C. Skip recon entirely; the risk is missing scope
+- D. Use only a SOC 2 report; the risk is cost
+
+<details><summary>Answer</summary>
+
+**B.** Passive recon is invisible; active recon is detectable and logged, so noisy scanning can tip off defenders and blow a covert engagement.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

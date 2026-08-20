@@ -404,3 +404,224 @@ graph LR
 - **Kentik Kentipedia** — [Understanding Latency, Packet Loss, and Jitter](https://www.kentik.com/kentipedia/understanding-latency-packet-loss-and-jitter-in-networking/).
 - **Baeldung on Computer Science** — [How to Describe Network Performance](https://www.baeldung.com/cs/bandwidth-packet-loss-latency-jitter).
 - **Hands-on idea:** In a terminal, run `ping 8.8.8.8` and `traceroute 8.8.8.8` (`tracert` on Windows). Note the avg RTT, the RTT spread (jitter), and any loss. Then try `mtr 8.8.8.8` (Linux/macOS) which combines ping + traceroute live. In **Wireshark**, filter on `icmp` to watch echo-request/reply pairs and read the time delta yourself.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What protocol does `ping` use?
+
+- A. TCP
+- B. UDP
+- C. ICMP
+- D. ARP
+
+<details><summary>Answer</summary>
+
+**C.** Ping uses ICMP (Internet Control Message Protocol) echo-request/reply, riding directly on IP — not TCP or UDP.
+
+</details>
+
+**Q2.** What does RTT stand for?
+
+- A. Real Transmission Time
+- B. Round Trip Time
+- C. Route Transit Time
+- D. Rate Throttle Threshold
+
+<details><summary>Answer</summary>
+
+**B.** RTT = Round Trip Time, the time for a packet to travel to the destination and back — what ping reports.
+
+</details>
+
+**Q3.** Bandwidth is defined as which of the following?
+
+- A. The actual delivered data rate
+- B. The maximum rate at which data can be transferred over a link
+- C. The variation in latency
+- D. The percentage of packets lost
+
+<details><summary>Answer</summary>
+
+**B.** Bandwidth is the maximum (theoretical) capacity of the link, in bits per second; throughput is the actual achieved rate.
+
+</details>
+
+**Q4.** What is jitter?
+
+- A. The total round-trip delay
+- B. The variation in latency over time
+- C. The maximum packet size
+- D. The number of hops to a destination
+
+<details><summary>Answer</summary>
+
+**B.** Jitter is the variation in latency between packets; steady arrival = low jitter, erratic arrival = high jitter.
+
+</details>
+
+**Q5.** What does MTU stand for and cap?
+
+- A. Maximum Transmission Unit — the largest packet size a medium can carry
+- B. Minimum Transfer Utility — the smallest useful packet
+- C. Median Transit Uptime — average link availability
+- D. Multi-Threaded Uplink — parallel link capacity
+
+<details><summary>Answer</summary>
+
+**A.** MTU (Maximum Transmission Unit) is the largest packet a medium can carry without fragmentation.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does traceroute discover each hop along a path?
+
+- A. By flooding ARP requests
+- B. By incrementing the TTL field so each router in turn returns an ICMP Time Exceeded
+- C. By reading the CAM table of each switch
+- D. By sending TCP SYN packets to port 80
+
+<details><summary>Answer</summary>
+
+**B.** Traceroute increments TTL (1, 2, 3...); each router that decrements TTL to 0 returns an ICMP "Time Exceeded," revealing one hop at a time.
+
+</details>
+
+**Q7.** Why is throughput usually lower than bandwidth?
+
+- A. Because bandwidth is always overstated by ISPs
+- B. Because of overhead, congestion/load, latency limiting TCP windows, and packet loss forcing retransmits
+- C. Because throughput measures one-way delay
+- D. Because MTU is too large
+
+<details><summary>Answer</summary>
+
+**B.** Throughput is the actual delivered rate, dropped below the theoretical bandwidth by protocol overhead, congestion, latency-limited TCP windows, and retransmissions.
+
+</details>
+
+**Q8.** Which application characteristic makes jitter especially harmful?
+
+- A. Applications that download large files in bulk
+- B. Applications needing packets to arrive at steady intervals, like VoIP and video
+- C. Applications that tolerate any delay
+- D. Applications using only UDP for reliability
+
+<details><summary>Answer</summary>
+
+**B.** Real-time streams (VoIP, video conferencing) need steadily-timed packets, so variation in delay (jitter) causes stutter even when average latency is fine.
+
+</details>
+
+**Q9.** Which delay component does high network load most directly increase?
+
+- A. Propagation delay
+- B. Transmission delay
+- C. Queuing delay
+- D. Processing delay
+
+<details><summary>Answer</summary>
+
+**C.** Load fills router buffers, so packets wait longer in queues — queuing delay is what load turns into felt latency (and jitter).
+
+</details>
+
+**Q10.** The Bandwidth-Delay Product (BDP) represents what?
+
+- A. The maximum packet size on a link
+- B. The amount of data "in flight" on the link at any instant (bandwidth × round-trip delay)
+- C. The percentage of packets lost per second
+- D. The number of hops times the latency
+
+<details><summary>Answer</summary>
+
+**B.** BDP = bandwidth × round-trip delay = the data in flight; it's why TCP window sizing depends on long, fat pipes.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A video call is choppy but a file download runs at full speed. What is the most likely cause?
+
+- A. Insufficient bandwidth
+- B. Jitter and/or packet loss, not bandwidth
+- C. An MTU mismatch
+- D. A DNS failure
+
+<details><summary>Answer</summary>
+
+**B.** The full-speed download proves the link has capacity; choppy real-time video points to jitter and/or packet loss (unstable timing), not a bandwidth shortage.
+
+</details>
+
+**Q12.** Ping shows 2% loss and traceroute shows `* * *` at hop 6, yet the destination replies with good times. Is hop 6 the problem?
+
+- A. Yes, hop 6 is clearly down
+- B. Probably not — that router likely rate-limits/ignores ICMP probes while forwarding fine; loss doesn't persist to the destination
+- C. Yes, because any `* * *` means a dead router
+- D. Cannot tell without checking bandwidth
+
+<details><summary>Answer</summary>
+
+**B.** A `* * *` hop often just means the router doesn't reply to probes; judge by whether latency/loss *persists to the destination*, which here it doesn't.
+
+</details>
+
+**Q13.** Users say "the internet is down," but you can ping external IPs successfully. What is the likely issue and next step?
+
+- A. Bandwidth exhaustion; buy more capacity
+- B. A DNS problem; test name resolution with nslookup/dig
+- C. High MTU; lower it
+- D. A routing loop; reboot the router
+
+<details><summary>Answer</summary>
+
+**B.** Pinging IPs works, so connectivity is fine — the failure is likely name resolution (DNS). Test with nslookup/dig.
+
+</details>
+
+**Q14.** Why is fully blocking all ICMP at the perimeter risky?
+
+- A. It stops all TCP traffic
+- B. It can silently break Path MTU Discovery and legitimate diagnostics
+- C. It increases bandwidth costs
+- D. It disables the CAM table
+
+<details><summary>Answer</summary>
+
+**B.** Blanket-dropping ICMP breaks Path MTU Discovery and diagnostics; the guidance is to rate-limit ICMP rather than fully block it.
+
+</details>
+
+**Q15.** A sudden sustained spike in latency and packet loss with no config change is a classic signature of what?
+
+- A. A DNS cache refresh
+- B. A denial-of-service attack saturating the link/target (load pushed to the limit)
+- C. An MTU renegotiation
+- D. Normal diurnal traffic
+
+<details><summary>Answer</summary>
+
+**B.** Unexplained, sustained latency + loss spikes are a classic DoS/DDoS signature as load saturates the link or target; treat it as a security event, not just performance.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -329,3 +329,224 @@ graph LR
 - **GeeksforGeeks** — Network Address Translation (NAT): https://www.geeksforgeeks.org/computer-networks/network-address-translation-nat/
 - **IPCisco** — "What is NAT? 3 NAT Types Explained": https://ipcisco.com/lesson/nat-network-address-translation/
 - **Hands-on idea:** In **Cisco Packet Tracer**, build one router + two PCs, configure PAT (`ip nat inside source list … interface … overload`), then run `show ip nat translations` to watch the table fill as you generate traffic. Or capture in **Wireshark** and compare source IP/port before and after the NAT router.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does NAT stand for?
+
+- A. Network Access Table
+- B. Network Address Translation
+- C. Node Address Transfer
+- D. Named Address Type
+
+<details><summary>Answer</summary>
+
+**B.** NAT = Network Address Translation, converting private IPs to public IPs and back at the network edge.
+
+</details>
+
+**Q2.** What primarily distinguishes connections in PAT?
+
+- A. MAC addresses
+- B. Port numbers
+- C. VLAN IDs
+- D. TTL values
+
+<details><summary>Answer</summary>
+
+**B.** PAT assigns a unique port per connection so many hosts can share one public IP.
+
+</details>
+
+**Q3.** Which NAT type maps one private IP to one fixed public IP (1:1)?
+
+- A. Static NAT
+- B. Dynamic NAT
+- C. PAT
+- D. NAT overload
+
+<details><summary>Answer</summary>
+
+**A.** Static NAT is a permanent 1:1 mapping, e.g., for publishing an internal server.
+
+</details>
+
+**Q4.** PAT is also commonly known as what?
+
+- A. Static NAT
+- B. NAT overload
+- C. Port forwarding
+- D. Dynamic NAT
+
+<details><summary>Answer</summary>
+
+**B.** PAT and "NAT overload" are the same thing (especially in Cisco material).
+
+</details>
+
+**Q5.** Which core problem was NAT introduced to address?
+
+- A. Slow DNS resolution
+- B. IPv4 address exhaustion and non-routable private IPs
+- C. Broadcast storms
+- D. Weak encryption
+
+<details><summary>Answer</summary>
+
+**B.** NAT bridges the gap caused by IPv4 exhaustion and the fact that private IPs aren't routable on the public Internet.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What header fields does PAT rewrite that plain NAT does not?
+
+- A. Only the destination MAC
+- B. The transport-layer port in addition to the IP address
+- C. The TTL and checksum
+- D. The VLAN tag
+
+<details><summary>Answer</summary>
+
+**B.** Plain NAT rewrites only the IP; PAT rewrites the IP and the TCP/UDP source port so one public IP serves many hosts.
+
+</details>
+
+**Q7.** How does dynamic NAT differ from PAT?
+
+- A. Dynamic NAT is many:1; PAT is 1:1
+- B. Dynamic NAT is still 1:1 (borrowing a public IP per host from a pool); PAT is many:1 using ports
+- C. They are identical
+- D. Dynamic NAT uses ports; PAT does not
+
+<details><summary>Answer</summary>
+
+**B.** Dynamic NAT remains a 1:1 mapping drawn from a pool; PAT overloads a single public IP for many hosts via ports.
+
+</details>
+
+**Q8.** Why is NAT almost always stateful?
+
+- A. Because it encrypts traffic
+- B. Because it must remember outbound mappings to translate return traffic correctly
+- C. Because it operates at Layer 2
+- D. Because it assigns IP addresses
+
+<details><summary>Answer</summary>
+
+**B.** NAT must track flows in a translation table so it can reverse the mapping for return packets — hence stateful.
+
+</details>
+
+**Q9.** In Cisco terminology, what is the "inside global" address?
+
+- A. The private IP as seen inside the LAN
+- B. The public IP the inside host appears as outside
+- C. The remote server's public IP
+- D. The default gateway's MAC
+
+<details><summary>Answer</summary>
+
+**B.** Inside global is the public-facing value for an inside host; inside local is its private LAN IP.
+
+</details>
+
+**Q10.** In a PAT translation table, what keeps flows sharing one public IP apart?
+
+- A. The destination IP
+- B. The translated port number
+- C. The protocol version
+- D. The MAC address
+
+<details><summary>Answer</summary>
+
+**B.** Every row can share the same public IP; the translated port is the key that distinguishes the flows.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A user behind a home router browses fine, but a colleague can't reach that user's PC from outside. Why?
+
+- A. The router blocks all outbound traffic
+- B. PAT has no inbound mapping for unsolicited traffic; explicit port forwarding is needed to expose the host
+- C. The PC has no public IP because IPv6 is disabled
+- D. The firewall dropped the DNS request
+
+<details><summary>Answer</summary>
+
+**B.** PAT only creates mappings for connections initiated inside; unsolicited inbound has no entry, so port forwarding is required to expose the host.
+
+</details>
+
+**Q12.** Two inside hosts both choose source port 51000. How does PAT keep them separate?
+
+- A. It drops one connection
+- B. It assigns each a different translated port on the public IP and tracks both in the table
+- C. It gives each a different public IP
+- D. It uses their MAC addresses
+
+<details><summary>Answer</summary>
+
+**B.** PAT quietly assigns distinct translated ports so the flows stay unambiguous — the port leaving the router often isn't the one the host chose.
+
+</details>
+
+**Q13.** Which NAT type would you use to publish an always-reachable internal web server, and why?
+
+- A. Dynamic NAT, because it borrows from a pool
+- B. Static NAT, because it's a fixed 1:1 mapping so customers always reach the same address
+- C. PAT, because it conserves the most addresses
+- D. No NAT; put it on a private IP
+
+<details><summary>Answer</summary>
+
+**B.** A public server needs a permanent, predictable public address — a static 1:1 NAT mapping.
+
+</details>
+
+**Q14.** Why is the claim "NAT is a firewall" a misconception, with what practical implication?
+
+- A. NAT inspects packets like a firewall, so it's true
+- B. NAT hides/translates addresses; its inbound filtering is a side effect, not policy enforcement — don't rely on it alone, use a real stateful firewall
+- C. NAT encrypts traffic but a firewall doesn't
+- D. NAT operates at Layer 7
+
+<details><summary>Answer</summary>
+
+**B.** NAT's blocking of unsolicited inbound is incidental, not a security policy; a real stateful firewall with explicit rules is still required.
+
+</details>
+
+**Q15.** Why do CGN (Carrier-Grade NAT) and PAT complicate incident investigation?
+
+- A. They encrypt all logs
+- B. Many users share one public IP, so external logs can't distinguish users without the NAT/PAT mapping (timestamps + ports)
+- C. They change the destination server's IP
+- D. They disable logging entirely
+
+<details><summary>Answer</summary>
+
+**B.** Since many hosts hide behind one public IP, investigators need the time-stamped NAT/PAT port mapping to attribute an action to a specific host — harder still at ISP-scale CGN.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

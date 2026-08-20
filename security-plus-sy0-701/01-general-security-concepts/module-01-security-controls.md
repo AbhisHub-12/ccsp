@@ -386,3 +386,224 @@ A ranked, practical list of safeguards (Implementation Groups IG1–IG3) that sm
 **Further reading:** CompTIA Security+ SY0-701 Exam Objectives (Objective 1.1); NIST SP 800-53 Rev. 5 (Security and Privacy Controls); NIST Cybersecurity Framework 2.0 (Govern/Identify/Protect/Detect/Respond/Recover); CIS Controls v8.
 
 > 📝 **Exam tip:** When a question hands you a control, silently answer two questions in order — "what form?" (category), then "what job, and when?" (type) — and let the control's *stated intent* break any tie. That one habit earns you most of the control-classification points on the SY0-701.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How many control categories and control types does CompTIA define for SY0-701?
+
+- A. Six categories and four types
+- B. Four categories and six types
+- C. Five categories and five types
+- D. Four categories and four types
+
+<details><summary>Answer</summary>
+
+**B.** CompTIA defines four categories (Technical, Managerial, Operational, Physical) and six types (Preventive, Deterrent, Detective, Corrective, Compensating, Directive).
+
+</details>
+
+**Q2.** Which control category is also known by the older term "logical"?
+
+- A. Managerial
+- B. Physical
+- C. Technical
+- D. Operational
+
+<details><summary>Answer</summary>
+
+**C.** Technical controls, enforced by tech/software, were historically called logical controls. Managerial's older name is "administrative."
+
+</details>
+
+**Q3.** A "Beware of Dog" warning sign is an example of which control type?
+
+- A. Preventive
+- B. Deterrent
+- C. Detective
+- D. Corrective
+
+<details><summary>Answer</summary>
+
+**B.** A warning sign discourages the attempt without physically blocking anything, which is the definition of a deterrent.
+
+</details>
+
+**Q4.** According to the notes, which control type is the one beginners coming from older material most often forget?
+
+- A. Compensating
+- B. Corrective
+- C. Directive
+- D. Deterrent
+
+<details><summary>Answer</summary>
+
+**C.** Directive is newer to this exam and heavily tested; people who remember only the old five-type set miss it.
+
+</details>
+
+**Q5.** What is a compensating control?
+
+- A. Any extra control added on top of existing ones
+- B. A control that reverses damage after an incident
+- C. A backup safeguard used when the primary/required control isn't feasible
+- D. A control that instructs the correct behavior
+
+<details><summary>Answer</summary>
+
+**C.** A compensating control is specifically a backup plan used because the ideal/required control can't be put in place, giving comparable protection.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is the key difference between a preventive and a deterrent control?
+
+- A. Preventive acts after an incident; deterrent acts before
+- B. Preventive physically blocks the action; deterrent discourages the attempt
+- C. Preventive is always technical; deterrent is always physical
+- D. Preventive records events; deterrent reverses them
+
+<details><summary>Answer</summary>
+
+**B.** A lock prevents (physically stops) entry, while a warning sign deters (makes you think twice but doesn't actually block).
+
+</details>
+
+**Q7.** A company *requires* annual security-awareness training in a written policy, and staff members *deliver* that training. How are these two things categorized?
+
+- A. Both are operational
+- B. Both are managerial
+- C. The requirement is operational; the delivery is managerial
+- D. The requirement is managerial; the delivery is operational
+
+<details><summary>Answer</summary>
+
+**D.** Managerial is the decision written down by management (the requirement); operational is the humans doing the routine (the delivery).
+
+</details>
+
+**Q8.** In the NIST Cybersecurity Framework, the *Detect* function maps most closely to which control type?
+
+- A. Preventive
+- B. Detective
+- C. Corrective
+- D. Directive
+
+<details><summary>Answer</summary>
+
+**B.** The notes map CSF functions to control-type intuition: Protect ≈ preventive, Detect ≈ detective, Respond/Recover ≈ corrective.
+
+</details>
+
+**Q9.** Why does the module say a CCTV camera can be either detective or deterrent?
+
+- A. Because cameras change category depending on who installed them
+- B. Because the same object's type depends on its stated intent/how it's used
+- C. Because cameras are both physical and technical at once
+- D. Because recorded footage is detective but live footage is corrective
+
+<details><summary>Answer</summary>
+
+**B.** A camera whose footage you review is detective; a visible camera meant to scare attackers is deterrent — same device, different type by intent.
+
+</details>
+
+**Q10.** What is NIST SP 800-53 described as in the module?
+
+- A. The Zero Trust architecture standard
+- B. A prioritized starter checklist with Implementation Groups
+- C. The U.S. federal catalog of security and privacy controls grouped into families
+- D. The lifecycle framework of Identify/Protect/Detect/Respond/Recover
+
+<details><summary>Answer</summary>
+
+**C.** SP 800-53 is the master control catalog sorted into families (AC, AU, IR, etc.). The lifecycle functions describe the CSF, and the prioritized checklist is CIS Controls.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A hospital runs a 15-year-old medical device that cannot support encryption or MFA, so the team isolates it on a tightly firewalled, heavily monitored segment. How is the isolation-plus-monitoring package best classified?
+
+- A. Technical + Preventive
+- B. Technical + Compensating
+- C. Physical + Detective
+- D. Managerial + Directive
+
+<details><summary>Answer</summary>
+
+**B.** The ideal preventive controls are impossible, so this alternative fills the gap with comparable protection — a compensating control, enforced by technology.
+
+</details>
+
+**Q12.** An organization has invested heavily in firewalls, MFA, and encryption but has no logging, SIEM, or camera review. Which weakness does the module warn this creates?
+
+- A. Too many managerial controls and not enough physical ones
+- B. An all-preventive posture that can't catch or recover from what slips through
+- C. A compensating-control gap that auditors will reject
+- D. A directive-control gap that leaves staff without guidance
+
+<details><summary>Answer</summary>
+
+**B.** The notes warn that a program with all preventive controls and zero detective controls will get breached and never notice — detective and corrective controls matter too.
+
+</details>
+
+**Q13.** In the ransomware example, the team restores systems from offline backups and patches the exploited vulnerability. How are both of these actions classified?
+
+- A. Technical + Detective
+- B. Technical + Preventive
+- C. Technical + Corrective
+- D. Operational + Directive
+
+<details><summary>Answer</summary>
+
+**C.** Both restoring from backup and patching the hole fix/reverse damage after the incident, making them corrective controls enforced by technology.
+
+</details>
+
+**Q14.** A security guard is described in a scenario as being posted to "spot and report intruders to the SOC." Given this stated purpose, how should you classify the guard?
+
+- A. Physical + Deterrent
+- B. Physical + Detective
+- C. Managerial + Detective
+- D. Operational + Corrective
+
+<details><summary>Answer</summary>
+
+**B.** The category for a guard is always Physical; because the stated purpose is spotting and reporting, the type here is Detective (not deterrent or preventive).
+
+</details>
+
+**Q15.** A camera that was previously "reviewed after the fact" is switched to being "watched live so staff can stop intruders in real time." What does the module say you should do?
+
+- A. Nothing — a camera is permanently detective
+- B. Re-classify it, because its type changes when its usage changes
+- C. Change its category from physical to technical
+- D. Treat it as a compensating control now
+
+<details><summary>Answer</summary>
+
+**B.** The module's best practice is to re-check classifications when usage changes; live-watching to stop intruders shifts the camera toward a preventive/deterrent role.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -395,3 +395,224 @@ How the blue team (defenders) protect each part of the stack — attack vs defen
 > ⚠️ **Warning:** Always practice offensive techniques only on systems you own or are explicitly authorized to test.
 
 **Further reading:** OSI reference model standard (ISO/IEC 7498-1); NIST SP 800-series networking guidance; OWASP Top 10 (application-layer threats); MITRE ATT&CK Enterprise matrix.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How many layers does the OSI model have, and how many does the TCP/IP model have?
+
+- A. OSI 4, TCP/IP 7
+- B. OSI 7, TCP/IP 4
+- C. OSI 5, TCP/IP 5
+- D. OSI 7, TCP/IP 7
+
+<details><summary>Answer</summary>
+
+**B.** OSI has 7 layers (teaching model); TCP/IP has 4 (what the internet actually uses).
+
+</details>
+
+**Q2.** What is the OSI top-to-bottom mnemonic given in the module?
+
+- A. Please Do Not Throw Sausage Pizza Away
+- B. All People Seem To Need Data Processing
+- C. A Penguin Said That Nobody Drinks Pepsi
+- D. Away Pizza Sausage Throw Not Do Please
+
+<details><summary>Answer</summary>
+
+**B.** "All People Seem To Need Data Processing" runs top to bottom (Application → Physical).
+
+</details>
+
+**Q3.** Which protocol translates a domain name like `example.com` into an IP address?
+
+- A. ARP
+- B. ICMP
+- C. DNS
+- D. TCP
+
+<details><summary>Answer</summary>
+
+**C.** DNS (Domain Name System) is the internet's "phone book," translating names to IPs.
+
+</details>
+
+**Q4.** What are the three messages of the TCP three-way handshake, in order?
+
+- A. ACK → SYN → SYN-ACK
+- B. SYN → ACK → SYN-ACK
+- C. SYN → SYN-ACK → ACK
+- D. SYN-ACK → SYN → ACK
+
+<details><summary>Answer</summary>
+
+**C.** The handshake is SYN → SYN-ACK → ACK, after which data flows reliably.
+
+</details>
+
+**Q5.** What does the loopback address `127.0.0.1` mean?
+
+- A. The default gateway router
+- B. Google's public DNS
+- C. "This same computer"
+- D. The broadcast address
+
+<details><summary>Answer</summary>
+
+**C.** 127.0.0.1 (loopback) is an address meaning "this same computer."
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is encapsulation, as described in the module?
+
+- A. Encrypting all data with TLS
+- B. Each layer wrapping the data from the layer above in its own envelope (header) on the way out
+- C. Combining OSI's seven layers into four
+- D. Splitting a packet into segments
+
+<details><summary>Answer</summary>
+
+**B.** Encapsulation is each layer adding its own header (envelope) around the data from the layer above; decapsulation is the reverse on arrival.
+
+</details>
+
+**Q7.** Which statement about ports is correct per the module?
+
+- A. IP, TCP, and UDP all use ports
+- B. Only IP uses ports
+- C. TCP and UDP use ports; IP does not
+- D. No protocol uses ports
+
+<details><summary>Answer</summary>
+
+**C.** Ports (0–65535) let one host run many services; TCP and UDP use ports, but IP does not.
+
+</details>
+
+**Q8.** How do the data-unit names change as data descends the OSI stack?
+
+- A. bits → frame → packet → segment → data
+- B. data → segment → packet → frame → bits
+- C. data → packet → segment → frame → bits
+- D. frame → packet → segment → data → bits
+
+<details><summary>Answer</summary>
+
+**B.** Descending: data → segment/datagram (Transport) → packet (Network) → frame (Data Link) → bits (Physical).
+
+</details>
+
+**Q9.** Why is UDP chosen over TCP for uses like streaming, VoIP, and games?
+
+- A. UDP guarantees ordered, retransmitted delivery
+- B. UDP is connection-oriented with a handshake
+- C. UDP is fast with low overhead, trading away delivery guarantees
+- D. UDP uses no ports so it is simpler
+
+<details><summary>Answer</summary>
+
+**C.** UDP is fast and low-overhead with no handshake or delivery guarantee, which suits latency-sensitive real-time traffic.
+
+</details>
+
+**Q10.** In the TCP/IP model, which OSI layers collapse into the single "Application" layer?
+
+- A. Layers 4, 3, 2
+- B. Layers 7, 6, 5
+- C. Layers 2, 1
+- D. Layers 5, 4, 3
+
+<details><summary>Answer</summary>
+
+**B.** TCP/IP's Application layer maps to OSI layers 7 (Application), 6 (Presentation), and 5 (Session).
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** An attacker on café Wi-Fi sends forged messages claiming "I am the router" to become a man-in-the-middle. Which attack and OSI layer is this?
+
+- A. SYN flood at Layer 4 (Transport)
+- B. ARP spoofing at Layer 2 (Data Link)
+- C. IP spoofing at Layer 3 (Network)
+- D. TLS downgrade at Layer 6 (Presentation)
+
+<details><summary>Answer</summary>
+
+**B.** Forged ARP messages to redirect traffic is ARP spoofing, a Data Link (Layer 2) attack.
+
+</details>
+
+**Q12.** An attacker floods a server with TCP SYN packets but never sends the final ACK, exhausting resources. Which handshake step is abused and which layer is targeted?
+
+- A. The ACK step; Layer 3 Network
+- B. The SYN step (handshake step 1); Layer 4 Transport
+- C. The SYN-ACK step; Layer 7 Application
+- D. The FIN step; Layer 2 Data Link
+
+<details><summary>Answer</summary>
+
+**B.** A SYN flood sends many SYN packets (handshake step 1) without completing it, a Transport-layer (L4) abuse of the three-way handshake.
+
+</details>
+
+**Q13.** The 2016 Dyn DDoS overwhelmed a DNS provider and took down Twitter and Spotify. Why did a low-stack flood knock out high-level services?
+
+- A. DNS runs only over TCP at Layer 7
+- B. DNS relies heavily on UDP at the Transport layer, so flooding it made name resolution fail for everyone
+- C. The attack used ARP spoofing at Layer 2
+- D. The sites shared one physical cable that was tapped
+
+<details><summary>Answer</summary>
+
+**B.** DNS depends heavily on UDP (Transport); overwhelming Dyn's DNS broke name resolution, so higher-level services became unreachable.
+
+</details>
+
+**Q14.** You want to see which services are listening and on which ports on your own machine, showing TCP, UDP, listening-only, numeric. Which command matches the module?
+
+- A. `ping -c 4 127.0.0.1`
+- B. `traceroute 8.8.8.8`
+- C. `ss -tuln`
+- D. `tshark -i lo -c 5`
+
+<details><summary>Answer</summary>
+
+**C.** `ss -tuln` shows TCP (`-t`), UDP (`-u`), listening sockets only (`-l`), numeric ports (`-n`).
+
+</details>
+
+**Q15.** An organization must defend against session hijacking. Per the layer-by-layer table, which layer and defenses apply?
+
+- A. Layer 3; ingress/egress filtering of spoofed addresses
+- B. Layers 6/5; secure random session tokens that expire/rotate and are bound to HTTPS
+- C. Layer 2; Dynamic ARP Inspection and port security
+- D. Layer 1; lock server rooms and secure wireless
+
+<details><summary>Answer</summary>
+
+**B.** Session hijacking sits at the Session/Presentation layers (6/5); defenses are strong TLS plus secure random tokens that expire/rotate and are bound to HTTPS.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -354,3 +354,224 @@ Vendor Risk Report — PayFlow
 **Further reading:** CompTIA Security+ SY0-701 Objective 5.3; NIST SP 800-161 (Cybersecurity Supply Chain Risk Management); NIST SP 800-53 (control family SA — System and Services Acquisition); ISO/IEC 27001 and 27036 (supplier relationship security); AICPA SOC 2 Trust Services Criteria.
 
 > 📝 **Exam tip:** If a question asks which agreement *guarantees a measurable service level*, the answer is the **SLA**; if it describes a non-binding statement of intent, it's the **MOU**.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Which agreement type guarantees a measurable performance level such as 99.9% uptime?
+
+- A. MOU
+- B. NDA
+- C. SLA
+- D. BPA
+
+<details><summary>Answer</summary>
+
+**C.** The SLA (Service-Level Agreement) sets measurable targets and often penalties; it's the answer whenever a question asks about a guaranteed performance metric.
+
+</details>
+
+**Q2.** What does a right-to-audit clause give you?
+
+- A. A guaranteed uptime target
+- B. The legal right to inspect the vendor's security controls and processes
+- C. Ownership of the vendor's source code
+- D. A non-binding statement of intent
+
+<details><summary>Answer</summary>
+
+**B.** The right-to-audit clause lets you (or an auditor you appoint) inspect the vendor; without it the vendor can simply refuse.
+
+</details>
+
+**Q3.** Which agreement is described as usually NOT enforceable in court?
+
+- A. MSA
+- B. SOW
+- C. MOU
+- D. SLA
+
+<details><summary>Answer</summary>
+
+**C.** The MOU is a statement of shared intent — the odd one out that is usually not binding.
+
+</details>
+
+**Q4.** What is a SOC 2 report an example of?
+
+- A. A vendor self-questionnaire
+- B. An independent assessment by a neutral outside auditor
+- C. A rules-of-engagement document
+- D. A business partnership agreement
+
+<details><summary>Answer</summary>
+
+**B.** A SOC 2 report is an independent assessment carrying more weight because the outsider has no reason to hide problems.
+
+</details>
+
+**Q5.** What is "supply chain analysis"?
+
+- A. Testing a vendor's uptime
+- B. Examining the chain of suppliers behind your vendor for inherited risk
+- C. Signing an NDA with subcontractors
+- D. A financial audit of the vendor
+
+<details><summary>Answer</summary>
+
+**B.** Supply chain analysis maps and rates the risk of the vendors behind your vendor, because a weak link anywhere can reach you.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is the difference between due diligence and a right-to-audit clause?
+
+- A. Due diligence is a contract term; right-to-audit is pre-signing homework
+- B. Due diligence is the pre-commitment homework on a vendor; right-to-audit is a contract term letting you inspect later
+- C. They are the same thing
+- D. Due diligence only applies after offboarding
+
+<details><summary>Answer</summary>
+
+**B.** Due diligence is the investigative homework before committing; the right-to-audit clause is the contract term enabling later inspection.
+
+</details>
+
+**Q7.** Why is a SOC 2 Type II report stronger evidence than a Type I?
+
+- A. Type II is signed by the vendor's CEO
+- B. Type II tests controls operating over a period (months); Type I only confirms they existed at a single point in time
+- C. Type I covers more systems
+- D. Type II is cheaper to produce
+
+<details><summary>Answer</summary>
+
+**B.** Type II watches controls work over months; Type I is a single-day snapshot, so Type II is the stronger proof.
+
+</details>
+
+**Q8.** How do questionnaires and rules of engagement (ROE) differ in vendor monitoring?
+
+- A. Questionnaires authorize testing; ROE are scheduled surveys
+- B. Questionnaires are the routine self-reported check-up; ROE are the agreed safety boundaries before active testing
+- C. Both are contract types like the SLA
+- D. ROE replace the need for questionnaires
+
+<details><summary>Answer</summary>
+
+**B.** Questionnaires are the recurring check-up (reliant on honest answers); ROE set scope, timing, and limits before any authorized test.
+
+</details>
+
+**Q9.** Why does the module say "you can hand off a task but never the risk"?
+
+- A. Because vendors always refuse audits
+- B. Because if a vendor's weakness lets attackers into your systems or customers' data, the blame still lands on you
+- C. Because contracts transfer all liability legally
+- D. Because vendors are never third parties
+
+<details><summary>Answer</summary>
+
+**B.** Outsourcing the work does not outsource accountability; a vendor's weakness becomes your breach.
+
+</details>
+
+**Q10.** In the MOU / MSA / SOW / SLA analogy, what does the SOW represent?
+
+- A. The handshake to work together sometime
+- B. The master rulebook signed once
+- C. A single game (piece of work) played under the master rulebook
+- D. The scoreboard defining "winning"
+
+<details><summary>Answer</summary>
+
+**C.** The SOW is a single piece of work issued under the MSA rulebook; the MOU is the handshake, the MSA the rulebook, and the SLA the scoreboard.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the 2013 retail breach, how did attackers get in, and what is the architectural lesson?
+
+- A. Through a phishing email to the CISO; train executives
+- B. Through an HVAC contractor's remote access, then into payment systems; keep vendor access separated and least-privilege
+- C. Through a public storage bucket; encrypt at rest
+- D. Through a malicious software update; sign all updates
+
+<details><summary>Answer</summary>
+
+**B.** Attackers used a heating/AC contractor's login and pivoted to payment systems; segment vendor access and grant only least privilege.
+
+</details>
+
+**Q12.** A vendor says "we plan to collaborate on security research" with no binding terms. Which document is this?
+
+- A. SLA
+- B. SOW
+- C. MOU
+- D. NDA
+
+<details><summary>Answer</summary>
+
+**C.** A non-binding statement of intent to cooperate is an MOU.
+
+</details>
+
+**Q13.** You want to legally inspect a vendor's controls next year. What must be in the contract now?
+
+- A. A questionnaire
+- B. A right-to-audit clause
+- C. An MOU
+- D. A rules-of-engagement snippet
+
+<details><summary>Answer</summary>
+
+**B.** Without a right-to-audit clause in writing, you have no way to force an inspection later.
+
+</details>
+
+**Q14.** In the 2020 software supply-chain compromise, how did thousands of organizations get backdoored, and what concept does it illustrate?
+
+- A. Weak passwords on vendor portals; MFA
+- B. A malicious update from a trusted network-management vendor that victims installed themselves; supply chain analysis (you inherit others' security)
+- C. An unaudited MOU; enforceable contracts
+- D. A missing SLA; performance penalties
+
+<details><summary>Answer</summary>
+
+**B.** Malicious code was slipped into a normal update and self-installed by trusting orgs, illustrating that you inherit the security of everyone whose code runs in your environment.
+
+</details>
+
+**Q15.** Before running an authorized pen test against a vendor's staging system, which line of the ROE should you read first, and why?
+
+- A. The in-scope hosts, to maximize coverage
+- B. The signed authorization line, because it separates a legitimate test from a crime
+- C. The testing window, to schedule it
+- D. The emergency contact, in case of outage
+
+<details><summary>Answer</summary>
+
+**B.** The module says to read the signed authorization first every time; unauthorized testing is illegal regardless of intent.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

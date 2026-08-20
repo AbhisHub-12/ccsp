@@ -331,3 +331,224 @@ graph LR
 - **Cisco / learncisco** — TCP/IP Transport Layer & 3-way handshake: https://www.learncisco.net/courses/icnd-1/building-a-network/tcpip-transport-layer.html
 - **GeeksforGeeks** — TCP 3-Way Handshake Process: https://www.geeksforgeeks.org/computer-networks/tcp-3-way-handshake-process/
 - **Hands-on:** In **Wireshark**, filter with `tcp.flags.syn==1` and watch a real SYN → SYN-ACK → ACK when you open any website. In **Cisco Packet Tracer**, use Simulation mode to step through a TCP session packet by packet.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** At which OSI/TCP-IP layer do both TCP and UDP operate?
+
+- A. Layer 3 (Network)
+- B. Layer 4 (Transport)
+- C. Layer 7 (Application)
+- D. Layer 2 (Data Link)
+
+<details><summary>Answer</summary>
+
+**B.** Both TCP and UDP are Layer 4 (Transport Layer) protocols carrying application data over IP.
+
+</details>
+
+**Q2.** What are the three packets of the TCP three-way handshake, in order?
+
+- A. ACK → SYN → SYN-ACK
+- B. SYN → ACK → FIN
+- C. SYN → SYN-ACK → ACK
+- D. SYN-ACK → SYN → ACK
+
+<details><summary>Answer</summary>
+
+**C.** The handshake is SYN → SYN-ACK → ACK; after the final ACK the connection is established.
+
+</details>
+
+**Q3.** What are the protocol numbers for TCP and UDP in the IP header?
+
+- A. TCP = 17, UDP = 6
+- B. TCP = 6, UDP = 17
+- C. TCP = 80, UDP = 53
+- D. TCP = 1, UDP = 2
+
+<details><summary>Answer</summary>
+
+**B.** TCP is protocol number 6 and UDP is 17; these identify the Layer 4 protocol, not the application port.
+
+</details>
+
+**Q4.** Which of these is a typical UDP-based service?
+
+- A. HTTP
+- B. FTP
+- C. DNS
+- D. SMTP
+
+<details><summary>Answer</summary>
+
+**C.** DNS commonly uses UDP; HTTP, FTP, and SMTP are reliable, TCP-based services.
+
+</details>
+
+**Q5.** How big is the UDP header?
+
+- A. 20+ bytes
+- B. 8 bytes
+- C. 4 bytes
+- D. 40 bytes
+
+<details><summary>Answer</summary>
+
+**B.** UDP has a small 8-byte header (source port, destination port, length, checksum); TCP's is 20+ bytes.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is TCP considered reliable while UDP is not?
+
+- A. TCP encrypts data and UDP does not
+- B. TCP uses acknowledgements, sequencing, and checksums plus retransmission; UDP has only a checksum and no ACK/retransmission
+- C. TCP runs at a higher layer than UDP
+- D. UDP has no ports so it can't be tracked
+
+<details><summary>Answer</summary>
+
+**B.** TCP's acknowledgements, sequence numbers, checksums, and retransmission guarantee ordered error-checked delivery; UDP has only a checksum and never acknowledges or resends.
+
+</details>
+
+**Q7.** It is said the three-way handshake is "roughly 1.5 round trips." Why?
+
+- A. Because it uses 1.5 packets
+- B. Because three packets (SYN, SYN-ACK, ACK) equal about one and a half round trips before data can flow
+- C. Because the server responds twice
+- D. Because data is sent during the handshake
+
+<details><summary>Answer</summary>
+
+**B.** Three packets — SYN, SYN-ACK, ACK — amount to about 1.5 round trips of setup before any application data moves.
+
+</details>
+
+**Q8.** Why is UDP the right choice for a live video call rather than TCP?
+
+- A. UDP guarantees every frame arrives in order
+- B. A late retransmitted packet is useless in real time, so UDP's "skip it and move on" keeps the call live
+- C. TCP cannot carry video data
+- D. UDP encrypts the call automatically
+
+<details><summary>Answer</summary>
+
+**B.** In real-time media a late packet is worthless; UDP drops it and continues, whereas TCP would stall waiting to retransmit.
+
+</details>
+
+**Q9.** What is the "tradeoff" that TCP's reliability costs?
+
+- A. It cannot use ports
+- B. Higher latency/overhead from connection setup and retransmission
+- C. It loses ordering
+- D. It cannot detect corruption
+
+<details><summary>Answer</summary>
+
+**B.** The handshake, ACKs, and retransmission add latency and overhead — that overhead is exactly what buys reliability.
+
+</details>
+
+**Q10.** Which statement about UDP error handling is correct?
+
+- A. UDP has no error checking at all
+- B. UDP has a checksum to detect corruption but does not retransmit or acknowledge
+- C. UDP retransmits corrupt datagrams automatically
+- D. UDP reorders datagrams before delivery
+
+<details><summary>Answer</summary>
+
+**B.** UDP includes a checksum so it can detect (and drop) a corrupt datagram, but it never acknowledges or retransmits.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A voice call is choppy but never freezes, while a file download hangs midway. Which protocol is each most likely using and why?
+
+- A. Call = TCP (retransmits), download = UDP (drops)
+- B. Both are TCP
+- C. Call = UDP (drops late packets to stay real-time), download = TCP (stalls waiting to retransmit)
+- D. Both are UDP
+
+<details><summary>Answer</summary>
+
+**C.** The call is UDP — it drops late packets so it glitches but never freezes; the download is TCP — it hangs while waiting to retransmit lost data but stays correct.
+
+</details>
+
+**Q12.** A server's connection table fills with half-open connections and legitimate users can't connect. What is happening and how do you defend?
+
+- A. A UDP amplification attack; defend with sequence numbers
+- B. A SYN flood — attackers send SYNs but never the final ACK; defend with SYN cookies, rate limiting, and firewall/IPS
+- C. A checksum failure; defend with retransmission
+- D. Head-of-line blocking; defend with larger windows
+
+<details><summary>Answer</summary>
+
+**B.** Unfinished SYNs leaving half-open connections is a SYN flood; mitigations include SYN cookies, connection rate limiting, and firewall/IPS protection.
+
+</details>
+
+**Q13.** Why are UDP-based services more prone to reflection/amplification DDoS abuse than TCP services?
+
+- A. UDP uses larger headers that carry more payload
+- B. UDP is connectionless and easy to spoof, whereas TCP's handshake makes source spoofing much harder
+- C. UDP always runs on privileged ports
+- D. TCP has no checksum so it drops spoofed packets
+
+<details><summary>Answer</summary>
+
+**B.** Because UDP is connectionless and its source is easy to spoof, it's abused in reflection/amplification attacks; TCP's handshake makes spoofing the source address much harder.
+
+</details>
+
+**Q14.** A firewall admin writes a rule allowing "port 53" without specifying protocol, intending to permit DNS. What subtle risk does the material warn about?
+
+- A. Port 53 doesn't exist
+- B. Rules must be written per protocol AND port; misunderstanding TCP vs UDP can block legitimate traffic or leave holes open
+- C. DNS never uses port 53
+- D. Firewalls cannot filter by port at all
+
+<details><summary>Answer</summary>
+
+**B.** The notes stress rules are per protocol and port (e.g. UDP/53); confusing TCP vs UDP leads to rules that either block legitimate traffic or leave holes.
+
+</details>
+
+**Q15.** During a security scan, TCP ports respond predictably to a SYN (revealing open ports via SYN-ACK), but UDP scanning is slow and unreliable. Why?
+
+- A. UDP ports are always closed
+- B. UDP is connectionless and doesn't respond predictably, so open/closed state is harder to infer, unlike the TCP handshake a SYN scan exploits
+- C. TCP has no handshake to exploit
+- D. UDP requires a full three-way handshake before responding
+
+<details><summary>Answer</summary>
+
+**B.** A TCP SYN scan exploits the handshake by watching for SYN-ACK; UDP is connectionless and doesn't respond predictably, making UDP scanning harder and slower.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

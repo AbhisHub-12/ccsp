@@ -445,3 +445,224 @@ Every important term from this module, in one place.
 **Further reading:** CompTIA SY0-701 Objective 3.4; NIST SP 800-34 (Contingency Planning Guide); NIST SP 800-53 Contingency Planning (CP) control family; ISO 22301 (Business Continuity Management).
 
 > 📝 **Exam tip:** When a scenario gives you a tolerance for downtime (**RTO**) or data loss (**RPO**), map it to the right control — tiny RTO → hot site + failover; tiny RPO → replication/journaling; "regional disaster" → geographic dispersion; "power outage" → UPS then generator.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does RPO (Recovery Point Objective) measure?
+
+- A. The maximum acceptable time to restore a system
+- B. The maximum acceptable amount of data loss, measured in time
+- C. The average time between component failures
+- D. The number of copies in the 3-2-1 rule
+
+<details><summary>Answer</summary>
+
+**B.** RPO is the most data you can afford to lose, measured in time; RTO is the time-to-restore metric.
+
+</details>
+
+**Q2.** Which recovery site is a fully equipped, already-running duplicate with live replicated data?
+
+- A. Cold site
+- B. Warm site
+- C. Hot site
+- D. Parallel site
+
+<details><summary>Answer</summary>
+
+**C.** A hot site is fully equipped with live data, recovers in minutes, and is the most expensive.
+
+</details>
+
+**Q3.** What is the 3-2-1 backup rule?
+
+- A. 3 copies, 2 media types, 1 offsite
+- B. 3 sites, 2 regions, 1 cloud
+- C. 3 backups a day, 2 encrypted, 1 tested
+- D. 3 nines uptime, 2 UPS units, 1 generator
+
+<details><summary>Answer</summary>
+
+**A.** The 3-2-1 rule keeps 3 copies of data on 2 different media types with 1 copy offsite.
+
+</details>
+
+**Q4.** Which power device bridges short outages of seconds to minutes?
+
+- A. Generator
+- B. UPS
+- C. Load balancer
+- D. Availability zone
+
+<details><summary>Answer</summary>
+
+**B.** A UPS is a battery covering short outages/dips; the generator carries the longer, hours-to-days outages.
+
+</details>
+
+**Q5.** In an active/passive HA setup, what does the standby node do until the active node fails?
+
+- A. Serves half the traffic
+- B. Waits idle and takes over via failover when the active node dies
+- C. Acts as the load balancer
+- D. Runs the backups
+
+<details><summary>Answer</summary>
+
+**B.** In active/passive, one node serves traffic while the standby waits and takes over on failover — simpler but with idle, wasted capacity.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How do availability zones differ from regions in cloud dispersion?
+
+- A. Zones are far-apart geographies; regions are data centers within a zone
+- B. Availability zones are isolated data centers within one region; regions are widely separated geographies
+- C. They are two words for the same thing
+- D. Regions survive a data-center failure; zones survive a whole area going dark
+
+<details><summary>Answer</summary>
+
+**B.** Spreading across zones survives one data center dying; spreading across regions survives a whole area going dark.
+
+</details>
+
+**Q7.** Why does the module say "replication is not a backup"?
+
+- A. Replication only copies encrypted data
+- B. Replication faithfully copies everything, including a ransomware encryption or an accidental DROP TABLE, within seconds
+- C. Replication is too slow to keep a hot site current
+- D. Replication cannot cross regions
+
+<details><summary>Answer</summary>
+
+**B.** Because replication mirrors bad changes too, you still need point-in-time backups/snapshots/journals to roll back.
+
+</details>
+
+**Q8.** What is the security payoff of platform diversity?
+
+- A. It reduces licensing costs
+- B. A single vulnerability or exploit is unlikely to hit all platforms at once, so one flaw can't compromise everything
+- C. It removes the need for backups
+- D. It guarantees five-nines uptime
+
+<details><summary>Answer</summary>
+
+**B.** Mixing OSes/vendors/versions means one bug can't take down the whole environment — like a farmer planting mixed crops.
+
+</details>
+
+**Q9.** Which plan is specifically about restoring IT systems after a disaster?
+
+- A. BCP (Business Continuity Plan)
+- B. DRP (Disaster Recovery Plan)
+- C. COOP (Continuity of Operations)
+- D. RPO
+
+<details><summary>Answer</summary>
+
+**B.** DRP restores the IT systems; BCP keeps the business operating; COOP is the umbrella over essential functions overall.
+
+</details>
+
+**Q10.** As recovery test types go from tabletop to failover, what trade-off increases?
+
+- A. Cost decreases while realism decreases
+- B. Realism increases and so does risk/disruption
+- C. Realism stays flat but cost rises
+- D. Risk decreases as realism rises
+
+<details><summary>Answer</summary>
+
+**B.** As realism goes up (tabletop → simulation → parallel → failover), so does the risk and disruption.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A scenario needs a tiny RPO (almost no data loss tolerated). Which controls best fit?
+
+- A. A cold site and weekly backups
+- B. Replication and journaling to recover to a precise moment
+- C. A UPS and a generator
+- D. Platform diversity across vendors
+
+<details><summary>Answer</summary>
+
+**B.** A tiny RPO means near-zero data loss, met by continuous replication plus journaling to replay to the last clean moment.
+
+</details>
+
+**Q12.** Ransomware encrypts a victim's production data AND every reachable online backup. What would have let the organization restore without paying?
+
+- A. A warm site with stale data
+- B. Offsite, offline (air-gapped or immutable) backups
+- C. Active/active clustering
+- D. A Layer 7 firewall
+
+<details><summary>Answer</summary>
+
+**B.** Offline/immutable/air-gapped backups are unreachable by ransomware, so the org can simply restore and refuse to pay.
+
+</details>
+
+**Q13.** In an active/active cluster, why must capacity be planned for the "degraded" state rather than the happy path?
+
+- A. Because the load balancer stops working during failure
+- B. Because when one node dies, the surviving nodes must absorb its full load too
+- C. Because active/active always wastes half its capacity
+- D. Because degraded mode disables replication
+
+<details><summary>Answer</summary>
+
+**B.** Under-sizing fails here because survivors must carry the failed node's share; plan for the degraded state, not the ideal.
+
+</details>
+
+**Q14.** Utility power to the main data center drops. In the escalation flow, what happens in what order?
+
+- A. Generator carries the load instantly, then the UPS starts up
+- B. The UPS instantly carries the load; within seconds the generator starts and takes over
+- C. Failover to the hot site happens before any power device engages
+- D. The load balancer reroutes to another region first
+
+<details><summary>Answer</summary>
+
+**B.** The UPS bridges instantly (the sprint) while the generator starts and takes the baton for the long haul (the marathon).
+
+</details>
+
+**Q15.** You bring up the recovery site alongside production, running both at once without cutting over. Which test type is this, and what is its risk profile?
+
+- A. Failover test — highest realism, highest risk
+- B. Parallel processing test — higher realism, low risk to production
+- C. Tabletop exercise — lowest realism, lowest disruption
+- D. Simulation — medium realism, medium risk
+
+<details><summary>Answer</summary>
+
+**B.** Running the recovery site alongside production without switching over is a parallel processing test: realistic but low risk since production isn't cut off.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

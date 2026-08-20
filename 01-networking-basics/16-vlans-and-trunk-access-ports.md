@@ -295,3 +295,224 @@ graph LR
 - **NetworkLessons** — "802.1Q Encapsulation Explained": https://networklessons.com/switching/802-1q-encapsulation-explained
 - **Cisco Press** — "VLAN Routing with Router 802.1Q Trunks": https://www.ciscopress.com/articles/article.asp?p=2990405&seqNum=2
 - **Hands-on idea:** In **Cisco Packet Tracer**, build two switches + a few PCs, create VLAN 10/20, set host ports to access, set the inter-switch link to trunk, then use **Wireshark**/simulation mode to watch the 802.1Q tag appear only on the trunk.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does VLAN stand for?
+
+- A. Virtual Local Area Network
+- B. Variable Link Access Node
+- C. Verified LAN
+- D. Virtual Layer Access Network
+
+<details><summary>Answer</summary>
+
+**A.** VLAN = Virtual Local Area Network, a logical grouping of devices into one broadcast domain defined on switches.
+
+</details>
+
+**Q2.** How many VLANs can an access port carry?
+
+- A. Many, up to 4094
+- B. Exactly one
+- C. Two
+- D. None
+
+<details><summary>Answer</summary>
+
+**B.** An access port belongs to and carries traffic for exactly one VLAN, sending untagged frames.
+
+</details>
+
+**Q3.** Which standard is used to tag frames on a trunk?
+
+- A. IEEE 802.11
+- B. IEEE 802.3
+- C. IEEE 802.1Q
+- D. IEEE 802.1X
+
+<details><summary>Answer</summary>
+
+**C.** VLAN tagging on trunks uses the IEEE 802.1Q standard, inserting a 4-byte tag.
+
+</details>
+
+**Q4.** What is the usable VLAN ID range?
+
+- A. 0–4095
+- B. 1–4094
+- C. 1–1024
+- D. 0–65535
+
+<details><summary>Answer</summary>
+
+**B.** The 12-bit VLAN ID field gives usable IDs 1–4094 (0 and 4095 are reserved).
+
+</details>
+
+**Q5.** What is the default native VLAN on a trunk?
+
+- A. VLAN 0
+- B. VLAN 1
+- C. VLAN 10
+- D. VLAN 4094
+
+<details><summary>Answer</summary>
+
+**B.** By default the native VLAN is VLAN 1, and both trunk ends must agree on it.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How do devices in two different VLANs communicate?
+
+- A. Directly at Layer 2 over any switch
+- B. Through a router or Layer 3 switch performing inter-VLAN routing
+- C. By sharing a native VLAN
+- D. They cannot communicate under any circumstance
+
+<details><summary>Answer</summary>
+
+**B.** Different VLANs are isolated at Layer 2; a router or Layer 3 switch is required for inter-VLAN routing.
+
+</details>
+
+**Q7.** What happens to a frame's 802.1Q tag when it leaves a trunk toward an access-connected end device?
+
+- A. It is left in place
+- B. A second tag is added
+- C. The switch strips the tag so the device receives an untagged frame
+- D. The device reads and stores the tag
+
+<details><summary>Answer</summary>
+
+**C.** The switch removes the tag before delivering to an access device, which is why end devices are unaware of VLANs ("tag on to the trunk, strip off to the host").
+
+</details>
+
+**Q8.** What distinguishes the native VLAN on a trunk?
+
+- A. It is the only VLAN whose frames cross the trunk untagged
+- B. It carries the most traffic
+- C. It cannot carry broadcasts
+- D. It is always VLAN 4094
+
+<details><summary>Answer</summary>
+
+**A.** The native VLAN's frames traverse the trunk without an 802.1Q tag; untagged frames arriving on a trunk are assumed to belong to it.
+
+</details>
+
+**Q9.** Where in the Ethernet frame is the 802.1Q tag inserted, and how big is it?
+
+- A. Before the destination MAC; 2 bytes
+- B. After the source MAC, before the EtherType; 4 bytes
+- C. At the end, in the FCS; 4 bytes
+- D. In the payload; 12 bytes
+
+<details><summary>Answer</summary>
+
+**B.** The 4-byte 802.1Q tag is inserted right after the source MAC and before the EtherType field.
+
+</details>
+
+**Q10.** Which statement about broadcasts and VLANs is correct?
+
+- A. VLANs eliminate all broadcasts
+- B. Each VLAN is its own broadcast domain, so broadcasts still occur within each VLAN
+- C. Broadcasts cross VLANs freely
+- D. Only trunk ports produce broadcasts
+
+<details><summary>Answer</summary>
+
+**B.** VLANs shrink broadcast domains (one per VLAN) but broadcasts still exist within each VLAN — they don't remove them.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In a double-tagging VLAN-hopping attack, why does a native VLAN mismatch (or populated native VLAN) matter?
+
+- A. The switch encrypts the inner tag
+- B. The first switch strips the outer tag matching the native VLAN and forwards the still-tagged inner frame into the victim VLAN
+- C. The router blocks the second tag
+- D. The frame is dropped for having two tags
+
+<details><summary>Answer</summary>
+
+**B.** The attacker's outer tag matches the native VLAN; the first switch strips it and forwards the inner-tagged frame across the trunk into the victim VLAN — hence use a dedicated unused native VLAN.
+
+</details>
+
+**Q12.** An attacker's host port negotiates a trunk and starts receiving frames for all VLANs. Which attack is this and what is the defense?
+
+- A. Double tagging; enable DTP
+- B. Switch spoofing; disable automatic trunk negotiation and set host ports statically to access mode
+- C. MAC flooding; enable STP
+- D. ARP spoofing; use DHCP snooping
+
+<details><summary>Answer</summary>
+
+**B.** This is switch spoofing (often via automatic trunking/DTP); defend by disabling auto-trunk negotiation and hard-setting host ports to access mode.
+
+</details>
+
+**Q13.** Guests on VLAN 20 can suddenly reach the Staff VLAN 10 server. What should you check first?
+
+- A. Only the DHCP scope
+- B. An unexpected trunk (switch spoofing), a native VLAN mismatch enabling double tagging, and any router/ACL routing between the VLANs
+- C. The FCS on each frame
+- D. The MTU size on the trunk
+
+<details><summary>Answer</summary>
+
+**B.** Cross-VLAN reachability points to an unexpected trunk, native VLAN mismatch, or a router/ACL that is routing between the VLANs.
+
+</details>
+
+**Q14.** A frame travels from a Staff PC on Switch A to a Staff PC on Switch B (same VLAN 10). What is the correct sequence?
+
+- A. Tagged at the PC, untagged on the trunk, tagged at delivery
+- B. Untagged from the access port, tagged VID=10 on the trunk, untagged out the destination access port
+- C. Tagged the entire path including to both PCs
+- D. Routed by a Layer 3 device because it crosses switches
+
+<details><summary>Answer</summary>
+
+**B.** The access port hands an untagged frame to Switch A, which tags it VID=10 over the trunk; Switch B strips the tag and delivers untagged — no routing needed since it's the same VLAN.
+
+</details>
+
+**Q15.** Why is calling a VLAN "a firewall" a misconception, and what is the practical implication?
+
+- A. VLANs inspect packets, so they are firewalls
+- B. A VLAN is a logical Layer 2 barrier that doesn't inspect/filter; a router between VLANs without ACLs can undo the separation
+- C. VLANs block all traffic by default, so no firewall is needed
+- D. VLANs operate at Layer 3 like firewalls
+
+<details><summary>Answer</summary>
+
+**B.** VLANs only segment Layer 2 and don't filter traffic; once a router routes between VLANs, you must apply ACLs/firewalling or the isolation is lost.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

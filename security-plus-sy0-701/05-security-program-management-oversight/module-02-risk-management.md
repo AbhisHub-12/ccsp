@@ -426,3 +426,224 @@ Net benefit = $15,000 saved - $8,000 cost = +$7,000/year
 **Further reading:** NIST SP 800-30 (Guide for Conducting Risk Assessments); NIST SP 800-37 (Risk Management Framework); NIST SP 800-39 (Managing Information Security Risk); ISO/IEC 27005; CompTIA Security+ SY0-701 Objective 5.2.
 
 > 📝 **Exam tip:** if a question gives you AV, EF, and ARO, the path is always **AV × EF = SLE**, then **SLE × ARO = ALE**. Get the ALE and the "should we buy the control?" answer falls out: buy it only if it costs less than the ALE it removes.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is the formula for Single Loss Expectancy (SLE)?
+
+- A. SLE = SLE × ARO
+- B. SLE = AV × EF
+- C. SLE = AV × ARO
+- D. SLE = EF × ARO
+
+<details><summary>Answer</summary>
+
+**B.** SLE = Asset Value × Exposure Factor; the dollars lost from one occurrence.
+
+</details>
+
+**Q2.** Which are the four risk treatment strategies?
+
+- A. Identify, assess, analyze, report
+- B. Mitigate, transfer, avoid, accept
+- C. Exemption, exception, threshold, KRI
+- D. Qualitative, quantitative, ad hoc, continuous
+
+<details><summary>Answer</summary>
+
+**B.** Every treatment maps to mitigate, transfer, avoid, or accept.
+
+</details>
+
+**Q3.** A risk register is best described as what?
+
+- A. A dollar-per-year loss estimate
+- B. The master document/log listing every identified risk and its details
+- C. A signed acceptance memo
+- D. A framework for conducting assessments
+
+<details><summary>Answer</summary>
+
+**B.** The risk register (or risk log) is the master list of all identified risks with owner, likelihood, impact, treatment, and status.
+
+</details>
+
+**Q4.** What does ARO stand for?
+
+- A. Annualized Rate of Occurrence
+- B. Asset Risk Objective
+- C. Average Recovery Outcome
+- D. Annual Residual Offset
+
+<details><summary>Answer</summary>
+
+**A.** ARO is the Annualized Rate of Occurrence — how many times per year you expect the event.
+
+</details>
+
+**Q5.** Which risk-assessment cadence is "always on, automated, real-time"?
+
+- A. Ad hoc
+- B. One-time
+- C. Recurring
+- D. Continuous
+
+<details><summary>Answer</summary>
+
+**D.** Continuous means automated, always-on real-time scoring; ad hoc is event-driven and unscheduled.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does risk appetite differ from risk tolerance?
+
+- A. Appetite is tactical variance around one risk; tolerance is the strategic overall stance
+- B. Appetite is the strategic, broad hunger for risk set by leadership; tolerance is the tactical wobble around a specific risk
+- C. They are identical
+- D. Appetite is a dollar figure; tolerance is a color rating
+
+<details><summary>Answer</summary>
+
+**B.** Appetite is the broad strategic stance (expansionary/conservative/neutral); tolerance is how much of a specific risk you can stomach.
+
+</details>
+
+**Q7.** What distinguishes qualitative from quantitative risk analysis?
+
+- A. Qualitative uses dollar figures; quantitative uses H/M/L ratings
+- B. Qualitative uses word/color ratings (fast, subjective); quantitative uses dollars and probabilities (objective, data-heavy)
+- C. Both use only heat maps
+- D. Quantitative is faster and needs no data
+
+<details><summary>Answer</summary>
+
+**B.** Qualitative uses High/Medium/Low or a heat map; quantitative uses real dollars and probabilities, needing more data and time.
+
+</details>
+
+**Q8.** What is the difference between an exemption and an exception under risk acceptance?
+
+- A. An exemption is temporary; an exception is permanent
+- B. An exemption is a formal ongoing pass; an exception is a temporary, time-limited deviation
+- C. Both are forms of mitigation
+- D. An exception requires no documentation
+
+<details><summary>Answer</summary>
+
+**B.** Exemption = ongoing formal pass; exception = temporary, time-bound deviation, usually with a plan to become compliant.
+
+</details>
+
+**Q9.** In a BIA, which pair are goals you set versus facts you measure?
+
+- A. RTO/RPO are measured facts; MTTR/MTBF are goals
+- B. RTO/RPO are goals you set; MTTR/MTBF are facts you measure
+- C. All four are goals
+- D. All four are measured facts
+
+<details><summary>Answer</summary>
+
+**B.** RTO and RPO are objectives you set; MTTR and MTBF describe how the gear actually behaves.
+
+</details>
+
+**Q10.** What is a Key Risk Indicator (KRI), and how does a threshold relate to it?
+
+- A. A KRI is the signed acceptance; the threshold is its expiry date
+- B. A KRI is a measurable early-warning signal; the threshold is the preset level where it demands escalation or action
+- C. A KRI is the dollar loss; the threshold is the asset value
+- D. They are two names for the same metric
+
+<details><summary>Answer</summary>
+
+**B.** A KRI is an early-warning metric (like unpatched critical systems); crossing the threshold forces action — the smoke detector and the volume at which it screams.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A server fleet is worth $200,000, a breach exposes 25% of value, and you expect one breach every 2 years. What is the ALE?
+
+- A. $50,000/year
+- B. $25,000/year
+- C. $100,000/year
+- D. $12,500/year
+
+<details><summary>Answer</summary>
+
+**B.** SLE = $200,000 × 0.25 = $50,000; ARO = 0.5; ALE = $50,000 × 0.5 = $25,000/year.
+
+</details>
+
+**Q12.** Your ALE for a risk is $50,000/year. Vendor A's control costs $60,000/year and removes it; Vendor B's costs $20,000/year and halves it. What is the correct decision?
+
+- A. Choose Vendor A — it removes the risk entirely
+- B. Choose Vendor B — it saves $25,000 for $20,000, a net +$5,000/year, while A costs more than the whole risk
+- C. Accept the risk — no control is worth it
+- D. Buy both controls
+
+<details><summary>Answer</summary>
+
+**B.** Vendor A costs more than the entire risk (reject); Vendor B nets +$5,000/year, so choose B.
+
+</details>
+
+**Q13.** A firm claims a 15-minute RPO but backs up only nightly, then loses a full day of transactions in a mid-afternoon failure. What is the core lesson?
+
+- A. The RTO was set too low
+- B. The RPO must drive how often you back up, not just sit in a document
+- C. They should have transferred the risk via insurance
+- D. Continuous assessment would have prevented the outage
+
+<details><summary>Answer</summary>
+
+**B.** RPO (max tolerable data loss in time) must actually drive backup frequency; an unenforced RPO is just a wish.
+
+</details>
+
+**Q14.** A proposed control costs $8,000/year and drops EF from 0.25 to 0.10 on a $200,000 asset with ARO 0.5. Should you mitigate, and what is the net benefit?
+
+- A. No — the control costs more than it saves
+- B. Yes — new ALE is $10,000, saving $15,000/year, for a net +$7,000/year
+- C. Yes — but only a net +$2,000/year
+- D. No — you should transfer instead
+
+<details><summary>Answer</summary>
+
+**B.** New SLE = $20,000, new ALE = $10,000; saving $25,000 − $10,000 = $15,000, minus $8,000 cost = +$7,000/year, so mitigate.
+
+</details>
+
+**Q15.** A team decides not to fix a low risk but never documents or signs off the decision. According to the module, what has actually happened?
+
+- A. Valid risk acceptance
+- B. An unmanaged risk waiting to become an incident — acceptance must be written, signed by the owner, and revisited
+- C. A risk transfer
+- D. A risk exemption
+
+<details><summary>Answer</summary>
+
+**B.** Acceptance is a documented, signed decision; "we forgot" or undocumented inaction is just an unmanaged risk, not acceptance.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

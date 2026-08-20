@@ -393,3 +393,224 @@ graph LR
 - Practice only on systems you own or are authorized to test; start with your own machine or an isolated vulnerable VM.
 
 > 📚 **Further reading:** NIST Cybersecurity Framework and NIST SP 800-53 (controls catalogue); MITRE ATT&CK and the ATT&CK Navigator; OWASP Top Ten; ISO/IEC 27001 and the official GDPR/HIPAA/PCI-DSS regulatory texts.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Who created the Cyber Kill Chain, and in what year?
+
+- A. MITRE, 2013
+- B. Lockheed Martin, 2011
+- C. NIST, 2018
+- D. OWASP, 2011
+
+<details><summary>Answer</summary>
+
+**B.** The Cyber Kill Chain was created by Lockheed Martin in 2011.
+
+</details>
+
+**Q2.** Which are the three "states of data" the module lists?
+
+- A. Encrypted, decrypted, hashed
+- B. Public, private, secret
+- C. At rest, in transit, in use
+- D. Local, remote, cloud
+
+<details><summary>Answer</summary>
+
+**C.** Good protection covers data at rest (storage), in transit (across a network), and in use (in memory).
+
+</details>
+
+**Q3.** What does the acronym MITRE ATT&CK stand for?
+
+- A. Adversarial Tactics, Techniques, and Common Knowledge
+- B. Advanced Threat Tracking and Control Kit
+- C. Automated Testing Techniques and Countermeasure Knowledge
+- D. Adversary Tools, Tactics, and Cyber Kill-chain
+
+<details><summary>Answer</summary>
+
+**A.** ATT&CK stands for Adversarial Tactics, Techniques, and Common Knowledge.
+
+</details>
+
+**Q4.** Under GDPR, what is the maximum fine described?
+
+- A. €5M or 1% of global turnover
+- B. €10M or 2% of global turnover
+- C. €20M or 4% of global turnover
+- D. €50M or 10% of global turnover
+
+<details><summary>Answer</summary>
+
+**C.** GDPR fines can reach up to €20M or 4% of global turnover.
+
+</details>
+
+**Q5.** Which control type is designed to "discourage attackers" (e.g., warning banners, visible cameras)?
+
+- A. Preventive
+- B. Detective
+- C. Deterrent
+- D. Compensating
+
+<details><summary>Answer</summary>
+
+**C.** A deterrent control discourages attackers; warning banners and visible cameras are the given examples.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** According to the module, what is the key defensive insight of the Cyber Kill Chain?
+
+- A. Attackers can skip any stage they want
+- B. An attacker must complete every step, so defenders only need to break one link
+- C. The chain only applies to insider threats
+- D. Defenders must block all seven stages simultaneously
+
+<details><summary>Answer</summary>
+
+**B.** Since the attacker must complete every step to succeed, breaking just one link stops the whole chain.
+
+</details>
+
+**Q7.** How do the Cyber Kill Chain and MITRE ATT&CK complement each other?
+
+- A. Kill Chain is the detailed playbook; ATT&CK is the high-level story
+- B. They are identical and interchangeable
+- C. Kill Chain is the journey; ATT&CK is the detailed playbook of moves at each step
+- D. ATT&CK replaced the Kill Chain and made it obsolete
+
+<details><summary>Answer</summary>
+
+**C.** The Kill Chain gives the high-level journey; ATT&CK is the evidence-based, detailed playbook of moves — they are complementary.
+
+</details>
+
+**Q8.** Which pairing of CIA property and its protection is correct?
+
+- A. Integrity → protected by encryption
+- B. Confidentiality → protected by backups and redundancy
+- C. Availability → protected by hashing and digital signatures
+- D. Integrity → protected by hashing and digital signatures
+
+<details><summary>Answer</summary>
+
+**D.** Integrity is protected by hashing (a fingerprint) plus digital signatures; encryption protects Confidentiality and backups protect Availability.
+
+</details>
+
+**Q9.** In the ATT&CK layering, what is the difference between a "technique" and a "sub-technique"?
+
+- A. A technique is the goal; a sub-technique is the group that used it
+- B. A technique is how a tactic is achieved; a sub-technique is a more specific variant of it
+- C. A sub-technique is broader than a technique
+- D. There is no difference
+
+<details><summary>Answer</summary>
+
+**B.** Techniques describe *how* a tactic is achieved (e.g., Phishing T1566); a sub-technique is a more specific variant (e.g., T1566.001 Spearphishing Attachment).
+
+</details>
+
+**Q10.** A "compensating" control is best described as which of the following?
+
+- A. A control that stops incidents before they happen
+- B. An alternative used when the ideal control isn't feasible
+- C. A control that restores systems after damage
+- D. A physical barrier like a fence
+
+<details><summary>Answer</summary>
+
+**B.** A compensating control is an alternative when the ideal control isn't feasible — e.g., extra monitoring when a system can't be patched.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the walked-through phishing attack, an accountant enables macros and code runs (ATT&CK "User Execution T1204"). Which single defender response best breaks the chain at THIS step?
+
+- A. Email filtering
+- B. Disable macros by policy
+- C. Monitor outbound traffic
+- D. DLP tools
+
+<details><summary>Answer</summary>
+
+**B.** At the Exploitation step where macros run, disabling macros by policy is the mapped defender response; email filtering acts earlier at Delivery.
+
+</details>
+
+**Q12.** The Equifax breach exfiltrated data of ~147 million people after attackers exploited an unpatched Apache Struts flaw. Which control category would the missing patch have provided, and which CIA properties failed?
+
+- A. A preventive control; only Availability failed
+- B. A corrective control; Confidentiality and Integrity failed
+- C. A deterrent control; only Confidentiality failed
+- D. A detective control; Availability and Integrity failed
+
+<details><summary>Answer</summary>
+
+**B.** The module labels timely patching a corrective control and frames Equifax as a Confidentiality & Integrity failure.
+
+</details>
+
+**Q13.** An organization can patch a legacy server only during a quarterly window, leaving it exposed in between. Which best-practice principle and control choice fit this situation?
+
+- A. Least privilege via a deterrent control
+- B. Defense in depth via a compensating control such as extra monitoring
+- C. Non-repudiation via encryption
+- D. Availability via a full system rebuild
+
+<details><summary>Answer</summary>
+
+**B.** When the ideal control (patching) isn't immediately feasible, a compensating control like extra monitoring is used, consistent with defense in depth.
+
+</details>
+
+**Q14.** A hospital in the US processing patient records that also stores credit-card payments must satisfy which combination of the listed obligations?
+
+- A. GDPR and ISO 27001 only
+- B. HIPAA (health info) and PCI-DSS (card data)
+- C. India IT Act and GDPR
+- D. PCI-DSS only
+
+<details><summary>Answer</summary>
+
+**B.** HIPAA governs patients' health information in the US, and PCI-DSS is the contractual standard for any business processing credit-card data.
+
+</details>
+
+**Q15.** A defender wants to systematically find which attacker techniques they can currently detect and which are blind spots. Which tool/approach from the module is designed for exactly this?
+
+- A. Nmap version scanning
+- B. sha256sum integrity checks
+- C. The MITRE ATT&CK Navigator to visualize and color-code detection coverage
+- D. tshark packet capture
+
+<details><summary>Answer</summary>
+
+**C.** Blue teams use the ATT&CK Navigator to map techniques on a grid and color-code detection coverage, revealing blind spots.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -340,3 +340,224 @@ flowchart LR
 - Practice offensive techniques only on owned or authorized, isolated lab systems — and always validate that your detections actually fire.
 
 > 📚 **Further reading:** OWASP Top Ten and OWASP Web Security Testing Guide; NIST SP 800-123 (Guide to General Server Security) and SP 800-40 (Patch Management); MITRE ATT&CK technique T1505.003 (Web Shell); and the official Apache, Nginx, and Microsoft IIS hardening documentation.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** According to the notes, which three are named as "the big three" web servers?
+
+- A. Tomcat, Gunicorn, PHP-FPM
+- B. Apache HTTP Server, Nginx, and Microsoft IIS
+- C. MySQL, PostgreSQL, Redis
+- D. Node.js, Django, Flask
+
+<details><summary>Answer</summary>
+
+**B.** The notes name Apache, Nginx, and Microsoft IIS as the big three web servers.
+
+</details>
+
+**Q2.** What does CVE stand for in the notes?
+
+- A. Critical Vulnerability Event
+- B. Common Vulnerabilities and Exposures
+- C. Certified Vendor Exploit
+- D. Connection Verification Error
+
+<details><summary>Answer</summary>
+
+**B.** A CVE is a public identifier for a specific known vulnerability.
+
+</details>
+
+**Q3.** A malicious uploaded script that grants remote command execution on the server is called a:
+
+- A. Reverse proxy
+- B. Web shell
+- C. Honeypot
+- D. Load balancer
+
+<details><summary>Answer</summary>
+
+**B.** A web shell is an uploaded script the server executes, giving the attacker command access as the web-server user.
+
+</details>
+
+**Q4.** Which port does the notes list for HTTPS (HTTP over TLS)?
+
+- A. 80
+- B. 22
+- C. 443
+- D. 53
+
+<details><summary>Answer</summary>
+
+**C.** Port 443 serves HTTPS (encrypted); port 80 is plain HTTP.
+
+</details>
+
+**Q5.** What are the three "biggest enemies" of a web-server operator per the CEH-style summary?
+
+- A. DDoS, phishing, and ransomware
+- B. Misconfiguration, missing patches, and default settings
+- C. SQLi, XSS, and CSRF
+- D. Slowloris, SYN floods, and amplification
+
+<details><summary>Answer</summary>
+
+**B.** The notes state misconfiguration, missing patches, and default settings are the operator's biggest enemies.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does the notes distinguish a *web server* from a *web application*?
+
+- A. They are the same thing
+- B. The web server is the software/host serving pages; the web application is the program logic (e.g. a shopping cart in PHP/Java)
+- C. The web server runs in the browser; the app runs on the network
+- D. The web application is always Nginx
+
+<details><summary>Answer</summary>
+
+**B.** The module focuses on the server/infrastructure, distinct from the application's program logic, though they overlap heavily.
+
+</details>
+
+**Q7.** Why is SSRF categorized as a server-side attack in the notes?
+
+- A. It runs JavaScript in the victim's browser
+- B. It makes the server itself send requests to internal systems
+- C. It floods the connection table
+- D. It uploads a web shell
+
+<details><summary>Answer</summary>
+
+**B.** Server-Side Request Forgery coerces the server to send attacker-chosen requests to internal systems.
+
+</details>
+
+**Q8.** Why does the notes call patch management the "highest-leverage control"?
+
+- A. It stops all phishing
+- B. Most break-ins exploit known problems with known fixes, as the Equifax breach showed
+- C. It removes the need for a firewall
+- D. It encrypts the database
+
+<details><summary>Answer</summary>
+
+**B.** Most web-server compromises exploit known vulnerabilities that had fixes available — patching promptly closes them (Equifax is the canonical reminder).
+
+</details>
+
+**Q9.** In the attack methodology, what is the purpose of the "footprint the server" phase?
+
+- A. To upload a web shell
+- B. To identify server software/version via banners and the `Server` header
+- C. To escalate privileges to root
+- D. To clear logs
+
+<details><summary>Answer</summary>
+
+**B.** Footprinting identifies the server type and version (via banners/`Server` header) using tools like whatweb and nmap.
+
+</details>
+
+**Q10.** Why does the notes recommend shipping web server logs off-box?
+
+- A. To reduce disk usage only
+- B. So attackers who compromise the server can't wipe the logs (defeats log tampering)
+- C. To speed up the web server
+- D. To enable directory traversal
+
+<details><summary>Answer</summary>
+
+**B.** Centralizing/shipping logs off-box protects them from an attacker clearing tracks after compromise.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** During enumeration you discover `config.php.bak` and an exposed `.git` directory. Which vulnerability category does the notes place these under?
+
+- A. Directory traversal
+- B. Information leakage
+- C. Default credentials
+- D. SSRF
+
+<details><summary>Answer</summary>
+
+**B.** Backup files and exposed `.git` directories are examples of information leakage in the notes' vulnerability table.
+
+</details>
+
+**Q12.** You run `nikto -h http://target.lab` in the lab and it generates hundreds of requests. Per the notes, what dual value does this "noisy" behavior have?
+
+- A. It is stealthy and evades detection
+- B. It's fine for a lab and useful for testing your own detection rules (e.g. 404 spikes)
+- C. It only works over HTTPS
+- D. It escalates privileges automatically
+
+<details><summary>Answer</summary>
+
+**B.** Nikto is noisy/easily detected — good in a lab and helpful for validating that your detection rules fire on the scan bursts.
+
+</details>
+
+**Q13.** In the lab, after uploading a benign test web shell, which defensive control does the notes say should flag it as a new/changed file in the web root?
+
+- A. A WAF signature
+- B. File Integrity Monitoring (AIDE or `auditd`)
+- C. SYN cookies
+- D. Rate limiting at the CDN
+
+<details><summary>Answer</summary>
+
+**B.** File Integrity Monitoring (AIDE/`auditd`) detects the uploaded web shell as an unexpected new/changed file.
+
+</details>
+
+**Q14.** The Equifax 2017 breach is used to illustrate which root cause and lesson?
+
+- A. Weak TLS ciphers; enforce TLS 1.2+
+- B. A patch-management failure on a web-facing server (unpatched Apache Struts CVE-2017-5638)
+- C. Default credentials on phpMyAdmin
+- D. Directory traversal via `../`
+
+<details><summary>Answer</summary>
+
+**B.** Equifax exploited an already-patched Apache Struts flaw (CVE-2017-5638) that wasn't applied in time — a patch-management failure.
+
+</details>
+
+**Q15.** Your web app gains a shell running as the low-privileged web-server user. Which two controls in the notes limit the damage of this and the subsequent privilege-escalation attempt?
+
+- A. HSTS and CSP headers
+- B. Running as a low-privileged user (least privilege) plus network segmentation
+- C. Suppressing version banners and disabling directory listing
+- D. Rate limiting and bot blocking
+
+<details><summary>Answer</summary>
+
+**B.** Least privilege (low-priv web-server user) limits what a shell can do, and network segmentation stops a compromised server reaching the whole environment.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

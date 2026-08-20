@@ -373,3 +373,224 @@ flowchart LR
 - **Routing table explained (components, examples, Cisco commands):** https://blog.cloudmylab.com/what-is-a-routing-table
 - **Static vs dynamic routing (TechTarget):** https://www.techtarget.com/searchnetworking/answer/Static-and-dynamic-routing
 - **Hands-on idea:** In **Cisco Packet Tracer**, build two subnets joined by one router. Configure the hosts' default gateways, ping across, then run `tracert` to watch the hop. Add a second router and configure a **static route**, then swap it for **OSPF** and watch the routing table populate automatically. Use **Wireshark** on a capture to confirm the **destination MAC changes but the destination IP stays constant** across a routed hop.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** At which OSI layer does a router operate?
+
+- A. Layer 2 (Data Link)
+- B. Layer 3 (Network)
+- C. Layer 4 (Transport)
+- D. Layer 1 (Physical)
+
+<details><summary>Answer</summary>
+
+**B.** A router is a Layer 3 (Network layer) device that forwards packets between logical networks by destination IP.
+
+</details>
+
+**Q2.** What is the default route written as in a routing table?
+
+- A. 255.255.255.255/32
+- B. 127.0.0.1/8
+- C. 0.0.0.0/0
+- D. 192.168.0.0/16
+
+<details><summary>Answer</summary>
+
+**C.** The default route is 0.0.0.0/0, the least specific route used when nothing else matches.
+
+</details>
+
+**Q3.** What is RIP's maximum usable hop count?
+
+- A. 16
+- B. 15
+- C. 32
+- D. 255
+
+<details><summary>Answer</summary>
+
+**B.** RIP's max usable hop count is 15; 16 means unreachable.
+
+</details>
+
+**Q4.** What does a default gateway do for a host?
+
+- A. Resolves domain names to IPs
+- B. It's the router address a host uses for any destination outside its own subnet
+- C. Assigns IP addresses via DHCP
+- D. Stores the ARP cache
+
+<details><summary>Answer</summary>
+
+**B.** The default gateway is the host's exit door for any off-subnet destination.
+
+</details>
+
+**Q5.** Which routing protocol is used between autonomous systems (the Internet's routing protocol)?
+
+- A. RIP
+- B. OSPF
+- C. BGP
+- D. ICMP
+
+<details><summary>Answer</summary>
+
+**C.** BGP is the exterior (EGP) path-vector protocol that routes between autonomous systems.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** As a packet crosses multiple routers, what stays the same and what changes?
+
+- A. Both IP and MAC change at each hop
+- B. IP addresses stay the same end to end; MAC addresses are rewritten at each hop and TTL is decremented
+- C. IP changes each hop; MAC stays the same
+- D. Neither changes
+
+<details><summary>Answer</summary>
+
+**B.** The Layer 3 IP is the global identity and stays constant (barring NAT); the Layer 2 MAC is rewritten per hop and TTL is decremented.
+
+</details>
+
+**Q7.** A packet to 10.1.1.5 could match both 10.0.0.0/8 and 10.1.1.0/24. Which wins and why?
+
+- A. 10.0.0.0/8, because it's listed first
+- B. 10.1.1.0/24, because of longest prefix match (most specific route wins)
+- C. Whichever has the lower metric
+- D. Neither; the packet is dropped
+
+<details><summary>Answer</summary>
+
+**B.** Longest prefix match selects the most specific route, so /24 beats /8 regardless of metric.
+
+</details>
+
+**Q8.** OSPF and RIP both offer a route to the same network. Which does the router install and why?
+
+- A. RIP, because it uses hop count
+- B. OSPF, because its Administrative Distance (110) is lower/more trusted than RIP's (120)
+- C. Whichever arrives first
+- D. Both, load-balanced
+
+<details><summary>Answer</summary>
+
+**B.** Lower Administrative Distance is more trusted; OSPF (110) beats RIP (120).
+
+</details>
+
+**Q9.** What is the difference between the RIB and the FIB?
+
+- A. They are the same table
+- B. The RIB is the full software routing table where decisions are computed; the FIB is a hardware-optimized copy used to forward at line rate
+- C. The FIB runs routing protocols; the RIB forwards packets
+- D. The RIB is for IPv4, the FIB for IPv6
+
+<details><summary>Answer</summary>
+
+**B.** The control plane builds the RIB (decisions); the data plane uses the FIB (fast forwarding).
+
+</details>
+
+**Q10.** What is the key difference between static and dynamic routing regarding failures?
+
+- A. Static routing reroutes automatically; dynamic does not
+- B. Static routes don't self-heal (a broken path stays broken until fixed by hand); dynamic routing reroutes automatically via convergence
+- C. Both self-heal equally
+- D. Neither adapts to failures
+
+<details><summary>Answer</summary>
+
+**B.** Static routing has no self-healing; dynamic routing converges and reroutes around failures automatically.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A host on a different subnet is the destination. Which MAC and IP does the sending host put in the frame it builds?
+
+- A. Destination MAC = final server, destination IP = router
+- B. Destination MAC = router (gateway), destination IP = the final server
+- C. Both MAC and IP = the router
+- D. Both MAC and IP = the final server
+
+<details><summary>Answer</summary>
+
+**B.** The host ARPs for the gateway, so the frame's destination MAC is the router while the IP header points at the final server.
+
+</details>
+
+**Q12.** Users can reach servers on their own subnet but nothing on the Internet. Where do you look first?
+
+- A. The ARP cache timeout
+- B. The default route / default gateway — likely a missing default route on the router or a wrong gateway on the hosts
+- C. The DNS TTL
+- D. The switch MAC table
+
+<details><summary>Answer</summary>
+
+**B.** Local reachability with no Internet points to a missing default route or wrong host gateway.
+
+</details>
+
+**Q13.** A company's traffic suddenly routes through an unexpected ISP for a few hours. What is a likely cause and mitigation?
+
+- A. ARP poisoning; fix with DAI
+- B. A BGP route hijack or leak — someone advertised the company's prefixes; mitigate with route filtering and RPKI
+- C. DHCP starvation; fix with DHCP snooping
+- D. An OSPF area miscount; fix with a new area
+
+<details><summary>Answer</summary>
+
+**B.** Unexpected external rerouting is a BGP hijack/leak; filtering and RPKI (validating prefix origination) mitigate it.
+
+</details>
+
+**Q14.** Three routes to the same destination come from different sources with different specificity and metrics. What is the correct order of tiebreakers?
+
+- A. Metric first, then AD, then prefix length
+- B. Longest prefix match beats both; among equal specificity, Administrative Distance picks the protocol; metric breaks ties within a protocol
+- C. AD always wins regardless of specificity
+- D. Metric always wins regardless of specificity
+
+<details><summary>Answer</summary>
+
+**B.** Longest prefix match is decided first; then AD selects the trusted protocol; metric only breaks ties within the same protocol.
+
+</details>
+
+**Q15.** In a routed network, why does using unauthenticated dynamic routing protocols create a security risk that static routing avoids?
+
+- A. Static routes advertise more information
+- B. An attacker can inject spoofed RIP/OSPF updates to black-hole or reroute traffic; static routes advertise nothing, so they can't be poisoned this way (but a wrong static route silently drops traffic)
+- C. Dynamic routing encrypts nothing by design and cannot be secured
+- D. Static routing is always faster to converge
+
+<details><summary>Answer</summary>
+
+**B.** Unauthenticated dynamic updates can be spoofed to poison routing; static routes advertise nothing (though a wrong one silently black-holes traffic). Authenticate adjacencies to secure dynamic routing.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.
