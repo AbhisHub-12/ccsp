@@ -328,3 +328,224 @@ graph LR
 - **Study-CCNA** — Encapsulation in OSI and TCP/IP models: https://study-ccna.com/encapsulation/
 - **Wireshark** — official docs (see how real PDUs/headers look on the wire): https://www.wireshark.org/docs/
 - **Hands-on idea:** Open **Wireshark**, capture a single HTTP request, and expand the layers in one packet — you'll literally see the Frame → Packet → Segment → Data headers stacked, one per OSI layer.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How many layers does the OSI model have, and which organization created it?
+
+- A. 4 layers, created by the IETF
+- B. 7 layers, created by the ISO
+- C. 5 layers, created by the IEEE
+- D. 7 layers, created by the ITU
+
+<details><summary>Answer</summary>
+
+**B.** The OSI model has 7 layers and was created by the ISO (International Organization for Standardization).
+
+</details>
+
+**Q2.** What is the PDU (unit of data) at the Transport layer?
+
+- A. Packet
+- B. Frame
+- C. Segment
+- D. Bits
+
+<details><summary>Answer</summary>
+
+**C.** The Transport layer's PDU is the Segment (for TCP); the Network layer uses Packet and the Data Link layer uses Frame.
+
+</details>
+
+**Q3.** Which OSI layer handles logical addressing (IP) and routing?
+
+- A. Layer 2 Data Link
+- B. Layer 4 Transport
+- C. Layer 3 Network
+- D. Layer 7 Application
+
+<details><summary>Answer</summary>
+
+**C.** Layer 3 (Network) handles logical IP addressing and routing; it is the home of routers.
+
+</details>
+
+**Q4.** Which mnemonic maps to the OSI layers from Layer 7 down to Layer 1?
+
+- A. Please Do Not Throw Sausage Pizza Away
+- B. All People Seem To Need Data Processing
+- C. Some People Fear Birthdays
+- D. Do Segments Pass Frames Backward
+
+<details><summary>Answer</summary>
+
+**B.** "All People Seem To Need Data Processing" runs 7→1; "Please Do Not Throw Sausage Pizza Away" runs 1→7.
+
+</details>
+
+**Q5.** In the TCP/IP model, the Application layer combines which three OSI layers?
+
+- A. Transport, Network, Data Link
+- B. Application, Presentation, Session
+- C. Session, Transport, Network
+- D. Presentation, Session, Transport
+
+<details><summary>Answer</summary>
+
+**B.** The TCP/IP Application layer combines the OSI Application, Presentation, and Session layers.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the name of the data unit change as it descends the stack (Data → Segment → Packet → Frame → bits)?
+
+- A. Because the payload is re-encrypted at each layer
+- B. Because each layer adds its own header (and L2 a trailer) of control information
+- C. Because routers rewrite the data at every hop
+- D. Because the application chooses a new name per protocol
+
+<details><summary>Answer</summary>
+
+**B.** Each layer adds its own header (Layer 2 also adds a trailer), so the wrapped unit gets a new PDU name — the original payload itself is untouched.
+
+</details>
+
+**Q7.** A "peer layer talks to peer layer" relationship means:
+
+- A. The bits skip directly from Layer 4 on one host to Layer 4 on the other
+- B. Each layer logically communicates with the same layer on the other machine, though bits still travel down to L1 and back up
+- C. Only Layer 1 communicates between machines
+- D. Layers cannot communicate across machines at all
+
+<details><summary>Answer</summary>
+
+**B.** Layers communicate logically with their peer on the other host, but the actual bits go all the way down to Layer 1, across the wire, and back up.
+
+</details>
+
+**Q8.** Why can a Layer 4 firewall not stop a SQL injection attack?
+
+- A. Layer 4 firewalls only run on switches
+- B. SQL injection happens at Layer 1
+- C. A Layer 4 firewall filters by IP/port only and cannot see application content
+- D. Layer 4 firewalls only inspect MAC addresses
+
+<details><summary>Answer</summary>
+
+**C.** A Layer 4 firewall filters by IP/port and cannot read application content; stopping Layer 7 attacks like SQL injection needs a Layer 7 (application-aware) firewall or WAF.
+
+</details>
+
+**Q9.** What is the key practical difference between the OSI and TCP/IP models?
+
+- A. OSI runs the real Internet; TCP/IP is only theoretical
+- B. TCP/IP has more layers than OSI
+- C. OSI is the teaching/reference model; TCP/IP is what the real Internet is built on
+- D. They use entirely different protocols with no overlap
+
+<details><summary>Answer</summary>
+
+**C.** OSI is the 7-layer teaching and troubleshooting reference; TCP/IP is the 4-layer model the actual Internet runs on.
+
+</details>
+
+**Q10.** During decapsulation on the receiver, what does each layer do?
+
+- A. Adds its own header before passing the data down
+- B. Reads and removes only its own header, then passes the rest up
+- C. Reassembles the entire message at Layer 1
+- D. Encrypts the payload at each step
+
+<details><summary>Answer</summary>
+
+**B.** Going up the stack, each layer reads and strips only its own header (L2 checks FCS), then passes the remainder up — the mirror of encapsulation.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A user can successfully ping a server by IP but the website won't load in the browser. Which layers are most likely fine, and which is suspect?
+
+- A. Layers 1–3 are fine; suspect Layer 4 (port blocked) or Layer 7 (web app misconfigured)
+- B. Layer 7 is fine; suspect Layer 1
+- C. All layers are broken
+- D. Only Layer 2 is fine; suspect Layer 3
+
+<details><summary>Answer</summary>
+
+**A.** A successful ping proves Layers 1–3 work, so the fault is higher up — a blocked port (L4) or a misconfigured web service (L7).
+
+</details>
+
+**Q12.** In Wireshark you expand a single captured HTTP packet and see, from outer to inner, an Ethernet header, then an IP header, then a TCP header, then the HTTP data. What networking concept are you directly observing?
+
+- A. Routing convergence
+- B. Encapsulation (nested headers, one per layer)
+- C. Flow control
+- D. NAT translation
+
+<details><summary>Answer</summary>
+
+**B.** The stacked Ethernet → IP → TCP → HTTP headers in one packet are exactly the result of encapsulation — Frame wrapping Packet wrapping Segment wrapping Data.
+
+</details>
+
+**Q13.** An engineer says "that's a Layer 2 attack" about ARP spoofing. Which defense set is appropriate, and why is it different from a Layer 7 defense?
+
+- A. Use a WAF, because ARP spoofing manipulates HTTP
+- B. Use port security and DHCP snooping, because the attack targets the Data Link layer, not application content
+- C. Use ACLs and anti-spoofing IP filters, because it is a Network-layer attack
+- D. Use rate limiting and stateful firewalls, because it is a Transport-layer attack
+
+<details><summary>Answer</summary>
+
+**B.** ARP spoofing is a Layer 2 (Data Link) attack, defended with port security and DHCP snooping; Layer 7 tools like a WAF operate on application content and would not address it.
+
+</details>
+
+**Q14.** You must decide where TLS encryption conceptually sits and why the layered model calls encryption "messy." Which statement best captures the note in the material?
+
+- A. Encryption sits cleanly at Layer 3 only
+- B. Encryption/compression conceptually sit at the Presentation layer, but some functions like encryption don't map cleanly into one layer
+- C. Encryption is always a Layer 1 physical function
+- D. Encryption only exists in the TCP/IP model, not OSI
+
+<details><summary>Answer</summary>
+
+**B.** Encryption and compression conceptually live at the Presentation layer, but the notes point out some functions like encryption don't sit cleanly in a single layer.
+
+</details>
+
+**Q15.** A packet capture shows a unit with an IP header but no Ethernet header yet. At which layer are you looking, and what is that unit correctly called?
+
+- A. Layer 2, and it is a Frame
+- B. Layer 1, and it is bits
+- C. Layer 3, and it is a Packet
+- D. Layer 4, and it is a Segment
+
+<details><summary>Answer</summary>
+
+**C.** An IP header (source/destination IP) with no Ethernet header yet is the Layer 3 unit, correctly called a Packet; adding the Ethernet header/FCS at Layer 2 turns it into a Frame.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

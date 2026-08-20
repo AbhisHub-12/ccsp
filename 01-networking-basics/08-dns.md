@@ -366,3 +366,224 @@ graph LR
 ---
 
 > 📝 **Note:** Definitions are preserved from the source study material; diagrams, tables, record details, and security content are added in the repo's house style.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does DNS translate?
+
+- A. MAC addresses into IP addresses
+- B. Human-readable domain names into IP addresses
+- C. Port numbers into service names
+- D. IP addresses into MAC addresses
+
+<details><summary>Answer</summary>
+
+**B.** DNS translates domain names like hotmail.com into numerical IP addresses computers use.
+
+</details>
+
+**Q2.** What port and transport does DNS normally use?
+
+- A. TCP/80
+- B. UDP/53 normally (TCP/53 for large responses and zone transfers)
+- C. UDP/443
+- D. TCP/25
+
+<details><summary>Answer</summary>
+
+**B.** DNS uses UDP/53 for regular queries and falls back to TCP/53 for large responses and zone transfers.
+
+</details>
+
+**Q3.** Which record type maps a name to an IPv6 address?
+
+- A. A
+- B. AAAA
+- C. CNAME
+- D. MX
+
+<details><summary>Answer</summary>
+
+**B.** AAAA ("quad-A") maps a name to an IPv6 address; A maps to IPv4.
+
+</details>
+
+**Q4.** What does an MX record specify?
+
+- A. The IPv4 address of a website
+- B. Where email for the domain should be delivered (the mail server, with a priority)
+- C. An alias to another name
+- D. A reverse lookup
+
+<details><summary>Answer</summary>
+
+**B.** MX records point a domain to its mail server(s), with a priority value.
+
+</details>
+
+**Q5.** What is a PTR record used for?
+
+- A. Forward lookup (name → IP)
+- B. Reverse lookup (IP → name)
+- C. Storing SPF text
+- D. Delegating a zone
+
+<details><summary>Answer</summary>
+
+**B.** PTR records do reverse lookups (IP → name) and live in the in-addr.arpa / ip6.arpa zones.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** In DNS resolution, which exchange is recursive versus iterative?
+
+- A. Client → resolver is iterative; resolver → root/TLD is recursive
+- B. Client → resolver is recursive; resolver → root/TLD/authoritative is iterative
+- C. Both are recursive
+- D. Both are iterative
+
+<details><summary>Answer</summary>
+
+**B.** The client sends one recursive query to the resolver, which then uses iterative queries (getting referrals) up the hierarchy.
+
+</details>
+
+**Q7.** What is the role of a recursive resolver versus an authoritative server?
+
+- A. The recursive resolver owns the records; the authoritative server just caches
+- B. The recursive resolver looks up and caches answers; the authoritative server holds the real records for its zone
+- C. Both own the data equally
+- D. The authoritative server does the walking for clients
+
+<details><summary>Answer</summary>
+
+**B.** The recursive resolver walks the hierarchy and caches; the authoritative server is the source of truth for its zone.
+
+</details>
+
+**Q8.** What does TTL control, and what is the tradeoff of a high TTL?
+
+- A. TTL sets the packet size; high TTL means bigger packets
+- B. TTL is how long a record may be cached; high TTL means fewer lookups but slower propagation of changes
+- C. TTL controls encryption strength
+- D. TTL sets the port number
+
+<details><summary>Answer</summary>
+
+**B.** TTL is the cache lifetime; a high TTL reduces query load but delays propagation of record changes.
+
+</details>
+
+**Q9.** Why can't a CNAME record be placed at a domain's apex (e.g. example.com itself)?
+
+- A. CNAMEs are IPv6 only
+- B. A CNAME can't coexist with other records at the same name and isn't allowed at the apex in standard DNS; use A/AAAA there
+- C. Apex records must be MX
+- D. CNAMEs require TCP
+
+<details><summary>Answer</summary>
+
+**B.** A CNAME can't share a name with other records or sit at the apex; the apex needs an A/AAAA record.
+
+</details>
+
+**Q10.** What is the key difference between DNSSEC and DoH/DoT?
+
+- A. DNSSEC encrypts; DoH/DoT sign records
+- B. DNSSEC provides authenticity/integrity (signs records, does not encrypt); DoH/DoT encrypt the query for privacy
+- C. They do the same thing
+- D. DNSSEC is for IPv6 only
+
+<details><summary>Answer</summary>
+
+**B.** DNSSEC signs records for authenticity/integrity without encrypting; DoH/DoT encrypt the query between client and resolver.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Users reach a fake login page even though the URL in the address bar looks correct. DNS-wise, what happened and how do you prevent it?
+
+- A. ARP poisoning; fix with DAI
+- B. DNS cache poisoning / spoofing — a forged IP was cached; mitigate with DNSSEC, source-port/transaction-ID randomization, trusted/filtering resolvers, and DoH/DoT against on-path tampering
+- C. A CNAME loop; remove the alias
+- D. TTL expiry; raise the TTL
+
+<details><summary>Answer</summary>
+
+**B.** A correct-looking URL resolving to a malicious IP is cache poisoning; DNSSEC (authenticity) plus randomization and encryption defend against it.
+
+</details>
+
+**Q12.** You lowered a record's TTL, updated the A record, yet some users still hit the old server. Why?
+
+- A. The A record change failed
+- B. Resolvers and stubs still hold the old cached answer until the previous TTL expires; propagation isn't instant
+- C. DNSSEC blocked the change
+- D. The apex needs a CNAME
+
+<details><summary>Answer</summary>
+
+**B.** Caches honor the previously cached answer until its old TTL expires, so DNS is eventually consistent, not instant.
+
+</details>
+
+**Q13.** For a fully cold lookup of www.example.com with empty caches, what is the correct order of iterative referrals the resolver follows?
+
+- A. Authoritative → TLD → root
+- B. Root (refers to .com TLD) → .com TLD (refers to example.com authoritative) → authoritative (returns the A record)
+- C. TLD → root → authoritative
+- D. Stub → root → stub
+
+<details><summary>Answer</summary>
+
+**B.** The resolver asks the root (gets a .com referral), then the .com TLD (gets the authoritative referral), then the authoritative server for the real record.
+
+</details>
+
+**Q14.** A security team notices unusually large volumes of oddly-encoded subdomain queries leaving the network toward one external domain. Which DNS abuse should they suspect?
+
+- A. Zone transfer
+- B. DNS tunneling — smuggling data inside DNS queries to bypass firewalls or exfiltrate data
+- C. Reverse lookup flood
+- D. TTL poisoning
+
+<details><summary>Answer</summary>
+
+**B.** Data smuggled inside DNS queries (often odd-looking subdomains) is DNS tunneling, used to bypass firewalls or exfiltrate data.
+
+</details>
+
+**Q15.** A resolver receives a DNSSEC-signed answer that is too large for a UDP packet. What happens, and does DNSSEC keep the data private?
+
+- A. The query fails; DNSSEC encrypts it
+- B. The server sets the truncated flag and the resolver retries over TCP/53; DNSSEC provides integrity/authenticity but does not encrypt (DNS stays public)
+- C. It is dropped silently; DNSSEC hides the data
+- D. It falls back to UDP/443; DNSSEC encrypts it
+
+<details><summary>Answer</summary>
+
+**B.** Oversized responses trigger a truncated flag and a TCP/53 retry; DNSSEC signs for authenticity/integrity but does not encrypt.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

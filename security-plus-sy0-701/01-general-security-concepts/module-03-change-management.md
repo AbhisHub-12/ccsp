@@ -326,3 +326,224 @@ The commit message links the change to its approval ticket (traceability), `git 
 **Further reading:** CompTIA Security+ SY0-701 Objective 1.3; NIST SP 800-128 (Security-Focused Configuration Management); NIST SP 800-53 control family CM (Configuration Management); ITIL Change Enablement practice.
 
 > 📝 **Exam tip:** For 1.3, memorize the process pieces (approval, ownership, stakeholders, impact analysis, test results, backout plan, maintenance window, SOP) *and* the technical implications (allow/deny list, restricted activities, downtime, service/application restart, legacy apps, dependencies) — the exam tests both lists.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does the acronym RFC stand for in change management?
+
+- A. Request for Comment
+- B. Request for Change
+- C. Rollback and Fallback Control
+- D. Review for Compliance
+
+<details><summary>Answer</summary>
+
+**B.** An RFC (Request for Change) is the formal request that kicks off the change-management process.
+
+</details>
+
+**Q2.** What is a CAB?
+
+- A. Change Approval Backout
+- B. Configuration Audit Baseline
+- C. Change Advisory Board
+- D. Control Assessment Body
+
+<details><summary>Answer</summary>
+
+**C.** A Change Advisory Board (CAB) is a group that meets to weigh risk and approve or reject each change request.
+
+</details>
+
+**Q3.** Which term refers to the pre-written procedure for undoing a change if it fails?
+
+- A. Impact analysis
+- B. Backout (rollback) plan
+- C. Maintenance window
+- D. SOP
+
+<details><summary>Answer</summary>
+
+**B.** A backout plan (also called a rollback plan) is the pre-written recipe for undoing a failed change.
+
+</details>
+
+**Q4.** What is a maintenance window?
+
+- A. A period when a system is unavailable due to a failed change
+- B. A scheduled, agreed-on block of time when changes are allowed
+- C. The time it takes to write an SOP
+- D. The gap between check and use in a race condition
+
+<details><summary>Answer</summary>
+
+**B.** A maintenance window is a scheduled, agreed time block (often quiet hours) for performing changes.
+
+</details>
+
+**Q5.** An allow list uses which default stance?
+
+- A. Default-allow
+- B. Default-deny
+- C. Default-audit
+- D. Default-restart
+
+<details><summary>Answer</summary>
+
+**B.** An allow list permits only explicitly approved items and blocks everything else — a default-deny stance.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the module say a config edit without the right restart is a "classic beginner mistake"?
+
+- A. The restart erases the config
+- B. Without the restart the running system keeps using the old setting, so the change silently does nothing
+- C. Restarts always cause unplanned downtime
+- D. The restart invalidates the backout plan
+
+<details><summary>Answer</summary>
+
+**B.** Many changes only take effect after a service or application restart; skip it and the change silently doesn't apply.
+
+</details>
+
+**Q7.** What is the core difference between managerial "ownership" and "stakeholders"?
+
+- A. Owner is accountable end to end; stakeholders are everyone affected by or interested in the change
+- B. Owner is external; stakeholders are internal
+- C. Owner does the technical work; stakeholders approve it
+- D. There is no difference
+
+<details><summary>Answer</summary>
+
+**A.** The owner is the single person/team accountable start to finish; stakeholders are the broader set affected by or interested in the change.
+
+</details>
+
+**Q8.** Why are legacy applications described as making change management harder?
+
+- A. They always require a CAB
+- B. They can break unpredictably, resist testing, and may have no vendor help for rollback
+- C. They cannot be documented
+- D. They use only allow lists
+
+<details><summary>Answer</summary>
+
+**B.** Old, poorly supported systems break in unpredictable ways and often lack vendor support, so they need extra caution and stronger backout plans.
+
+</details>
+
+**Q9.** How does version control serve two security purposes at once?
+
+- A. It encrypts files and hashes them
+- B. It is both a built-in backout mechanism and an audit trail of who changed what
+- C. It replaces the CAB and the SOP
+- D. It prevents all configuration drift automatically
+
+<details><summary>Answer</summary>
+
+**B.** Version control (e.g. Git) gives you rollback (backout) and a tamper-evident history (audit trail) simultaneously.
+
+</details>
+
+**Q10.** What is configuration drift?
+
+- A. When a change is approved but never implemented
+- B. When reality no longer matches the documented/intended state
+- C. When a maintenance window runs over its scheduled time
+- D. When a deny list becomes too long
+
+<details><summary>Answer</summary>
+
+**B.** Configuration drift is divergence between a system's actual state and its documented/intended state, usually from undocumented changes.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** An admin edits a web server's TLS setting to disable a weak protocol but forgets one step, and weeks later an auditor finds the server still using the insecure setting. Which step was skipped?
+
+- A. Impact analysis
+- B. Approval
+- C. Service restart / validation
+- D. Backout plan
+
+<details><summary>Answer</summary>
+
+**C.** The config looked correct but the running server kept the old setting because the service restart (and validation) never happened.
+
+</details>
+
+**Q12.** In the Section 3 flowchart, production validation fails after a change is implemented. Where does the process go next?
+
+- A. Straight to "Change Closed"
+- B. Back to the RFC to restart from scratch
+- C. Execute the backout plan, then return to review
+- D. Directly to documentation
+
+<details><summary>Answer</summary>
+
+**C.** A failed validation triggers the backout plan to restore a known-good state, then the change loops back to review/investigation.
+
+</details>
+
+**Q13.** The CrowdStrike outage (July 2024) is cited as a lesson in what specifically?
+
+- A. Leaving default credentials on servers
+- B. Staged rollout, testing, and a fast backout plan
+- C. Skipping the maintenance window
+- D. Failing to change an allow list to a deny list
+
+<details><summary>Answer</summary>
+
+**B.** A broken update pushed to millions at once shows why changes need phased/staged rollout, testing, and a fast backout — a phased deployment would have caught it on a small group.
+
+</details>
+
+**Q14.** While applying an approved firewall change, an admin also makes an extra "while I'm in here" tweak to an unrelated system. Which pitfall is this, and why does it matter?
+
+- A. Configuration drift; it deletes the audit trail
+- B. Scope creep / violating restricted activities; it invalidates the impact analysis and backout plan
+- C. Missing a maintenance window; it causes downtime
+- D. Skipping approval; it bypasses the CAB
+
+<details><summary>Answer</summary>
+
+**B.** Undocumented extra changes break the scope (restricted activities), which invalidates the impact analysis and backout plan for the approved change.
+
+</details>
+
+**Q15.** You must patch a production database whose dependent billing app will be unreachable during a required service restart, and a legacy reporting tool might not reconnect. Which combination best reflects sound change management here?
+
+- A. Skip impact analysis but keep a backout plan
+- B. Snapshot before patching, schedule a low-usage maintenance window, and validate the billing app reconnects afterward
+- C. Apply the patch immediately at 3 PM to save time, documenting later
+- D. Use a deny list to block the legacy tool permanently
+
+<details><summary>Answer</summary>
+
+**B.** The worked solution maps the dependency and restart to a snapshot-based backout, a low-usage window, and post-change validation of the dependent app.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

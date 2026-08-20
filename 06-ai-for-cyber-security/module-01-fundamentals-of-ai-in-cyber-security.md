@@ -463,3 +463,224 @@ print(classification_report(y_test, preds, target_names=["normal", "attack"]))
 - ✅ Always work on authorized systems and public datasets; never on data you aren't permitted to use.
 
 **Further reading:** NIST AI Risk Management Framework (AI RMF 1.0); MITRE ATLAS (adversarial threat landscape for AI systems); OWASP Machine Learning Security Top 10; the scikit-learn, TensorFlow, and PyTorch official documentation.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** According to the notes, how do AI, ML, and Deep Learning relate?
+
+- A. They are three synonyms for the same thing
+- B. They nest like Russian dolls: DL ⊂ ML ⊂ AI
+- C. AI is a subset of ML
+- D. Deep learning contains all of machine learning
+
+<details><summary>Answer</summary>
+
+**B.** They nest: all deep learning is ML, all ML is AI, but not all AI is ML (e.g., rule-based expert systems).
+
+</details>
+
+**Q2.** In the notes, what is a **feature**?
+
+- A. The correct output you want to predict
+- B. A single measurable input property (e.g., bytes sent, dest port)
+- C. The trained mathematical object
+- D. A setting chosen before training
+
+<details><summary>Answer</summary>
+
+**B.** A feature is a single measurable input property. The correct output is a label; the trained object is the model.
+
+</details>
+
+**Q3.** Which learning type trains on data where every example already has the correct label?
+
+- A. Unsupervised learning
+- B. Reinforcement learning
+- C. Supervised learning
+- D. Dimensionality reduction
+
+<details><summary>Answer</summary>
+
+**C.** Supervised learning uses labeled examples to learn the mapping from features to labels.
+
+</details>
+
+**Q4.** What does the notes say happens during **overfitting**?
+
+- A. The model is too simple to capture the pattern
+- B. The model memorizes training data plus its noise and fails on new data
+- C. The model generalizes perfectly to unseen data
+- D. The model has too few parameters
+
+<details><summary>Answer</summary>
+
+**B.** Overfitting means memorizing the training data and its noise, then failing on new data. Being too simple is underfitting.
+
+</details>
+
+**Q5.** Which classical algorithm is described as "many trees voting together" and popular for intrusion detection?
+
+- A. Logistic Regression
+- B. Support Vector Machine
+- C. Random Forest
+- D. K-Means
+
+<details><summary>Answer</summary>
+
+**C.** Random Forest is many decision trees voting together — robust and popular for intrusion detection.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the module say **accuracy lies** in security settings?
+
+- A. Accuracy is impossible to compute
+- B. Attacks are rare, so a model that always says "benign" can be 99.9% accurate yet useless
+- C. Accuracy only works for regression
+- D. Precision and recall are always identical to accuracy
+
+<details><summary>Answer</summary>
+
+**B.** With rare attacks (e.g., 1 in 1000), always predicting "benign" scores 99.9% accuracy but catches nothing — hence use precision, recall, and F1.
+
+</details>
+
+**Q7.** What is the practical difference between precision and recall as described?
+
+- A. Precision measures missed breaches; recall measures false alarms
+- B. Precision = of everything flagged how many were real; recall = of all real attacks how many were caught
+- C. They are two names for F1
+- D. Precision applies only to unsupervised models
+
+<details><summary>Answer</summary>
+
+**B.** Low precision causes alert fatigue; low recall means missed breaches. F1 balances the two.
+
+</details>
+
+**Q8.** Why is unsupervised learning called critical for security in the notes?
+
+- A. It always outperforms supervised models on labeled data
+- B. Brand-new attacks have no labels yet, so you can only say "this looks different from normal"
+- C. It requires no data at all
+- D. It eliminates the need for feature engineering
+
+<details><summary>Answer</summary>
+
+**B.** New attacks lack labels, so unsupervised methods (clustering, anomaly detection) flag deviations from normal.
+
+</details>
+
+**Q9.** In the neural-network description, what role does an **activation function** like ReLU or sigmoid play?
+
+- A. It splits data into train/test sets
+- B. It is a nonlinear function that lets the network learn curves, not just straight lines
+- C. It stores the training labels
+- D. It measures model accuracy
+
+<details><summary>Answer</summary>
+
+**B.** The activation function is nonlinear, enabling the network to learn curves rather than only linear boundaries.
+
+</details>
+
+**Q10.** According to the "key idea," when do classic models like Random Forest often win over deep learning?
+
+- A. On huge datasets of raw bytes and text
+- B. On small tabular datasets, where they are also easier to explain
+- C. When analyzing natural-language phishing
+- D. When converting binaries into images
+
+<details><summary>Answer</summary>
+
+**B.** For small tabular data, classic models often win and are easier to explain; DL shines with huge data and complex raw patterns.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Your intrusion detector scored 99% on NSL-KDD but performs poorly on live traffic months later. Which two concepts best explain this?
+
+- A. Underfitting and high precision
+- B. Overfitting/dataset drift and the need for retraining
+- C. Regression instead of classification
+- D. Too much dimensionality reduction
+
+<details><summary>Answer</summary>
+
+**B.** High benchmark scores that fail on modern traffic illustrate overfitting/dataset drift; the notes stress a retraining loop to combat model drift.
+
+</details>
+
+**Q12.** An attacker slips carefully mislabeled malicious samples into your training pipeline so the model learns wrong. Which attack is this, and what defense does the module list?
+
+- A. Adversarial example — input sanitization
+- B. Model extraction — rate-limit queries
+- C. Data poisoning — data-provenance controls and anomaly checks on the training set
+- D. Model drift — retraining
+
+<details><summary>Answer</summary>
+
+**C.** Injecting malicious samples into training data is data poisoning; defenses include data-provenance controls, anomaly checks on the training set, and pipeline access control.
+
+</details>
+
+**Q13.** In the lab, why are the categorical encoders fit on the combined train+test values rather than train alone?
+
+- A. To make the model overfit
+- B. So the same word (e.g., `tcp`/`http`) maps to the same number everywhere
+- C. To increase the number of features
+- D. To avoid scaling the numeric columns
+
+<details><summary>Answer</summary>
+
+**B.** Fitting on combined values ensures train and test share the same encoding, so the same word maps to the same number in both.
+
+</details>
+
+**Q14.** Your dataset has attacks in only 0.5% of rows. Which pair of preprocessing choices from the pipeline directly addresses this imbalance and honest evaluation?
+
+- A. One-hot encoding and min-max scaling
+- B. SMOTE/class weights for imbalance, plus stratified splitting so rare attacks appear in each set
+- C. Dimensionality reduction and label encoding
+- D. Increasing tree depth and epochs
+
+<details><summary>Answer</summary>
+
+**B.** Handling imbalance uses oversampling (SMOTE), undersampling, or class weights; stratified splitting keeps rare attacks present in each split.
+
+</details>
+
+**Q15.** You must classify malware by turning each binary into an "image." Which architecture does the module map to that task, and why?
+
+- A. RNN/LSTM, because it handles sequences
+- B. Transformer, because it handles long-range context
+- C. CNN, because it captures spatial patterns
+- D. Logistic Regression, because it is explainable
+
+<details><summary>Answer</summary>
+
+**C.** CNNs capture spatial patterns, which is why the module lists them for classifying malware by turning a binary into an image.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -397,3 +397,224 @@ Here's the vocabulary from this module in one place.
 **Further reading:** CompTIA Security+ SY0-701 Objective 4.9; NIST SP 800-92 (*Guide to Computer Security Log Management*); NIST SP 800-61 (*Computer Security Incident Handling Guide*); MITRE ATT&CK (Defense Evasion → *Indicator Removal: Clear Windows Event Logs*).
 
 > 📝 **Exam tip:** On 4.9 questions, don't overthink the tool — first name the *question being asked* ("how did they get in?", "what left the network?"), then pick the one source that answers it. The mapping table in Section 2 is your answer key.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is a "data source" as defined in this module?
+
+- A. Only firewall and IDS logs
+- B. Any place a system records information usable later as investigative evidence
+- C. A database of CVE identifiers
+- D. The SIEM's dashboard only
+
+<details><summary>Answer</summary>
+
+**B.** A data source is any place — logs, scans, dashboards, captures — that stores information usable as evidence.
+
+</details>
+
+**Q2.** Which investigative question do OS-specific security logs answer?
+
+- A. What data actually left the network
+- B. Who logged in (or tried to), from where and when, and did privileges change
+- C. What weakness let the attacker in
+- D. What URLs users visited
+
+<details><summary>Answer</summary>
+
+**B.** OS security logs (Windows Security log / Linux auth.log) record authentication and authorization events.
+
+</details>
+
+**Q3.** What does Windows Event ID 4625 indicate?
+
+- A. A successful logon
+- B. A failed logon
+- C. A privilege escalation
+- D. A service start
+
+<details><summary>Answer</summary>
+
+**B.** `4625` = failed logon; `4624` = successful logon.
+
+</details>
+
+**Q4.** What does a packet capture (PCAP) record?
+
+- A. A summary of who talked to whom without contents
+- B. A byte-for-byte recording of network traffic, including payloads (unless encrypted)
+- C. Only DNS lookups
+- D. Known-bad signature alerts
+
+<details><summary>Answer</summary>
+
+**B.** A PCAP is a full byte-level recording that can show the actual data crossing the wire.
+
+</details>
+
+**Q5.** What are the two groups the exam splits data sources into?
+
+- A. Internal and external
+- B. Log data and other data sources (scans, reports, dashboards, captures)
+- C. Hot and cold storage
+- D. Volatile and non-volatile
+
+<details><summary>Answer</summary>
+
+**B.** The two families are log data and "other" sources (vuln scans, automated reports, dashboards, packet captures).
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is the key difference between flow data (NetFlow) and a packet capture?
+
+- A. Flow shows contents; PCAP shows only summaries
+- B. Flow tells you *that* A talked to B (a summary); a PCAP can tell you *what* they said (full content)
+- C. They are identical
+- D. Flow is encrypted; PCAP never is
+
+<details><summary>Answer</summary>
+
+**B.** Flow is a connection summary (who/how much/how long); a PCAP holds the actual payloads — a classic exam trap.
+
+</details>
+
+**Q7.** During an incident, what does a vulnerability scan best answer?
+
+- A. What data left the network
+- B. Who logged in
+- C. Whether the exploited weakness was present — i.e., how the attacker got in
+- D. What's abnormal right now at a glance
+
+<details><summary>Answer</summary>
+
+**C.** A scan (especially a pre-incident one) can name the unpatched flaw or weak setting the attacker used.
+
+</details>
+
+**Q8.** Why does the module say dashboards are for triage, not forensics?
+
+- A. Dashboards are always out of date
+- B. Dashboards summarize and hide detail — they point you where to look, then you drop into the raw logs
+- C. Dashboards can't be driven by a SIEM
+- D. Dashboards only work on Windows
+
+<details><summary>Answer</summary>
+
+**B.** Dashboards give a quick "what's abnormal now" view; deep digging happens in the underlying logs.
+
+</details>
+
+**Q9.** Why does the module call DNS logs high-value and low-noise?
+
+- A. They record full packet payloads
+- B. They reveal domain lookups (like C2 beaconing) even when traffic blends in as normal web browsing on port 443
+- C. They only log successful connections
+- D. They replace the need for a firewall
+
+<details><summary>Answer</summary>
+
+**B.** DNS logging catches beacons to weird domains that a firewall may pass because they "look like" normal HTTPS.
+
+</details>
+
+**Q10.** What does email metadata (headers) let an investigator do?
+
+- A. Read the encrypted body
+- B. Trace a phishing email's true source via the Received chain, Return-Path, and originating IP without trusting the display name
+- C. Block the sender's domain automatically
+- D. Recover deleted attachments
+
+<details><summary>Answer</summary>
+
+**B.** Headers are the "postmark and return address" — they reveal true origin even when the content is crafted to fool a human.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A finance workstation looks normal, but its network logs show a lookup to a random domain every 60 seconds, and no firewall block fired because it used port 443. Which source caught it and why?
+
+- A. Endpoint EDR log, because it watches processes
+- B. DNS logs, because the beaconing showed as repeated lookups even though the traffic looked like normal web browsing
+- C. The dashboard, because it flags all anomalies
+- D. Packet capture, because it decrypts HTTPS
+
+<details><summary>Answer</summary>
+
+**B.** DNS logs revealed the periodic random-domain lookups (C2 beaconing) that the port-443 traffic hid from the firewall.
+
+</details>
+
+**Q12.** You need to prove exactly what data an attacker exfiltrated. Which single source is definitive, and what's its main limitation?
+
+- A. NetFlow; it's small but shows only summaries
+- B. Firewall logs; they show allow/deny only
+- C. Packet capture (PCAP); it shows actual payloads but is huge, so usually only kept for short windows or targeted taps
+- D. OS security log; it shows logins only
+
+<details><summary>Answer</summary>
+
+**C.** Only a PCAP shows the actual content that left; its trade-off is size, so captures are limited to short windows/targeted taps.
+
+</details>
+
+**Q13.** In the hands-on lab, your three sources disagree on the timing of the beacon. What does the module say is wrong and why does it matter?
+
+- A. The PCAP was corrupted; re-capture
+- B. The VM clocks are out of sync — without NTP time synchronization across sources, the correlated timeline is fiction
+- C. The vulnerability scan missed the flaw
+- D. The dashboard cached old data
+
+<details><summary>Answer</summary>
+
+**B.** Unsynchronized clocks break correlation; NTP keeps timestamps aligned so a shared timeline is trustworthy.
+
+</details>
+
+**Q14.** An attacker cleared the Windows Security log on a compromised host after breaking in. What best practice would have preserved the evidence anyway?
+
+- A. Longer local retention on the host
+- B. Centralizing logs into a SIEM (forwarding off the endpoint in near-real-time to immutable storage) so the copy survives tampering
+- C. Running more frequent vulnerability scans
+- D. Using a dashboard instead of raw logs
+
+<details><summary>Answer</summary>
+
+**B.** Forwarding logs off the host to a SIEM with write-once storage means the attacker can't erase the already-collected copy.
+
+</details>
+
+**Q15.** For a given question, the module says "the source picks itself." Match each verb to its source: *how they got in* / *what ran on the host* / *who logged in* / *what data left*.
+
+- A. endpoint log / vuln scan / PCAP / OS security log
+- B. vulnerability scan / endpoint log / OS security log / packet capture
+- C. PCAP / OS security log / vuln scan / endpoint log
+- D. OS security log / PCAP / endpoint log / vuln scan
+
+<details><summary>Answer</summary>
+
+**B.** *How they got in* = vulnerability scan; *what ran* = endpoint log; *who logged in* = OS security log; *what data left* = packet capture.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

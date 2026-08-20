@@ -335,3 +335,224 @@ graph LR
 - **Cisco** — DHCP snooping configuration (Layer 2 security): search Cisco docs for "Configuring DHCP Snooping" for your switch platform.
 - **RFC 2131** — Dynamic Host Configuration Protocol (the core spec, for the curious): https://www.rfc-editor.org/rfc/rfc2131
 - **Hands-on idea:** In **Wireshark**, filter on `bootp` (or `dhcp`) and watch a real device get an address — you'll see the four DORA packets and can expand each to read the options (gateway, DNS, lease time). In **Packet Tracer**, configure a router as a DHCP server, then add `ip helper-address` on another subnet's interface and watch a PC pull an address across the router.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does DHCP stand for?
+
+- A. Dynamic Host Control Program
+- B. Dynamic Host Configuration Protocol
+- C. Distributed Host Config Protocol
+- D. Domain Host Configuration Process
+
+<details><summary>Answer</summary>
+
+**B.** DHCP is the Dynamic Host Configuration Protocol.
+
+</details>
+
+**Q2.** What do the four DORA steps stand for, in order?
+
+- A. Discover, Offer, Request, Acknowledge
+- B. Discover, Offer, Renew, Acknowledge
+- C. Detect, Offer, Request, Assign
+- D. Discover, Order, Reply, Accept
+
+<details><summary>Answer</summary>
+
+**A.** DORA = Discover, Offer, Request, Acknowledge.
+
+</details>
+
+**Q3.** Which ports and transport does DHCP use?
+
+- A. TCP; server 67, client 68
+- B. UDP; server 67, client 68
+- C. UDP; server 53, client 68
+- D. TCP; server 80, client 8080
+
+<details><summary>Answer</summary>
+
+**B.** DHCP runs over UDP with the server on port 67 and the client on port 68.
+
+</details>
+
+**Q4.** Besides an IP address, what else does a DHCP offer typically include?
+
+- A. Only the IP address
+- B. Subnet mask, default gateway, DNS servers, and lease time
+- C. The MAC address of the client
+- D. A username and password
+
+<details><summary>Answer</summary>
+
+**B.** The offer carries the mask, default gateway, DNS servers, and lease time (and often extras) as DHCP options.
+
+</details>
+
+**Q5.** What does a 169.254.x.x address on a client indicate?
+
+- A. DHCP worked correctly
+- B. It's an APIPA self-assigned address — the client got no DHCP answer
+- C. The client has a public IP
+- D. A reservation was applied
+
+<details><summary>Answer</summary>
+
+**B.** 169.254.x.x is APIPA, signaling the client received no DHCP reply.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is the DHCP Discover message sent as a broadcast?
+
+- A. Because broadcasts are faster than unicast
+- B. The client has no IP yet and doesn't know where any server is, so it must ask everyone on the segment
+- C. Because DHCP requires TCP broadcasts
+- D. To reach servers on other subnets directly
+
+<details><summary>Answer</summary>
+
+**B.** With no IP and no known server, the client broadcasts (0.0.0.0 → 255.255.255.255) to reach any DHCP server on the segment.
+
+</details>
+
+**Q7.** Why is the DHCP Request also broadcast when multiple servers made offers?
+
+- A. To renew the lease faster
+- B. So the accepted server is named publicly and the other servers see they were declined and can free their reserved addresses
+- C. Because unicast is not allowed in DHCP
+- D. To bypass the relay agent
+
+<details><summary>Answer</summary>
+
+**B.** The broadcast Request names which offer was accepted so declined servers release their tentatively reserved addresses.
+
+</details>
+
+**Q8.** What happens at T1 (~50% of the lease)?
+
+- A. The lease expires and the client releases the address
+- B. The client unicasts a Request directly to the original server to renew, resetting the timer
+- C. The client broadcasts a fresh Discover
+- D. The client rebinds to any server
+
+<details><summary>Answer</summary>
+
+**B.** At T1 (~50%) the client quietly renews by unicasting a Request to the server that gave the lease; no Discover/Offer needed.
+
+</details>
+
+**Q9.** How does one central DHCP server serve multiple subnets across routers?
+
+- A. It broadcasts to all subnets simultaneously
+- B. A DHCP relay agent (ip helper-address) converts local broadcasts to unicast and forwards them to the server, tagging the source subnet
+- C. Routers forward DHCP broadcasts by default
+- D. Each client is manually pointed at the server
+
+<details><summary>Answer</summary>
+
+**B.** A relay agent (ip helper-address) unicasts the broadcast to the server and stamps the source subnet so the right scope is used.
+
+</details>
+
+**Q10.** How does a DHCP reservation differ from a true static IP?
+
+- A. They are identical
+- B. A reservation is still handed out by DHCP (centrally managed, pinned by MAC); a static IP is typed on the device and unknown to the server
+- C. A reservation is typed on the device; a static IP is from DHCP
+- D. A reservation only works on IPv6
+
+<details><summary>Answer</summary>
+
+**B.** A reservation is DHCP-assigned but fixed to a MAC, so it's centrally managed; a static IP is manually configured and invisible to the server.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Users on one VLAN suddenly get 169.254.x.x addresses while another VLAN is fine. What should you check first?
+
+- A. The DNS server records
+- B. The DHCP scope isn't exhausted and the relay (ip helper-address) on that VLAN's router interface — likely missing/misconfigured or a full scope
+- C. The client's MAC address filter
+- D. The default route on the core router
+
+<details><summary>Answer</summary>
+
+**B.** APIPA on only one VLAN points to no DHCP reply there — check for an exhausted scope or a missing/misconfigured ip helper-address relay.
+
+</details>
+
+**Q12.** A user reports slow, intercepted browsing right after someone plugged a personal router into a wall port. What is likely happening and how is it prevented?
+
+- A. DHCP starvation; prevent with a bigger scope
+- B. A rogue DHCP server handing out its own gateway/DNS (MITM); prevent with DHCP snooping (untrusted access ports drop server messages) plus port security
+- C. ARP timeout; prevent with static ARP
+- D. A DNS cache poisoning; prevent with DNSSEC
+
+<details><summary>Answer</summary>
+
+**B.** A personal router answering DORA is a rogue DHCP server enabling MITM; DHCP snooping plus port security block server messages on untrusted ports.
+
+</details>
+
+**Q13.** After enabling DHCP snooping, your legitimate DHCP server's offers stop reaching clients. What was likely missed?
+
+- A. The scope wasn't created
+- B. The uplink/port toward the real DHCP server wasn't marked trusted — snooping treats every port as untrusted by default
+- C. The lease time was too short
+- D. The relay agent was removed
+
+<details><summary>Answer</summary>
+
+**B.** With snooping on, all ports are untrusted by default; you must explicitly mark the real server/uplink port trusted or its Offers/ACKs get dropped.
+
+</details>
+
+**Q14.** An attacker floods the DHCP server with thousands of Discover messages using different spoofed MACs until legitimate devices can't get addresses. What attack is this, and what is it often a precursor to?
+
+- A. ARP poisoning; precursor to DNS spoofing
+- B. DHCP starvation (exhausts the scope pool, causing DoS); often a first step before standing up a rogue DHCP server
+- C. A broadcast storm; precursor to a loop
+- D. BGP hijack; precursor to route leak
+
+<details><summary>Answer</summary>
+
+**B.** Flooding spoofed-MAC Discovers is DHCP starvation, exhausting the pool; it's often followed by a rogue server to answer new clients.
+
+</details>
+
+**Q15.** A device already holding a valid lease reconnects. Why does it usually skip the full DORA and go straight to Request/Acknowledge?
+
+- A. Because the server forces it to
+- B. Renewal is a shortcut — a device with a valid lease unicasts a Request (the R and A of DORA) to renew, so full DORA is mostly seen only on first connect
+- C. Because Discover is disabled after first use
+- D. Because Offers are cached permanently
+
+<details><summary>Answer</summary>
+
+**B.** Renewal skips Discover/Offer; a valid-lease device jumps to Request/Acknowledge, so full DORA typically appears only on first connect.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

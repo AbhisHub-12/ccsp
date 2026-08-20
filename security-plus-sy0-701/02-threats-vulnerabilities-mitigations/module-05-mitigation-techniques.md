@@ -490,3 +490,224 @@ This is the single most exam-useful table in the module. Exam questions hand you
 **Further reading:** CompTIA Security+ SY0-701 Objective 2.5; NIST SP 800-53 (security controls catalog); NIST SP 800-123 (Guide to General Server Security); NIST SP 800-88 (Media Sanitization — decommissioning); CIS Benchmarks and DISA STIGs (hardening baselines).
 
 > 📝 **Exam tip:** If the scenario locks down *one device*, answer with a **hardening** technique; if it protects the *whole network/organization*, answer with an **enterprise mitigation** — and remember HIPS prevents while HIDS only detects.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is a mitigation?
+
+- A. A vulnerability in a system
+- B. An action or control that reduces the likelihood or impact of a threat/vulnerability
+- C. A type of malware
+- D. A threat actor's motivation
+
+<details><summary>Answer</summary>
+
+**B.** A mitigation is any move that makes an attack less likely to work or less painful when it does.
+
+</details>
+
+**Q2.** What does segmentation do?
+
+- A. Encrypts data at rest
+- B. Divides a network into isolated zones to limit traffic and lateral movement
+- C. Removes unnecessary software from a host
+- D. Correlates logs into alerts
+
+<details><summary>Answer</summary>
+
+**B.** Segmentation splits a network into walled-off zones so a break-in stays in one room, limiting lateral movement.
+
+</details>
+
+**Q3.** The two families of techniques in Objective 2.5 are enterprise mitigations and…
+
+- A. Cryptographic solutions
+- B. Threat modeling
+- C. Hardening techniques
+- D. Incident response
+
+<details><summary>Answer</summary>
+
+**C.** The objective splits into enterprise mitigations (whole network/org) and hardening techniques (a single host).
+
+</details>
+
+**Q4.** What does the principle of least privilege (PoLP) grant?
+
+- A. Full admin rights to speed up work
+- B. The minimum access needed to do the job, and nothing more
+- C. Access based on physical location only
+- D. Read access to all files
+
+<details><summary>Answer</summary>
+
+**B.** Least privilege gives every user, service, and process the smallest key ring that still lets them work.
+
+</details>
+
+**Q5.** What is the one-word difference between HIPS and HIDS?
+
+- A. HIPS detects; HIDS blocks
+- B. HIPS blocks; HIDS only detects/alerts
+- C. They are identical
+- D. HIPS is network-based; HIDS is host-based
+
+<details><summary>Answer</summary>
+
+**B.** HIPS prevents/blocks malicious behavior; HIDS only detects and alerts — a classic exam trap.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does allow listing stop zero-day malware while deny listing does not?
+
+- A. Allow listing scans files for signatures
+- B. Allow listing blocks anything not explicitly approved, so brand-new malware simply can't run
+- C. Deny listing encrypts unknown files
+- D. Allow listing requires less admin effort
+
+<details><summary>Answer</summary>
+
+**B.** If it isn't on the approved list it can't run, so even never-before-seen malware is blocked — a deny list only stops what you already knew was bad.
+
+</details>
+
+**Q7.** How is isolation stricter than segmentation?
+
+- A. Isolation only applies to networks
+- B. Segmentation limits communication between zones; isolation removes it entirely
+- C. Isolation allows any-to-any traffic
+- D. There is no difference
+
+<details><summary>Answer</summary>
+
+**B.** Segmentation limits traffic between zones; isolation (sandbox, air gap, quarantine) cuts it off completely.
+
+</details>
+
+**Q8.** The module says "a stolen encrypted laptop is a lost asset; a stolen unencrypted laptop is a ___."
+
+- A. Minor inconvenience
+- B. Data breach
+- C. Hardening failure
+- D. Configuration drift
+
+<details><summary>Answer</summary>
+
+**B.** Encryption is what turns a data breach into merely a lost asset — the stolen unencrypted laptop is a reportable data breach.
+
+</details>
+
+**Q9.** What does configuration enforcement primarily fix?
+
+- A. Lateral movement
+- B. Configuration drift, insecure defaults, and non-compliant/rogue devices
+- C. Data remnants on retired disks
+- D. Phishing emails
+
+<details><summary>Answer</summary>
+
+**B.** It keeps systems on an approved baseline and re-applies drift, fixing insecure defaults and denying non-compliant devices.
+
+</details>
+
+**Q10.** Which frameworks/standards drive configuration enforcement per the module?
+
+- A. CVE and CVSS
+- B. MITRE ATT&CK and STRIDE
+- C. CIS Benchmarks, DISA STIGs, and SCAP
+- D. RADIUS and TACACS+
+
+<details><summary>Answer</summary>
+
+**C.** CIS Benchmarks and DISA STIGs define secure baselines; SCAP is a format that lets tools automatically check systems against a baseline.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A worm is spreading between machines on one flat network. Which single mitigation best stops the spread?
+
+- A. Full-disk encryption
+- B. Segmentation (limits lateral movement)
+- C. Changing default passwords
+- D. Monitoring
+
+<details><summary>Answer</summary>
+
+**B.** Segmentation contains the worm to one zone, stopping lateral movement across a flat network.
+
+</details>
+
+**Q12.** WannaCry (2017) exploited an SMBv1 flaw Microsoft had patched two months earlier. Which THREE mitigations from this objective would each have blunted it?
+
+- A. Encryption, monitoring, and decommissioning
+- B. Patching, disabling the insecure SMBv1 protocol, and segmentation
+- C. Least privilege, allow listing, and HIDS
+- D. Host firewall, access control, and isolation
+
+<details><summary>Answer</summary>
+
+**B.** The patch existed (patching), SMBv1 was insecure (disable ports/protocols), and segmentation would have stopped the worm hopping between machines.
+
+</details>
+
+**Q13.** You must guarantee that no unapproved program can execute, even brand-new malware no scanner has seen. Which mitigation fits?
+
+- A. Deny listing
+- B. Application allow listing
+- C. Monitoring
+- D. Host-based firewall
+
+<details><summary>Answer</summary>
+
+**B.** Allow listing blocks everything not explicitly approved, so even a never-before-seen executable can't run.
+
+</details>
+
+**Q14.** In the layered-defense flowchart, an attacker beats the hardened endpoint but lands on a low-privilege account and then cannot reach the server zone. Which two layers held?
+
+- A. Encryption and monitoring
+- B. Least privilege and network segmentation
+- C. Allow listing and HIPS
+- D. Decommissioning and patching
+
+<details><summary>Answer</summary>
+
+**B.** Least privilege limited the damage on the host, and segmentation blocked lateral movement to the servers — the defender only needs one layer to hold.
+
+</details>
+
+**Q15.** A salesperson's laptop is stolen from a car but the company owes no breach notifications. Which enforced baseline control made the difference, and what does the module say it fixes?
+
+- A. Host-based firewall; unauthorized network access
+- B. Full-disk encryption; device theft and data-at-rest exposure
+- C. HIPS; exploit attempts
+- D. Decommissioning; data remnants
+
+<details><summary>Answer</summary>
+
+**B.** Enforced full-disk encryption made the data unreadable — a lost asset, not a reportable breach — addressing device theft and data-at-rest exposure.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

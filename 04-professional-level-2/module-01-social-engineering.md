@@ -331,3 +331,224 @@ Defense is **layered** — no single control is enough. Map each attacker move t
 - A blame-free **reporting culture** turns every employee into a sensor, not a liability.
 
 **Further reading:** NIST SP 800-50 / SP 800-61 (security awareness and incident response); MITRE ATT&CK (Initial Access — *Phishing*, T1566); OWASP awareness materials; CISA guidance on phishing and Business Email Compromise.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** According to the notes, social engineering is fundamentally an attack against what?
+
+- A. Software bugs and unpatched systems
+- B. Human behavior (trust, authority, fear, helpfulness)
+- C. Network protocols and encryption
+- D. Physical door locks and alarms
+
+<details><summary>Answer</summary>
+
+**B.** Social engineering manipulates human behavior to bypass security controls, rather than exploiting a software bug.
+
+</details>
+
+**Q2.** Which phishing variant specifically targets a "big fish" such as a CEO or CFO?
+
+- A. Smishing
+- B. Vishing
+- C. Whaling
+- D. Baiting
+
+<details><summary>Answer</summary>
+
+**C.** Whaling is targeted email aimed at a senior executive; vishing is by phone and smishing is by SMS.
+
+</details>
+
+**Q3.** In the notes, what is "vishing"?
+
+- A. Phishing conducted by SMS/text message
+- B. Phishing conducted by voice phone call
+- C. Leaving infected USB drives to be found
+- D. Following someone through a secure door
+
+<details><summary>Answer</summary>
+
+**B.** Vishing is phishing over a voice phone call, e.g. a fake "bank fraud department" caller.
+
+</details>
+
+**Q4.** What does OSINT stand for, and where does it fit in the attack lifecycle?
+
+- A. Offensive Security Intelligence; the exit phase
+- B. Open-Source Intelligence; it powers the reconnaissance phase
+- C. Operational System Integrity; the play phase
+- D. Online Session Interception; the hook phase
+
+<details><summary>Answer</summary>
+
+**B.** OSINT is Open-Source Intelligence from public sources, and it quietly powers the first (reconnaissance) phase.
+
+</details>
+
+**Q5.** The notes list three insider-threat types. Which one describes a legitimate account taken over by an outsider?
+
+- A. Malicious
+- B. Negligent
+- C. Compromised
+- D. Privileged
+
+<details><summary>Answer</summary>
+
+**C.** A compromised insider has no malicious intent themselves — their legit account was hijacked and operated "from inside."
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the difference between tailgating and piggybacking matter?
+
+- A. Tailgating uses a badge; piggybacking does not
+- B. Tailgating is without the authorized person's consent; piggybacking is with their consent
+- C. Piggybacking only works on digital doors; tailgating only on physical ones
+- D. They are identical terms with no real distinction
+
+<details><summary>Answer</summary>
+
+**B.** Both follow an authorized person through a door, but tailgating is without consent while piggybacking is with the victim's consent (they hold the door).
+
+</details>
+
+**Q7.** How does pretexting relate to vishing and impersonation?
+
+- A. Pretexting only applies to physical break-ins
+- B. Pretexting is the invented believable scenario that serves as the storytelling backbone behind them
+- C. Pretexting replaces the need for any reconnaissance
+- D. Pretexting is a defensive control, not an attack
+
+<details><summary>Answer</summary>
+
+**B.** Pretexting invents a believable scenario to justify a request and is the storytelling backbone behind vishing, impersonation, and many phishing campaigns.
+
+</details>
+
+**Q8.** In the spear-phishing chain, why does the fake login page silently redirect Priya to the real site after capturing her credentials?
+
+- A. To comply with data-protection law
+- B. So nothing seems wrong to the victim, delaying detection
+- C. Because the fake page cannot store credentials
+- D. To trigger MFA on the real site
+
+<details><summary>Answer</summary>
+
+**B.** The silent redirect makes the experience look normal, so the victim doesn't realize the credentials were harvested.
+
+</details>
+
+**Q9.** Why is Business Email Compromise (BEC) described as especially dangerous despite needing no malware?
+
+- A. It exploits a zero-day in email servers
+- B. It relies only on a convincing story and a rushed approval process
+- C. It always requires physical access to the finance office
+- D. It only works when SPF/DKIM/DMARC all pass
+
+<details><summary>Answer</summary>
+
+**B.** BEC needs no malware — just a convincing impersonation and a rushed payment-approval process, which is why process controls matter.
+
+</details>
+
+**Q10.** According to the notes, why does theHarvester belong to the reconnaissance stage rather than exploitation?
+
+- A. It sends phishing emails to targets
+- B. It enumerates public emails, subdomains, and hosts to understand a target's exposure
+- C. It clones login pages to capture credentials
+- D. It rewrites malicious links in a gateway
+
+<details><summary>Answer</summary>
+
+**B.** theHarvester collects public footprint data (emails/subdomains/hosts), which is reconnaissance — SET is what clones login pages.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Your finance team receives an urgent email "from the CFO" asking to wire funds for a time-sensitive deal. Based on the notes, which single control most directly breaks this chain?
+
+- A. Installing antivirus on the finance workstations
+- B. Out-of-band verification (calling the CFO on a known number) before the wire
+- C. Enabling directory listing on the mail server
+- D. Blocking all inbound email attachments
+
+<details><summary>Answer</summary>
+
+**B.** Out-of-band verification on a known number is the highest-impact habit for defeating BEC and wire fraud.
+
+</details>
+
+**Q12.** An employee clicks a phishing link and their mailbox is silently taken over. Using the notes' terminology, what has this employee become?
+
+- A. A malicious insider
+- B. A negligent insider only
+- C. A compromised insider
+- D. A bot-herder
+
+<details><summary>Answer</summary>
+
+**C.** A phished employee whose account is hijacked becomes a compromised insider — the notes explicitly say social engineering and insider threats intertwine this way.
+
+</details>
+
+**Q13.** You receive an email whose display name reads "IT Support" but whose real address is on a look-alike domain, and DMARC fails. Per the detection signals, what should this combination tell you?
+
+- A. It is safe because it came from IT
+- B. These are red flags of a spoofed/phishing sender
+- C. DMARC failures are normal and can be ignored
+- D. Only the attachment matters, not the sender
+
+<details><summary>Answer</summary>
+
+**B.** Look-alike domains, mismatched display name vs. real address, and DMARC failures are listed together as detection signals of a spoofed sender.
+
+</details>
+
+**Q14.** A red team wants to run an authorized phishing simulation and measure click rates against consenting internal users. Which tool from the notes fits this purpose?
+
+- A. Maltego
+- B. theHarvester
+- C. Gophish
+- D. Email header inspection
+
+<details><summary>Answer</summary>
+
+**C.** Gophish is the phishing-simulation framework used to run authorized campaigns and measure click rates; the others are recon or defensive tools.
+
+</details>
+
+**Q15.** Even after deploying SPF/DKIM/DMARC and a secure email gateway, a stolen password could still be reused. Which additional control does the notes' "Key idea" pair with out-of-band verification to make a stolen password alone useless?
+
+- A. Disabling autorun on USB ports
+- B. Phishing-resistant MFA (FIDO2/hardware keys)
+- C. Anti-tailgating mantraps
+- D. Dual approval for wires
+
+<details><summary>Answer</summary>
+
+**B.** The notes call out phishing-resistant MFA (FIDO2/hardware keys) alongside out-of-band verification as the two outsized-impact habits.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

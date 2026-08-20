@@ -381,3 +381,224 @@ graph LR
 - All testing must be on owned or explicitly authorized systems.
 
 **Further reading:** NIST SP 800-153 (Guidelines for Securing Wireless LANs); Wi-Fi Alliance WPA3 specification; MITRE ATT&CK techniques for Network Sniffing and Adversary-in-the-Middle; OWASP guidance on wireless and man-in-the-middle attacks.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does BSSID identify in a Wi-Fi network?
+
+- A. The human-readable network name
+- B. The MAC address of the access point's radio
+- C. The channel the network uses
+- D. The encryption standard in use
+
+<details><summary>Answer</summary>
+
+**B.** The BSSID is the AP radio's 48-bit MAC address; the SSID is the human-readable name.
+
+</details>
+
+**Q2.** Which encryption standard is described as "crackable in minutes" and completely insecure?
+
+- A. WPA2
+- B. WPA3
+- C. WEP
+- D. WPA/TKIP
+
+<details><summary>Answer</summary>
+
+**C.** WEP (1997), using RC4 with a tiny 24-bit IV, is broken and crackable in minutes.
+
+</details>
+
+**Q3.** In the Aircrack-ng suite, which program is used to put the adapter into monitor mode?
+
+- A. airodump-ng
+- B. aireplay-ng
+- C. aircrack-ng
+- D. airmon-ng
+
+<details><summary>Answer</summary>
+
+**D.** `airmon-ng` puts the adapter into monitor mode (creating e.g. wlan0mon); airodump scans/captures, aireplay injects, aircrack cracks.
+
+</details>
+
+**Q4.** What is an "evil twin" attack?
+
+- A. Cracking the WPA2 handshake offline
+- B. A fake AP with the same SSID that lures victims into a man-in-the-middle
+- C. Brute-forcing the WPS PIN
+- D. Forging deauthentication frames
+
+<details><summary>Answer</summary>
+
+**B.** An evil twin is a rogue AP impersonating a legitimate SSID to intercept traffic; it requires no crypto cracking.
+
+</details>
+
+**Q5.** Which adapter capability lets a card capture ALL nearby frames, not just those addressed to it?
+
+- A. Packet injection
+- B. Monitor mode
+- C. Promiscuous DHCP
+- D. Beacon mode
+
+<details><summary>Answer</summary>
+
+**B.** Monitor mode listens to all nearby 802.11 frames, analogous to promiscuous mode on wired NICs.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is the WPA2 4-way handshake valuable to an attacker even though it never reveals the password directly?
+
+- A. It contains the plaintext password in message 3
+- B. It lets the attacker verify/test password guesses offline
+- C. It disables the AP's encryption
+- D. It resets the router to factory defaults
+
+<details><summary>Answer</summary>
+
+**B.** The handshake lets the attacker test guesses offline by computing the expected handshake per candidate — it never reveals the password directly.
+
+</details>
+
+**Q7.** How does WPA3's SAE (Dragonfly) handshake resist offline cracking that defeats WPA2?
+
+- A. It uses a longer IV
+- B. It requires the attacker to interact live with the AP for every guess, which is slow and detectable
+- C. It encrypts the SSID
+- D. It disables management frames entirely
+
+<details><summary>Answer</summary>
+
+**B.** SAE gives forward secrecy and forces the attacker to interact live with the AP for each guess — no offline dictionary attack against a captured handshake.
+
+</details>
+
+**Q8.** What made classic deauthentication attacks possible historically?
+
+- A. Weak RC4 encryption
+- B. Management frames were not authenticated, so anyone could forge a deauth frame
+- C. WPS PINs were too short
+- D. Beacon frames were encrypted
+
+<details><summary>Answer</summary>
+
+**B.** Historically management frames were unauthenticated, so a forged deauth frame could kick a device off — the root of several attacks.
+
+</details>
+
+**Q9.** What is the key security difference between WPA2/3-Personal (PSK) and WPA2/3-Enterprise?
+
+- A. Enterprise uses WEP under the hood
+- B. Personal uses one shared password for everyone; Enterprise uses 802.1X/EAP with per-user credentials via RADIUS
+- C. Personal is only for 5 GHz networks
+- D. Enterprise disables encryption for speed
+
+<details><summary>Answer</summary>
+
+**B.** Personal (PSK) shares one password; Enterprise uses 802.1X/EAP with a RADIUS server giving each user unique credentials — far harder to attack at scale.
+
+</details>
+
+**Q10.** Why is KRACK categorized differently from a weak-password attack?
+
+- A. It only affects WEP networks
+- B. It was a protocol flaw in the WPA2 4-way handshake itself, not a weak password
+- C. It required physically opening the router
+- D. It exploited a leaked RADIUS secret
+
+<details><summary>Answer</summary>
+
+**B.** KRACK (2017) was a protocol flaw forcing reuse of a WPA2 key — it affected virtually every WPA2 device regardless of password strength until patched.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In a lab you capture your own WPA2 handshake and crack it with Hashcat against a wordlist containing `password123`, then change the password to a 16+ character random passphrase and re-run against the same wordlist. What does the second run demonstrate?
+
+- A. That Hashcat is broken
+- B. That a long random password defeats the offline crack because it isn't in the wordlist
+- C. That the handshake was not captured
+- D. That WPA2 is unbreakable
+
+<details><summary>Answer</summary>
+
+**B.** A long, random passphrase not present in the wordlist makes the offline crack infeasible — proving why password strength matters.
+
+</details>
+
+**Q12.** You want a defender machine to detect a deauth flood using Wireshark. Which display filter isolates deauthentication frames?
+
+- A. `wlan.ssid == deauth`
+- B. `wlan.fc.type_subtype == 0x0c`
+- C. `tcp.port == 502`
+- D. `eapol.type == handshake`
+
+<details><summary>Answer</summary>
+
+**B.** The filter `wlan.fc.type_subtype == 0x0c` shows only deauthentication frames, letting you spot an active deauth attack.
+
+</details>
+
+**Q13.** An organization wants to neutralize classic deauth attacks. Which single control from the notes directly addresses this, and is mandatory in WPA3?
+
+- A. Disabling WPS
+- B. Long random PSK
+- C. Protected Management Frames (PMF / 802.11w)
+- D. Network segmentation onto VLANs
+
+<details><summary>Answer</summary>
+
+**C.** PMF (802.11w) authenticates management frames and blocks classic deauth attacks; it is mandatory in WPA3.
+
+</details>
+
+**Q14.** A penetration tester needs to force a client to reconnect so a fresh 4-way handshake can be captured. Which step accomplishes this?
+
+- A. Enabling packet injection to send a deauth frame with aireplay-ng
+- B. Running aircrack-ng against a wordlist
+- C. Launching Kismet in passive mode
+- D. Applying a Wireshark display filter
+
+<details><summary>Answer</summary>
+
+**A.** Sending a deauth frame (via aireplay-ng, requiring packet injection) disconnects the client so it reconnects and produces a fresh handshake to capture.
+
+</details>
+
+**Q15.** Two of the three real-world examples (evil twin and KRACK) share a trait that the notes highlight. What is it?
+
+- A. Both required cracking the Wi-Fi password
+- B. Both needed zero password cracking — they exploited trust and protocol weaknesses
+- C. Both only worked on WEP networks
+- D. Both required physical access to the router
+
+<details><summary>Answer</summary>
+
+**B.** Evil twin and KRACK needed no password cracking — defenders must guard against trust- and protocol-level attacks, not just weak passwords.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

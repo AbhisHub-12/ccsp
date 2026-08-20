@@ -375,3 +375,224 @@ SECURITY AWARENESS PROGRAM CHARTER
 **Further reading:** CompTIA Security+ SY0-701 Objective 5.6; NIST SP 800-50 (Building an Information Technology Security Awareness and Training Program) and NIST SP 800-16; NIST SP 800-53 control family **AT** (Awareness and Training); SANS "Security Awareness Maturity Model."
 
 > 📝 **Exam tip:** When a scenario says a user *reported* a suspicious email, the correct next step is almost always **security team triage/analysis** — and remember that reporting a false alarm should be **encouraged, not penalized**.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is a simulated phishing campaign in an awareness program?
+
+- A. A real attack launched at competitors
+- B. An authorized, harmless internal exercise sending fake phishing emails to measure and improve susceptibility
+- C. A vulnerability scan of the email server
+- D. A regulator-required external audit
+
+<details><summary>Answer</summary>
+
+**B.** A campaign is a practice phishing attack on your own people; clickers are sent to a safe training page, and it yields a click rate.
+
+</details>
+
+**Q2.** The percentage of recipients who clicked a simulated phish is called what?
+
+- A. Report rate
+- B. Completion rate
+- C. Click rate
+- D. Repeat-offender rate
+
+<details><summary>Answer</summary>
+
+**C.** The click rate is the main susceptibility metric — the share of people who fell for the simulated phish.
+
+</details>
+
+**Q3.** SY0-701 splits anomalous behavior into which three types?
+
+- A. Malicious, external, accidental
+- B. Risky, unexpected, unintentional
+- C. Passive, active, integrated
+- D. Initial, recurring, baseline
+
+<details><summary>Answer</summary>
+
+**B.** The three flavors are risky (bad on purpose), unexpected (weird/off-baseline), and unintentional (honest mistakes).
+
+</details>
+
+**Q4.** What is OPSEC (operational security) in the training curriculum?
+
+- A. Encrypting data at rest
+- B. Not leaking small details an attacker could piece together (oversharing on social media, posting badge photos)
+- C. Running phishing simulations
+- D. Auditing vendor contracts
+
+<details><summary>Answer</summary>
+
+**B.** OPSEC is about not exposing small pieces of information an attacker could combine into a bigger picture.
+
+</details>
+
+**Q5.** What is the "baseline" in reporting and monitoring?
+
+- A. The final measurement after training ends
+- B. The first (initial) measurement taken before much training, used to gauge later improvement
+- C. The average click rate across the whole industry
+- D. The number of repeat offenders
+
+<details><summary>Answer</summary>
+
+**B.** The baseline is the initial measurement (starting-line click rate/scores) you compare later recurring results against.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why should awareness training be role-based?
+
+- A. It lowers the completion rate
+- B. So each group gets relevant content — finance sees wire-fraud/BEC content, developers see secure-coding content
+- C. Because regulators require identical training for all
+- D. To avoid needing a baseline
+
+<details><summary>Answer</summary>
+
+**B.** Role-based content maps to real risks; teaching devs about wire fraud and finance about SQL injection wastes everyone's time.
+
+</details>
+
+**Q7.** What is the difference between monitoring and reporting in this module?
+
+- A. Monitoring is the management summary; reporting is the raw feed
+- B. Monitoring is continuously watching user behavior/completion (the raw feed); reporting rolls those numbers into a summary for management
+- C. They are the same activity
+- D. Reporting only happens once at baseline
+
+<details><summary>Answer</summary>
+
+**B.** Monitoring is the raw feed of watching behavior; reporting is the rolled-up summary leadership reads to make decisions.
+
+</details>
+
+**Q8.** When a user clicks the report button on a suspicious email, what does the security team do?
+
+- A. Penalize the user for the risk
+- B. Triage it, contain it if malicious (block sender, purge copies, reset creds), and communicate back
+- C. Immediately notify the regulator
+- D. Nothing until the annual audit
+
+<details><summary>Answer</summary>
+
+**B.** The team triages, contains if it's real, and communicates back — thanking the reporter and warning others if needed.
+
+</details>
+
+**Q9.** Which combination of red flags is called the "classic combo" for phishing?
+
+- A. A generic greeting plus a company logo
+- B. Urgency plus a request to log in or pay
+- C. Correct spelling plus a matching sender
+- D. An expected attachment plus a personal greeting
+
+<details><summary>Answer</summary>
+
+**B.** No single flag proves phishing, but urgency plus a request to log in or pay together almost always signals it.
+
+</details>
+
+**Q10.** How do the "development" and "execution" phases of the program lifecycle differ?
+
+- A. Development runs campaigns; execution builds content
+- B. Development builds the program (goals, content, schedule, sign-off); execution runs it (delivering training, launching campaigns, onboarding, coaching)
+- C. They are the same phase
+- D. Execution happens only once; development is continuous
+
+<details><summary>Answer</summary>
+
+**B.** Development is building the program; execution is continuously running it — training, campaigns, onboarding, and coaching.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A baseline campaign sends 500 emails; 140 click and 60 report. What are the click and report rates?
+
+- A. Click 28%, report 12%
+- B. Click 12%, report 28%
+- C. Click 140%, report 60%
+- D. Click 30%, report 10%
+
+<details><summary>Answer</summary>
+
+**A.** Click = 140/500 = 28%; report = 60/500 = 12% — high click and low report, so training is needed.
+
+</details>
+
+**Q12.** An attacker impersonates an executive and emails finance: "wire $48,000 to this new vendor today, keep it quiet." No link or malware. What is this, and what awareness defense applies?
+
+- A. Removable media; ban USB drives
+- B. Business Email Compromise (BEC); require out-of-band verification for payment/vendor changes and flag "urgency + secrecy + payment change"
+- C. Unintentional behavior; run a scan
+- D. OPSEC failure; encrypt email
+
+<details><summary>Answer</summary>
+
+**B.** This is BEC social engineering; the defense is out-of-band verification via a known number plus training on the urgency+secrecy+payment pattern.
+
+</details>
+
+**Q13.** An employee finds a USB drive labeled "Salaries 2026" in the lobby. Which training topic applies and what should they do?
+
+- A. Password management; change all passwords
+- B. Removable media (and situational awareness); do NOT plug it in — hand it to IT/security
+- C. Insider threat; report the CEO
+- D. OPSEC; delete social media posts
+
+<details><summary>Answer</summary>
+
+**B.** This is the removable media topic; never plug in unknown media (USB-drop/keyboard-injection risk) — give it to IT.
+
+</details>
+
+**Q14.** A finance clerk suddenly downloads the entire customer database at 2 a.m. Which anomalous-behavior category is this, and what else might it indicate?
+
+- A. Risky behavior; a policy violation only
+- B. Unexpected behavior (off-baseline); a possible insider threat to escalate/report
+- C. Unintentional behavior; a harmless mistake
+- D. Completion behavior; a training metric
+
+<details><summary>Answer</summary>
+
+**B.** It deviates from the normal pattern (unexpected behavior) and may be an insider threat that should be escalated.
+
+</details>
+
+**Q15.** A user reports an email that turns out to be a legitimate newsletter. According to the module, how should this be handled?
+
+- A. Penalize the user for wasting the team's time
+- B. Encourage it — never penalize good-faith reporting; thank them and close it out, because that habit catches real attacks
+- C. Remove the report button to prevent false alarms
+- D. Require the user to complete remedial training
+
+<details><summary>Answer</summary>
+
+**B.** Reporting is always encouraged even when harmless; the blame-free habit is what catches real attacks, so thank them and close it.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

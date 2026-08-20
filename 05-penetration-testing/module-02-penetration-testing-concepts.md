@@ -381,3 +381,224 @@ timeline
 - 🛡️ Defenders should consume findings to prevent, detect, and mitigate, then verify fixes with a re-test.
 
 > 📖 **Further reading:** PTES (pentest-standard.org), OSSTMM by ISECOM, NIST Special Publication 800-115, the OWASP Web Security Testing Guide and OWASP Top 10, and MITRE ATT&CK for adversary tactics and techniques.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How many phases does **PTES** break an engagement into?
+
+- A. Four
+- B. Five
+- C. Seven
+- D. Ten
+
+<details><summary>Answer</summary>
+
+**C.** PTES (Penetration Testing Execution Standard) is a seven-phase lifecycle framework. NIST 800-115 has four phases.
+
+</details>
+
+**Q2.** What quantified score does **OSSTMM** produce?
+
+- A. CVSS
+- B. RAV (Risk Assessment Value)
+- C. F1 score
+- D. AUC
+
+<details><summary>Answer</summary>
+
+**B.** OSSTMM produces the RAV (Risk Assessment Value), an "operational security" metric across five channels.
+
+</details>
+
+**Q3.** How many phases does **NIST SP 800-115** define, and what are they?
+
+- A. Seven: recon through reporting
+- B. Four: Planning, Discovery, Attack, Reporting
+- C. Five: the OSSTMM channels
+- D. Three: prevent, detect, respond
+
+<details><summary>Answer</summary>
+
+**B.** NIST 800-115 uses a clean four-phase model: Planning, Discovery, Attack, and Reporting.
+
+</details>
+
+**Q4.** Which OWASP output is described as a *priority/awareness list* rather than a complete methodology?
+
+- A. WSTG
+- B. ASVS
+- C. OWASP Top 10
+- D. MASTG
+
+<details><summary>Answer</summary>
+
+**C.** The OWASP Top 10 is a periodically updated awareness/priority list. The WSTG is the actual test methodology.
+
+</details>
+
+**Q5.** What is the "get-out-of-jail" letter in the notes?
+
+- A. The final pentest report
+- B. The authorization letter — signed proof you're allowed to test, naming dates, scope, and signatory
+- C. The rules of engagement checklist
+- D. An NDA
+
+<details><summary>Answer</summary>
+
+**B.** The authorization ("get-out-of-jail") letter is signed proof of permission, carried by the tester, naming dates, scope, and an authorizing signatory.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why do methodologies matter, according to the notes?
+
+- A. They make exploitation faster
+- B. Without one, two testers could examine the same system and produce wildly different results
+- C. They replace the need for written authorization
+- D. They eliminate all false positives
+
+<details><summary>Answer</summary>
+
+**B.** A methodology makes results consistent, repeatable, and defensible; without one, two testers could produce wildly different results.
+
+</details>
+
+**Q7.** The notes distinguish the OWASP Top 10 from the WSTG. What is the correct relationship?
+
+- A. The Top 10 is the test methodology; the WSTG is an awareness list
+- B. The Top 10 is for awareness/prioritization; the WSTG is the actual test methodology
+- C. They are two names for the same document
+- D. Both are mobile-only standards
+
+<details><summary>Answer</summary>
+
+**B.** The Top 10 is for awareness and prioritization; the WSTG is the category-by-category test methodology. The tip warns not to confuse them.
+
+</details>
+
+**Q8.** Why does the module stress logging every action with timestamps?
+
+- A. To speed up scanning
+- B. So that if an incident occurs, logs prove it traces back to authorized testing, not a real breach
+- C. Because compliance forbids screenshots
+- D. To reduce false positives in the SIEM
+
+<details><summary>Answer</summary>
+
+**B.** Timestamped logs let you prove an incident traces back to authorized testing rather than a real breach.
+
+</details>
+
+**Q9.** How does the module characterize the SMB version-detection Metasploit command shown?
+
+- A. A destructive exploit
+- B. A non-destructive enumeration step, not an exploit
+- C. A denial-of-service test
+- D. A social-engineering technique
+
+<details><summary>Answer</summary>
+
+**B.** Running the SMB version-detection auxiliary module is described as a non-destructive enumeration step, not an exploit.
+
+</details>
+
+**Q10.** According to the "Choosing and Combining Methodologies" guidance, how do testers typically use them?
+
+- A. They pick exactly one and never mix
+- B. They blend them — e.g., PTES for structure, NIST 800-115 language for compliance, OWASP WSTG for web, OSSTMM for measurable scoring
+- C. They only use OSSTMM for everything
+- D. Methodologies are never combined for legal reasons
+
+<details><summary>Answer</summary>
+
+**B.** In practice testers blend methodologies — PTES for structure, NIST language for compliance reporting, WSTG for the web portion, OSSTMM ideas where measurable scoring is required.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A retailer's engagement is scoped to two domains and a staging environment. The tester finds a user can view another user's order history by changing an ID in the URL. Which OWASP category and what handling is correct per the example?
+
+- A. Injection — ignore it since it's staging
+- B. Broken Access Control — document with evidence, report as High severity
+- C. Security Misconfiguration — auto-exploit production to confirm
+- D. Broken Authentication — expand scope to production
+
+<details><summary>Answer</summary>
+
+**B.** The example is a broken-access-control flaw (which has topped the OWASP Top 10); because it's authorized and scoped, it's documented with screenshots and reported as High severity.
+
+</details>
+
+**Q12.** A well-intentioned researcher discovers and reports a flaw in a company they had no agreement with, and faces legal threats. What lesson and mechanism does the module cite?
+
+- A. Good intentions are a valid legal defense
+- B. Good intentions don't replace permission; bug-bounty programs provide scoped "safe harbor"
+- C. The CFAA does not apply to researchers
+- D. Reporting always grants retroactive authorization
+
+<details><summary>Answer</summary>
+
+**B.** The lesson is that good intentions are not a legal defense; bug-bounty programs give explicit, scoped permission ("safe harbor") to keep testing lawful.
+
+</details>
+
+**Q13.** Mid-test, a key production system begins to become unstable. Per the risk-management guidance, what mechanism should govern your next move?
+
+- A. Continue until the report is complete
+- B. Invoke the predefined **stop condition** — pause and escalate to the contact
+- C. Immediately delete all evidence
+- D. Switch to a black-box approach
+
+<details><summary>Answer</summary>
+
+**B.** Stop conditions are predefined triggers (e.g., critical instability) that require you to pause testing and escalate to the emergency contact.
+
+</details>
+
+**Q14.** A government contract requires a pen test and references a "neutral, vendor-neutral" standard for approach plus an application-testing reference. Which pairing best matches the module's compliance discussion?
+
+- A. OSSTMM for approach, PTES for applications
+- B. NIST SP 800-115 for approach, OWASP for application testing
+- C. PCI DSS for approach, ISO 27001 for applications
+- D. RAV for approach, CVSS for applications
+
+<details><summary>Answer</summary>
+
+**B.** The module notes PCI DSS and government contracts frequently reference NIST SP 800-115 for approach and OWASP for application testing.
+
+</details>
+
+**Q15.** You must decide when any technical activity may begin on an engagement. What does the module say is the gating condition?
+
+- A. As soon as recon tools are installed
+- B. Nothing technical happens until planning and authorization are complete
+- C. After the first vulnerability is found
+- D. Once the blue team is notified
+
+<details><summary>Answer</summary>
+
+**B.** The step-by-step section states explicitly that nothing technical happens until planning and authorization are complete.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

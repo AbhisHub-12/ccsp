@@ -397,3 +397,224 @@ mindmap
 - 👥 **The biggest gaps are people, process, and policy** — skills, regulation, and ethics are racing to catch up with the technology.
 
 **Further reading:** NIST Post-Quantum Cryptography project and FIPS 203/204/205; NIST SP 1800-38 (Migration to PQC); ENISA reports on AI security and post-quantum readiness; the MITRE ATT&CK framework and MITRE ATLAS (adversarial threats to ML systems); the Open Quantum Safe project documentation; OWASP smart-contract and IoT security guidance.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does **Shor's algorithm** threaten?
+
+- A. Symmetric ciphers like AES-128 only
+- B. RSA, Diffie-Hellman, and ECC (public-key crypto) by factoring / discrete log
+- C. Hash functions only
+- D. Blockchain smart contracts
+
+<details><summary>Answer</summary>
+
+**B.** Shor's efficiently factors integers and computes discrete logs, breaking RSA, Diffie-Hellman, and ECC. Grover's is the one that weakens symmetric crypto.
+
+</details>
+
+**Q2.** What is the effect of **Grover's algorithm** on symmetric crypto?
+
+- A. It fully breaks AES instantly
+- B. A quadratic speedup on brute-force search, halving effective symmetric strength
+- C. It factors RSA keys
+- D. It has no effect on symmetric crypto
+
+<details><summary>Answer</summary>
+
+**B.** Grover's gives a quadratic speedup that halves symmetric strength — the fix is doubling sizes (AES-256, SHA-384).
+
+</details>
+
+**Q3.** Which NIST standard (FIPS 203) covers key encapsulation, and what is its algorithm name?
+
+- A. FIPS 204 / Dilithium
+- B. FIPS 205 / SPHINCS+
+- C. FIPS 203 / ML-KEM (CRYSTALS-Kyber)
+- D. FIPS 206 / Falcon
+
+<details><summary>Answer</summary>
+
+**C.** FIPS 203 is ML-KEM (CRYSTALS-Kyber) for key encapsulation. FIPS 204 is ML-DSA/Dilithium (signatures); FIPS 205 is SLH-DSA/SPHINCS+.
+
+</details>
+
+**Q4.** What does the notes say a **blockchain** is?
+
+- A. A centralized database controlled by one bank
+- B. A shared, append-only ledger of cryptographically linked blocks distributed across many participants
+- C. A quantum computer
+- D. A type of IoT sensor
+
+<details><summary>Answer</summary>
+
+**B.** A blockchain is a shared, append-only ledger of hash-linked blocks distributed across participants, giving integrity and transparency.
+
+</details>
+
+**Q5.** What does **UEBA** stand for?
+
+- A. Unified Endpoint Backup Agent
+- B. User and Entity Behavior Analytics
+- C. Universal Encryption Bit Array
+- D. Unsupervised Edge Behavior Algorithm
+
+<details><summary>Answer</summary>
+
+**B.** UEBA = User and Entity Behavior Analytics — baselining behavior to detect anomalies like impossible travel.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is the quantum threat described as a "now" problem despite scalable quantum computers not existing publicly?
+
+- A. Because AES is already broken
+- B. Because of "harvest now, decrypt later" — adversaries record encrypted traffic today to decrypt once quantum hardware arrives
+- C. Because Shor's runs on classical computers
+- D. Because PQC has already failed
+
+<details><summary>Answer</summary>
+
+**B.** "Harvest now, decrypt later" means long-secrecy data recorded today is already at risk once quantum hardware exists.
+
+</details>
+
+**Q7.** In the AI + blockchain table, which weak points does AI mainly help protect?
+
+- A. The hash chain itself
+- B. Smart contracts, wallets, exchanges, and human behavior
+- C. The distributed ledger's append-only property
+- D. The block timestamps
+
+<details><summary>Answer</summary>
+
+**B.** Blockchains aren't magically secure; the weak points are smart contracts, wallets, exchanges, and human behavior — where AI (anomaly detection, contract auditing) helps.
+
+</details>
+
+**Q8.** Why does the module say AI fits IoT security especially well?
+
+- A. IoT devices have abundant CPU and memory
+- B. The volume and variety of IoT telemetry exceed human capacity, and devices are numerous, resource-constrained, and rarely patched
+- C. IoT devices are never compromised
+- D. IoT traffic is always unencrypted and easy to read
+
+<details><summary>Answer</summary>
+
+**B.** IoT is enormous in number, resource-constrained, and rarely patched, and its telemetry exceeds human capacity — so AI anomaly detection and edge ML fit.
+
+</details>
+
+**Q9.** What makes an **APT** distinct, per the notes?
+
+- A. A loud, short-lived automated scan
+- B. A stealthy, well-resourced adversary that gains a foothold and stays hidden for months pursuing a specific objective
+- C. A signature-based virus
+- D. A single phishing email with no follow-up
+
+<details><summary>Answer</summary>
+
+**B.** An APT is a stealthy, well-resourced (often nation-state) adversary with long dwell time pursuing a specific objective, mapped to MITRE ATT&CK.
+
+</details>
+
+**Q10.** In a hybrid PQC handshake (Step 5), why run classical ECDH *and* a PQC KEM together?
+
+- A. To make the handshake faster
+- B. So the session is safe if *either* the classical or the new PQC scheme holds — protecting against quantum attacks and undiscovered PQC flaws
+- C. Because PQC alone is illegal
+- D. To avoid using AES entirely
+
+<details><summary>Answer</summary>
+
+**B.** Combining both secrets means if either holds, the session is safe — guarding against quantum attacks and any undiscovered flaw in the new PQC scheme.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** An org must migrate a large estate to PQC. According to the step-by-step, what is the first defensive step and what artifact does it produce?
+
+- A. Immediately switch every system to Kyber
+- B. Build a cryptographic bill of materials (CBOM) — inventory every library, cert, protocol, and device using RSA/ECC
+- C. Delete all TLS certificates
+- D. Deploy Grover-resistant hashes only
+
+<details><summary>Answer</summary>
+
+**B.** The defender first builds a CBOM inventorying every use of RSA/ECC (AI accelerates discovery) before crypto-agility and hybrid deployment.
+
+</details>
+
+**Q12.** In the 2024 incident cited, an employee transferred funds after a video call with deepfaked colleagues. Which offensive-AI capability is this, and what mitigation does the module stress?
+
+- A. Polymorphic malware; signature updates
+- B. Deepfake social engineering; out-of-band verification like call-backs and code words
+- C. AI-assisted fuzzing; patching firmware
+- D. Model extraction; rate-limiting
+
+<details><summary>Answer</summary>
+
+**B.** It's deepfake-enabled social engineering; the module stresses out-of-band verification (call-backs, code words) for high-value actions.
+
+</details>
+
+**Q13.** You must protect data with a long secrecy lifetime (root CAs, archived records) during PQC migration. What prioritization does the module recommend and why?
+
+- A. Migrate short-lived session data first
+- B. Prioritize long-lived secrets first because they're most exposed to "harvest now, decrypt later"
+- C. Prioritize IoT sensors first
+- D. Migrate nothing until quantum computers exist
+
+<details><summary>Answer</summary>
+
+**B.** Long-lived secrets are most exposed to harvest-now-decrypt-later, so they should be migrated first.
+
+</details>
+
+**Q14.** In the KEM lab, `assert alice_secret == bob_secret` passes. What "magic" does this prove, and why is it quantum-safe?
+
+- A. The secret was transmitted directly and encrypted with RSA
+- B. Both parties agreed on a secret without ever sending it; Kyber/ML-KEM is lattice-based so a quantum computer can't derive it from public data
+- C. The secret is stored on the blockchain
+- D. Grover's algorithm generated the key
+
+<details><summary>Answer</summary>
+
+**B.** Only public data (public key, ciphertext) crosses the wire; both derive the same secret without transmitting it, and lattice-based ML-KEM resists quantum attack.
+
+</details>
+
+**Q15.** A stealthy intruder abuses legitimate tools like PowerShell ("living off the land") and a service account authenticates to dozens of hosts at 3 a.m. Which defensive approach catches this, per the examples?
+
+- A. Known-malware signature matching
+- B. Behavioral analytics/UEBA that baselines normal account/host behavior and flags anomalies, mapped to MITRE ATT&CK
+- C. A next-gen firewall port block
+- D. Doubling the AES key size
+
+<details><summary>Answer</summary>
+
+**B.** Signature matching misses living-off-the-land attacks; XDR/SIEM behavioral analytics (UEBA) baseline normal behavior and flag the anomaly, mapping it to MITRE ATT&CK.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

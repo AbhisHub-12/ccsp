@@ -381,3 +381,224 @@ NORTHWIND RETAIL — COMPLIANCE SUMMARY
 **Further reading:** CompTIA Security+ SY0-701 Objective 5.4; NIST SP 800-53 (security & privacy controls); NIST Privacy Framework; GDPR (EU Regulation 2016/679); ISO/IEC 27001 (information security management).
 
 > 📝 **Exam tip:** If a question describes a company that *has* controls but got fined anyway, the lesson is almost always "compliance and security are different — and non-compliance consequences stack."
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** According to the module, compliance means which two things at the same time?
+
+- A. Buy insurance and pass a pen test
+- B. Follow the required rules AND be able to prove it with evidence
+- C. Encrypt data and segment the network
+- D. Hire an auditor and sign an NDA
+
+<details><summary>Answer</summary>
+
+**B.** Compliance is "follow the rule AND show your homework" — actually following the rules and proving it with documents and evidence.
+
+</details>
+
+**Q2.** Who is the "data subject"?
+
+- A. The party that decides why data is used
+- B. The living person the personal data is about
+- C. The cloud vendor processing the data
+- D. The regulator enforcing the law
+
+<details><summary>Answer</summary>
+
+**B.** The data subject is the living person the data is about — you, when a company holds your email or health records.
+
+</details>
+
+**Q3.** Which privacy right lets a data subject ask an organization to delete their personal data?
+
+- A. Right to portability
+- B. Right of access
+- C. Right to be forgotten
+- D. Right to attestation
+
+<details><summary>Answer</summary>
+
+**C.** The right to be forgotten (notably under GDPR) lets a data subject request deletion of their data under certain conditions.
+
+</details>
+
+**Q4.** A "data inventory" is best described as what?
+
+- A. A signed statement that controls are in place
+- B. A catalog of what personal data you hold, where it lives, and why
+- C. A schedule of automated encryption checks
+- D. A list of fines a regulator can impose
+
+<details><summary>Answer</summary>
+
+**B.** A data inventory catalogs what personal data you hold, where, and why — you can't protect data you don't know you have.
+
+</details>
+
+**Q5.** Which regime is a contractual standard rather than a government law?
+
+- A. GDPR
+- B. HIPAA
+- C. PCI DSS
+- D. All are government laws
+
+<details><summary>Answer</summary>
+
+**C.** PCI DSS is a standard enforced by the payment card industry through contracts, not a government law.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is the difference between due diligence and due care?
+
+- A. Due diligence is doing; due care is knowing
+- B. Due diligence is knowing (research your risk); due care is doing (take ongoing reasonable steps)
+- C. They are the same continuous activity
+- D. Due care happens only before signing a vendor
+
+<details><summary>Answer</summary>
+
+**B.** Due diligence is knowing your obligations/risk; due care is acting on them — together they show a reasonable person acted responsibly.
+
+</details>
+
+**Q7.** How does internal compliance reporting differ from external?
+
+- A. Internal is more formal and independently verified; external is a casual dashboard
+- B. Internal goes to management to find gaps and plan; external goes to regulators/auditors/customers and is more formal, often independently verified
+- C. Both go only to regulators
+- D. External reporting is the private diary; internal is the report card
+
+<details><summary>Answer</summary>
+
+**B.** Internal is the "private diary" for management; external is the "public report card" to outsiders, more formal and often third-party verified.
+
+</details>
+
+**Q8.** Why does the module say compliance is not the same as security?
+
+- A. Because compliance is always more expensive
+- B. Because passing an audit means following required rules and proving it, but controls can be present yet weak — you still need genuine protection
+- C. Because security laws do not require evidence
+- D. Because only security produces attestations
+
+<details><summary>Answer</summary>
+
+**B.** You want both; passing an audit doesn't automatically mean you're safe, since controls can be present but weak.
+
+</details>
+
+**Q9.** What distinguishes an attestation from an acknowledgement?
+
+- A. An attestation is a user accepting a policy; an acknowledgement is a signed audit
+- B. An attestation is a formal (often signed) statement that something is true; an acknowledgement is a person confirming they read and accepted a rule
+- C. They are two names for the same signed form
+- D. An acknowledgement is produced only by external auditors
+
+<details><summary>Answer</summary>
+
+**B.** Attestation asserts controls are in place; acknowledgement is a person confirming they read/accepted a rule (like signing the AUP).
+
+</details>
+
+**Q10.** In the controller/processor/subject roles, who is usually primarily accountable?
+
+- A. The data subject
+- B. The data processor
+- C. The data controller
+- D. No one is accountable
+
+<details><summary>Answer</summary>
+
+**C.** The controller decides the purpose and is usually the one primarily on the hook; the processor is accountable only for its part.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A company has all its required controls implemented but still gets fined after a violation. What is the lesson?
+
+- A. The controls were too expensive
+- B. Compliance and security are different, and non-compliance consequences can stack
+- C. They should have skipped the audit
+- D. Fines never apply to companies with controls
+
+<details><summary>Answer</summary>
+
+**B.** Having controls doesn't guarantee safety or compliance; a single failure can trigger fines, lawsuits, lost customers, and partner exits at once.
+
+</details>
+
+**Q12.** Northwind Retail sells to EU and US customers and accepts credit cards. Which regimes apply and why?
+
+- A. Only PCI DSS, because it accepts cards
+- B. GDPR (EU customers → global-reach law) and PCI DSS (accepts cards → contractual standard), possibly a US state privacy law
+- C. Only HIPAA, because it handles personal data
+- D. None, because it is a private company
+
+<details><summary>Answer</summary>
+
+**B.** EU customers pull in GDPR and card acceptance pulls in PCI DSS; a US state privacy law may also apply.
+
+</details>
+
+**Q13.** In the restaurant analogy for privacy roles, who is the "caterer hired to cook the menu"?
+
+- A. The data subject
+- B. The data controller
+- C. The data processor
+- D. The regulator
+
+<details><summary>Answer</summary>
+
+**C.** The processor is the caterer hired to cook; the controller (owner) decides the menu, and the data subject (guest) is whose meal it is.
+
+</details>
+
+**Q14.** A firm keeps all customer data forever "just in case." Why is this a compliance problem?
+
+- A. It improves the right to be forgotten
+- B. Hoarding data makes a breach worse and can itself break privacy law, which may require deletion after a maximum time
+- C. It satisfies data retention rules automatically
+- D. It reduces the data inventory burden
+
+<details><summary>Answer</summary>
+
+**B.** Retention rules can mandate deletion after a maximum period; keeping everything is a liability, not a safety net.
+
+</details>
+
+**Q15.** In a healthy compliance program, where should bad news about a control gap travel first, and why?
+
+- A. Straight to the external regulator, for transparency
+- B. Up internally to management so gaps get fixed before an external auditor or regulator finds them
+- C. To customers immediately via public disclosure
+- D. To the payment card industry only
+
+<details><summary>Answer</summary>
+
+**B.** Internal reporting is where problems should surface and get remediated first, before reaching the auditor or regulator on the external side.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

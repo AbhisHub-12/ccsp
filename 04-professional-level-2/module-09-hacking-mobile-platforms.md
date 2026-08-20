@@ -400,3 +400,224 @@ flowchart LR
 > 💡 **Tip:** When in doubt, classify any finding against the OWASP Mobile Top 10 first — it turns a vague "this seems bad" into a prioritized, reportable risk.
 
 **Further reading:** OWASP Mobile Top 10 and the OWASP Mobile Application Security Testing Guide (MASTG); NIST SP 800-124 (Guidelines for Managing the Security of Mobile Devices); MITRE ATT&CK for Mobile; Android Developer security docs and Apple Platform Security Guide.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does "sideloading" mean?
+
+- A. Installing an app from outside the official store
+- B. Running two apps at once
+- C. Rooting a device
+- D. Encrypting app data at rest
+
+<details><summary>Answer</summary>
+
+**A.** Sideloading is installing an app from outside the official store — a capability Android allows and iOS largely restricts.
+
+</details>
+
+**Q2.** Which Android package format is described as "basically a zip archive"?
+
+- A. IPA
+- B. Mach-O
+- C. APK
+- D. DEX
+
+<details><summary>Answer</summary>
+
+**C.** The APK (Android Package) is essentially a zip archive; it contains DEX bytecode. IPA and Mach-O are the iOS equivalents.
+
+</details>
+
+**Q3.** What does "smishing" refer to?
+
+- A. Phishing delivered via SMS text messages
+- B. A man-in-the-middle attack over Bluetooth
+- C. A malicious charging port
+- D. Escaping the app sandbox
+
+<details><summary>Answer</summary>
+
+**A.** Smishing is phishing delivered over SMS; it sits in the human layer of the attack surface.
+
+</details>
+
+**Q4.** Which tool is an all-in-one static + dynamic mobile app analysis platform run via Docker?
+
+- A. apktool
+- B. MobSF
+- C. Frida
+- D. mitmproxy
+
+<details><summary>Answer</summary>
+
+**B.** MobSF (Mobile Security Framework) is the all-in-one static+dynamic report tool; apktool decompiles, Frida instruments, mitmproxy proxies traffic.
+
+</details>
+
+**Q5.** In the MDM/UEM/MAM trio, which is best for BYOD because it leaves the personal phone untouched?
+
+- A. MDM
+- B. UEM
+- C. MAM
+- D. MTD
+
+<details><summary>Answer</summary>
+
+**C.** MAM (Mobile Application Management) manages only corporate apps/data — ideal for BYOD without touching the personal device.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** The notes describe a "core asymmetry" between Android and iOS attacks. What is it?
+
+- A. Android is harder to attack than iOS
+- B. Android's openness invites repackaging/sideloading, while iOS's lockdown pushes attackers toward jailbreaks, misconfiguration, and zero-days
+- C. iOS has no attack surface at all
+- D. Android apps cannot be reverse engineered
+
+<details><summary>Answer</summary>
+
+**B.** Android's openness invites repackaging and sideloading; iOS's lockdown pushes attackers toward jailbreaks, misconfiguration, and expensive zero-days.
+
+</details>
+
+**Q7.** Why is an accidentally `exported` Android component a security risk?
+
+- A. It slows down the app
+- B. It can be invoked directly by other apps, sometimes bypassing the login screen
+- C. It encrypts data twice
+- D. It disables the Play Store
+
+<details><summary>Answer</summary>
+
+**B.** A component marked `exported` can be invoked directly by other apps, sometimes bypassing the login screen — hence marking components `exported="false"` unless they must be public.
+
+</details>
+
+**Q8.** What is the security concern with iOS App Transport Security being misconfigured?
+
+- A. It exposes the Keychain to any app
+- B. Apps that disable certificate validation become MITM-vulnerable
+- C. It roots the device
+- D. It blocks all network traffic
+
+<details><summary>Answer</summary>
+
+**B.** ATS is Apple's policy forcing encrypted connections; disabling certificate validation makes an app vulnerable to man-in-the-middle attacks.
+
+</details>
+
+**Q9.** In the OWASP Mobile Top 10, which category covers secrets saved in plaintext on the device?
+
+- A. M1 Improper Credential Usage
+- B. M5 Insecure Communication
+- C. M9 Insecure Data Storage
+- D. M7 Insufficient Binary Protections
+
+<details><summary>Answer</summary>
+
+**C.** M9 Insecure Data Storage covers secrets saved in plaintext on the device; M1 is about how credentials are handled, M5 is about network traffic.
+
+</details>
+
+**Q10.** Why does the notes say a rooted or jailbroken device is refused by most banking and enterprise apps?
+
+- A. It runs too slowly
+- B. It breaks the trust model the OS depends on, removing the manufacturer's restrictions
+- C. It cannot connect to Wi-Fi
+- D. It automatically installs malware
+
+<details><summary>Answer</summary>
+
+**B.** Rooting/jailbreaking removes the manufacturer's restrictions and breaks the OS trust model, so banking/enterprise apps refuse to run.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** During dynamic testing, an app pins certificates so you can't read its HTTPS traffic through your proxy. Which tool/command from the notes bypasses this, and which OWASP risk does it demonstrate?
+
+- A. apktool `d` — demonstrates M9
+- B. objection `android sslpinning disable` — demonstrates M7 Insufficient Binary Protections
+- C. adb pull — demonstrates M1
+- D. MobSF upload — demonstrates M5
+
+<details><summary>Answer</summary>
+
+**B.** objection's `android sslpinning disable` (built on Frida) defeats pinning without a jailbreak, demonstrating M7 Insufficient Binary Protections.
+
+</details>
+
+**Q12.** A flashlight app requests SMS and Accessibility permissions and, once granted, silently forwards 2FA codes to a remote server. Which two concepts from the notes does this exemplify?
+
+- A. Sandboxing and jailbreaking
+- B. Permission abuse plus exfiltration to a C2 server
+- C. Certificate pinning and forward secrecy
+- D. UEM and conditional access
+
+<details><summary>Answer</summary>
+
+**B.** This is permission abuse (an app demanding unneeded permissions) followed by exfiltration to a command-and-control server.
+
+</details>
+
+**Q13.** In the malicious-APK attack chain, an attacker decompiles a legit app with apktool, injects code, then must do one required step before distribution. What is it, and why?
+
+- A. Encrypt the APK, because Android refuses unencrypted apps
+- B. Re-sign the APK with their own key, because Android requires every app to be signed
+- C. Upload it to the App Store, because that is the only distribution channel
+- D. Root the victim's phone remotely first
+
+<details><summary>Answer</summary>
+
+**B.** They must repackage and re-sign with their own key because Android requires every app to be signed before it can be installed.
+
+</details>
+
+**Q14.** The Pegasus example is cited for a specific reason. What key lesson does it teach?
+
+- A. Default passwords are the top mobile risk
+- B. Even a fully patched, non-jailbroken iPhone can fall to a well-funded attacker using zero-click, zero-day exploits
+- C. Rooting always leads to compromise
+- D. MAM fully protects BYOD devices
+
+<details><summary>Answer</summary>
+
+**B.** Pegasus used zero-click exploits — no tap required — showing even a patched, non-jailbroken iPhone can be compromised by unknown zero-day bugs.
+
+</details>
+
+**Q15.** You are enforcing that a device must be patched and not rooted before it can reach corporate email. Which organizational control from the notes is this?
+
+- A. MAM containerization
+- B. Conditional access
+- C. Certificate pinning
+- D. Binary obfuscation (R8/ProGuard)
+
+<details><summary>Answer</summary>
+
+**B.** Conditional access requires a device to be compliant (patched, not rooted) before it can reach corporate email or data.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

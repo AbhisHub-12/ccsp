@@ -426,3 +426,224 @@ flowchart TD
 **Further reading:** CompTIA Security+ SY0-701 Objective 4.5; NIST SP 800-41 (firewall policy); NIST SP 800-94 (IDS/IPS); NIST SP 800-53 (control catalog: SC, SI, AC families); RFC 7208 (SPF), RFC 6376 (DKIM), RFC 7489 (DMARC).
 
 > 📝 **Exam tip:** Read the scenario for the *symptom* — "users reach malware sites" → web/DNS filtering; "sensitive files leaving" → DLP; "attacker moving between hosts" → EDR/XDR + UBA; "spoofed sender emails" → SPF/DKIM/DMARC; "blocked traffic getting through" → firewall rule order/implicit deny.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does a firewall decide based on its rules?
+
+- A. Whether a file's hash has changed
+- B. Whether to allow or deny network traffic (by source/dest IP, port, protocol)
+- C. Whether an email sender is authorized
+- D. Whether a device is patched enough to join
+
+<details><summary>Answer</summary>
+
+**B.** A firewall permits or denies traffic matching source/destination IP, port, and protocol.
+
+</details>
+
+**Q2.** What is the key difference between an IDS and an IPS?
+
+- A. IDS blocks traffic; IPS only alerts
+- B. IDS alerts (passive); IPS sits inline and can block the traffic
+- C. They are the same, just different vendors
+- D. IDS works on email; IPS works on web
+
+<details><summary>Answer</summary>
+
+**B.** IDS = tells you (smoke detector); IPS = stops it (sprinkler, inline).
+
+</details>
+
+**Q3.** What does DNS filtering do?
+
+- A. Encrypts DNS queries end to end
+- B. Refuses to resolve known-bad domains, blocking threats at the name-lookup step
+- C. Signs outgoing mail
+- D. Checks device posture before network access
+
+<details><summary>Answer</summary>
+
+**B.** A filtering resolver won't look up known-bad domains — "a phone book that leaves out the scammers' numbers."
+
+</details>
+
+**Q4.** What does FIM (File Integrity Monitoring) do?
+
+- A. Blocks files from leaving the network
+- B. Takes cryptographic hashes of important files and re-checks them to detect unauthorized changes
+- C. Encrypts files at rest
+- D. Quarantines infected email
+
+<details><summary>Answer</summary>
+
+**B.** FIM is a detective control — a "wax seal" that tells you a file was altered by comparing hashes.
+
+</details>
+
+**Q5.** Which three email standards work together against spoofing?
+
+- A. TLS, IPsec, SSH
+- B. SPF, DKIM, DMARC
+- C. SELinux, GPO, NAC
+- D. EDR, XDR, UBA
+
+<details><summary>Answer</summary>
+
+**B.** SPF says who can send, DKIM proves integrity, DMARC decides what to do when a check fails.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** A firewall reads its ACL top-to-bottom and stops at the first match. What is the "implicit deny"?
+
+- A. A rule that allows all traffic by default
+- B. The default drop at the end — anything not explicitly allowed is dropped
+- C. A rule that logs but never blocks
+- D. A signature that matches known-bad traffic
+
+<details><summary>Answer</summary>
+
+**B.** Good firewalls end with an implicit deny: the bouncer's default answer is "no."
+
+</details>
+
+**Q7.** How does signature-based detection differ from anomaly/trend-based detection?
+
+- A. Signature learns a baseline; anomaly matches known patterns
+- B. Signature matches known-bad patterns (blind to zero-days); anomaly learns a baseline and flags deviations (more false positives)
+- C. Both catch zero-days equally well
+- D. Anomaly-based needs constant signature updates
+
+<details><summary>Answer</summary>
+
+**B.** Signatures are accurate for known threats but miss zero-days; anomaly detection can catch unknowns but raises more false positives.
+
+</details>
+
+**Q8.** In the SPF/DKIM/DMARC trio, what does DMARC specifically add?
+
+- A. It lists which servers may send for the domain
+- B. It cryptographically signs each message
+- C. It tells receivers what to do when SPF/DKIM fail and sends reports back (p=none/quarantine/reject)
+- D. It encrypts the message body
+
+<details><summary>Answer</summary>
+
+**C.** DMARC sets the policy and reporting; it relies on SPF or DKIM aligning with the From domain.
+
+</details>
+
+**Q9.** How does an NGFW differ from a plain packet-filtering firewall?
+
+- A. NGFW is stateless and faster
+- B. NGFW adds deep packet inspection, app awareness, and IPS — it sees which app is talking, not just the port
+- C. NGFW only inspects HTTP requests
+- D. NGFW cannot remember past connections
+
+<details><summary>Answer</summary>
+
+**B.** A packet filter glances at the wristband; an NGFW recognizes the face and remembers what it did.
+
+</details>
+
+**Q10.** What does NAC check before letting a device join the network?
+
+- A. The device's hash fingerprint
+- B. A posture/health check — patched, antivirus running, approved device (often via 802.1X)
+- C. The user's email authentication
+- D. Whether the file left the network
+
+<details><summary>Answer</summary>
+
+**B.** NAC is a "doctor's checkup at the door"; failing devices go to a remediation/quarantine VLAN.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Users report that traffic which *should* be blocked is still getting through the firewall. What does the module say to suspect first?
+
+- A. A failed DKIM signature
+- B. Rule order (a broad allow above a specific deny) or a missing implicit-deny
+- C. SELinux set to Permissive
+- D. An out-of-date NetFlow collector
+
+<details><summary>Answer</summary>
+
+**B.** First-match top-down means a broad allow can cancel a later deny; also check for a missing default-deny.
+
+</details>
+
+**Q12.** An attacker forges the CEO's email to trick finance into wiring money. Which single change most directly stops the fake message from reaching the inbox?
+
+- A. Setting DMARC from `p=none` to `p=reject` (with SPF/DKIM published)
+- B. Turning on FIM for the mail server
+- C. Adding a WAF in front of the mail server
+- D. Enabling SELinux Enforcing
+
+<details><summary>Answer</summary>
+
+**A.** With SPF/DKIM published, moving DMARC to `p=reject` makes the receiver refuse spoofed mail that fails alignment.
+
+</details>
+
+**Q13.** An attacker breaks in through one machine, then spends weeks jumping host to host (a Word doc launching PowerShell launching scans). Which tools combine to surface this as one clear incident?
+
+- A. Web filter + DNS filtering
+- B. SPF + DKIM + DMARC
+- C. EDR/XDR (recording the behavioral chain) tied to UBA (flagging odd logins)
+- D. FIM + benchmark scanning
+
+<details><summary>Answer</summary>
+
+**C.** EDR/XDR records the event chain and XDR/UBA correlate it with anomalous logins to make lateral movement one alert.
+
+</details>
+
+**Q14.** A new blocking tool (DLP or IPS) keeps interrupting legitimate work when first turned on. What is the module's recommended rollout approach?
+
+- A. Disable it until users complain less
+- B. Deploy it in monitor/log-only mode first, tune out false alarms, then switch to enforce
+- C. Set it to the strictest mode immediately for safety
+- D. Replace it with an anomaly-only engine
+
+<details><summary>Answer</summary>
+
+**B.** The golden rule: roll out blocking tools (DLP, IPS, DMARC, NAC) in monitor mode first, tune, then enforce.
+
+</details>
+
+**Q15.** A single IPS is deployed on a SPAN/mirror port, and attacks are being detected but not blocked. Why, and what's the fix?
+
+- A. The IPS signature list is empty; update it
+- B. An IPS on a mirror port can only alert (out-of-band); to block, it must be placed inline in the traffic path
+- C. SELinux is in Permissive mode; set it to Enforcing
+- D. The firewall's implicit deny is missing
+
+<details><summary>Answer</summary>
+
+**B.** Only an inline device can drop packets; on a SPAN port the IPS behaves like an IDS and merely alerts.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

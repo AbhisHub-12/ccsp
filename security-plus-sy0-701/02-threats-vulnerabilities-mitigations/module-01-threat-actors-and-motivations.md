@@ -394,3 +394,224 @@ This table collects every term from the module in one place for quick review:
 **Further reading:** CompTIA Security+ SY0-701 Objective 2.1; NIST SP 800-30 (Guide for Conducting Risk Assessments); NIST SP 800-150 (Guide to Cyber Threat Information Sharing); MITRE ATT&CK framework and threat-group profiles.
 
 > 📝 **Exam tip:** when a question describes an attacker's behavior without naming the type, decode the **attributes** (funding, sophistication, internal/external) and the **motivation** — those two clues pin down the actor almost every time.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is CompTIA's current name for the old term "script kiddie"?
+
+- A. Hacktivist
+- B. Unskilled attacker
+- C. Insider threat
+- D. Nation-state actor
+
+<details><summary>Answer</summary>
+
+**B.** "Unskilled attacker" is CompTIA's current name for someone who runs tools others built.
+
+</details>
+
+**Q2.** What does APT stand for?
+
+- A. Advanced Penetration Tool
+- B. Automated Persistent Threat
+- C. Advanced Persistent Threat
+- D. Active Perimeter Test
+
+<details><summary>Answer</summary>
+
+**C.** APT = Advanced Persistent Threat: advanced tools, persistent hidden access, a deliberate threat — the signature move of nation-states.
+
+</details>
+
+**Q3.** Which threat actor's defining trait is that they already have legitimate access?
+
+- A. Hacktivist
+- B. Organized crime
+- C. Insider threat
+- D. Nation-state
+
+<details><summary>Answer</summary>
+
+**C.** An insider threat's defining trait is access — they're already inside your walls with valid credentials.
+
+</details>
+
+**Q4.** What primarily motivates a hacktivist?
+
+- A. Financial gain
+- B. Political, social, or ideological beliefs
+- C. Espionage for a government
+- D. Curiosity with borrowed tools
+
+<details><summary>Answer</summary>
+
+**B.** A hacktivist (hacker + activist) attacks to push a cause; their motivation is beliefs, not money.
+
+</details>
+
+**Q5.** What is Shadow IT?
+
+- A. A government spy agency
+- B. Technology used inside a company without IT/security approval or knowledge
+- C. A criminal ransomware affiliate program
+- D. A malicious insider stealing data
+
+<details><summary>Answer</summary>
+
+**B.** Shadow IT is unapproved hardware/software/cloud used inside the org; it's a risk *source*, not a plotting attacker.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Which three attributes describe any threat actor?
+
+- A. Speed, stealth, and skill
+- B. Internal/external, resources/funding, and sophistication/capability
+- C. Motive, means, and opportunity
+- D. Age, location, and budget
+
+<details><summary>Answer</summary>
+
+**B.** The notes describe actors with three attributes: internal vs. external, resources/funding, and level of sophistication/capability.
+
+</details>
+
+**Q7.** Why does the module warn that "the same technique can serve different motives"?
+
+- A. Because techniques are always financially motivated
+- B. Because ransomware could be money for a criminal but chaos/disruption for a nation-state
+- C. Because motivations don't matter on the exam
+- D. Because only nation-states use ransomware
+
+<details><summary>Answer</summary>
+
+**B.** Ransomware is a technique; the motive varies (financial gain vs. disruption), so exam questions test the *why*, not just the *what*.
+
+</details>
+
+**Q8.** Which two of the six actor types start *outside* your walls by default?
+
+- A. Insider threat and shadow IT
+- B. Hacktivist and unskilled attacker
+- C. Nation-state and organized crime
+- D. Organized crime and insider threat
+
+<details><summary>Answer</summary>
+
+**C.** Per the table, only nation-state and organized crime are external by default; hacktivists are usually external, unskilled can be either, and insiders/shadow IT are internal.
+
+</details>
+
+**Q9.** What is Ransomware-as-a-Service (RaaS) and which actor is associated with it?
+
+- A. A free antivirus service used by hacktivists
+- B. A business model where organized-crime groups rent ransomware kits to affiliates
+- C. A nation-state espionage program
+- D. A cloud backup service for insiders
+
+<details><summary>Answer</summary>
+
+**B.** RaaS is organized crime renting out attack kits like a software company rents its product.
+
+</details>
+
+**Q10.** What is an IOC (Indicator of Compromise)?
+
+- A. A motivation category
+- B. A technical clue like an IP, hash, or domain that signals malicious activity
+- C. A type of insider threat
+- D. A threat-modeling framework
+
+<details><summary>Answer</summary>
+
+**B.** An IOC is a technical clue (IP, file hash, domain) an attacker leaves behind, fed into defenses to flag known-attacker activity.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A scenario describes custom, stealthy malware living in a defense firm's network for 8 months, quietly copying design files. Which actor and motivation?
+
+- A. Hacktivist / political beliefs
+- B. Unskilled attacker / financial gain
+- C. Nation-state (APT) / espionage
+- D. Insider threat / revenge
+
+<details><summary>Answer</summary>
+
+**C.** Very high funding + very high sophistication + long stealthy access + copying design files points to a nation-state APT motivated by espionage.
+
+</details>
+
+**Q12.** A database admin about to be laid off copies the customer database to sell and scripts the backups to delete after their last day. Why does the module say no firewall stops this?
+
+- A. Firewalls can't inspect encrypted traffic
+- B. The threat is a malicious insider whose defining trait is legitimate access, needing least privilege, monitoring, and offboarding
+- C. The attacker is a nation-state APT
+- D. The backups were never taken
+
+<details><summary>Answer</summary>
+
+**B.** A malicious insider already has valid access inside the perimeter, so perimeter controls don't help — least privilege, monitoring, and proper offboarding do.
+
+</details>
+
+**Q13.** Against a patient, stealthy nation-state APT, why is prevention alone insufficient?
+
+- A. Prevention is too expensive
+- B. The attack is designed to stay silent, so you also need detection over time (logging and hunting for unusual activity)
+- C. APTs never use phishing
+- D. Firewalls block all APTs automatically
+
+<details><summary>Answer</summary>
+
+**B.** The whole attack is engineered to be quiet, so you need detection over time — logging and threat hunting — not just preventive controls.
+
+</details>
+
+**Q14.** A small online shop has a limited budget. Per the module's guidance, which spending priority is the mistake?
+
+- A. Patch management plus user training
+- B. Blowing the budget on nation-state-grade defenses while ignoring phishing
+- C. Backups plus an incident response plan
+- D. Basic security hygiene
+
+<details><summary>Answer</summary>
+
+**B.** Over-defending against the wrong (unrealistic) actor while ignoring the likely one (phishing) is spending in the wrong place.
+
+</details>
+
+**Q15.** A group announces on social media it will "take down" a company's site to protest its environmental record, then floods it with traffic. Which defense does the profile point directly to?
+
+- A. Counter-espionage and threat intelligence
+- B. DDoS mitigation / CDN
+- C. Offline immutable backups
+- D. Air-gapping the network
+
+<details><summary>Answer</summary>
+
+**B.** A low-funded, DDoS-focused hacktivist profile points directly at DDoS mitigation / CDN — the profile itself names the defense.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -425,3 +425,224 @@ flowchart LR
 **Further reading:** CompTIA Security+ SY0-701 Objective 3.2; NIST SP 800-41 (Guidelines on Firewalls and Firewall Policy); NIST SP 800-207 (Zero Trust Architecture); IEEE 802.1X and RFC 3748 (EAP); RFC 4301 (IPSec architecture).
 
 > 📝 **Exam tip:** When a question describes a device that only *watches* or *alerts*, it's an **IDS / passive / tap**; if it *blocks* traffic in the path, it's an **IPS / active / inline**. This active-vs-passive, inline-vs-tap distinction is a favorite SY0-701 trap.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is a screened subnet (DMZ)?
+
+- A. The trusted internal zone where employee databases live
+- B. A semi-trusted zone between the internet and internal network, hosting public-facing servers
+- C. The untrusted internet itself
+- D. A management-only zone for admin interfaces
+
+<details><summary>Answer</summary>
+
+**B.** The DMZ is the semi-trusted buffer for public-facing servers, sitting between the untrusted internet and the trusted internal zone.
+
+</details>
+
+**Q2.** In 802.1X, which role makes the final yes/no authentication decision?
+
+- A. The supplicant
+- B. The authenticator
+- C. The authentication server (usually RADIUS)
+- D. The reverse proxy
+
+<details><summary>Answer</summary>
+
+**C.** The authentication server (typically RADIUS) makes the accept/reject call; the supplicant asks in and the authenticator is the gatekeeper.
+
+</details>
+
+**Q3.** Which device is described as active and inline, able to drop a bad packet mid-flight?
+
+- A. IDS
+- B. Sensor
+- C. IPS
+- D. Tap
+
+<details><summary>Answer</summary>
+
+**C.** An IPS is active + inline, so it can block in real time; an IDS is passive + tap and only alerts.
+
+</details>
+
+**Q4.** What does a jump server (bastion host) provide?
+
+- A. A single hardened gateway host admins connect through to reach sensitive systems
+- B. A pool of back-end servers for load distribution
+- C. An encrypted tunnel for site-to-site links
+- D. A copy of mirrored traffic for the SIEM
+
+<details><summary>Answer</summary>
+
+**A.** A jump server funnels all admin access through one heavily-watched, audited door instead of connecting straight to every server.
+
+</details>
+
+**Q5.** A WAF is a specialized firewall at which layer, protecting what specifically?
+
+- A. Layer 4, protecting IP/port rules
+- B. Layer 7, protecting web applications from SQLi and XSS
+- C. Layer 2, protecting switch ports
+- D. Layer 3, protecting routing tables
+
+<details><summary>Answer</summary>
+
+**B.** A WAF is a Layer 7 firewall protecting web apps specifically, stopping attacks like SQL injection and cross-site scripting.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does device placement matter so much for a security appliance?
+
+- A. It determines the appliance's purchase cost
+- B. Placement decides what traffic the device can even see, and you can't protect traffic you can't see
+- C. It sets the device's failure mode automatically
+- D. It changes whether the device is active or passive
+
+<details><summary>Answer</summary>
+
+**B.** A firewall at the internet edge protects everything behind it; the same firewall between two departments only covers that one boundary — placement dictates visibility.
+
+</details>
+
+**Q7.** A boundary must keep business running even if the security device crashes. Which failure mode fits, and what does it prioritize?
+
+- A. Fail-closed, prioritizing confidentiality
+- B. Fail-open, prioritizing availability
+- C. Fail-closed, prioritizing availability
+- D. Fail-open, prioritizing confidentiality
+
+<details><summary>Answer</summary>
+
+**B.** Fail-open keeps traffic flowing when the device dies, prioritizing availability — at the cost of quietly turning off protection.
+
+</details>
+
+**Q8.** How does a Layer 7 firewall differ from a Layer 4 firewall?
+
+- A. Layer 7 is faster but blind to content
+- B. Layer 7 inspects application data (HTTP, DNS, SQL) and can block a specific malicious request inside allowed traffic
+- C. Layer 7 only reads IP, port, and protocol
+- D. Layer 4 understands application-layer content
+
+<details><summary>Answer</summary>
+
+**B.** Layer 4 reads the "envelope" (IP/port/protocol); Layer 7 opens the letter and understands the application content.
+
+</details>
+
+**Q9.** What distinguishes an inline device from a tap/monitor device?
+
+- A. Inline gets only a copy of traffic; a tap sits in the path
+- B. Inline sits in the path and can block but is a single point of failure; a tap gets a copy and can't block
+- C. Both sit in the path and both can block
+- D. Neither can see traffic content
+
+<details><summary>Answer</summary>
+
+**B.** Inline devices sit directly in the traffic path (can block, but if they die traffic stops); taps get a side-channel copy and never slow or stop the live path.
+
+</details>
+
+**Q10.** Why did enterprises adopt SASE over the classic "everyone VPNs back to headquarters" model?
+
+- A. SASE requires all traffic to route through a central data center
+- B. SASE merges SD-WAN networking with cloud security so users hit a nearby edge, avoiding the slow "trombone" backhaul
+- C. SASE is a Layer 4-only appliance that is cheaper to buy
+- D. SASE replaces the need for any authentication
+
+<details><summary>Answer</summary>
+
+**B.** SASE is cloud-delivered, converging SD-WAN and security at a nearby PoP with zero-trust, eliminating the costly trombone effect of backhauling cloud traffic.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** WannaCry and NotPetya caused catastrophic damage largely because victim networks shared what architectural weakness?
+
+- A. Over-reliance on Layer 7 firewalls
+- B. They were flat with no internal segmentation, letting malware move sideways freely
+- C. They used fail-closed firewalls that caused outages
+- D. They exposed only port 443 to the internet
+
+<details><summary>Answer</summary>
+
+**B.** Flat networks with no segmentation let the malware spread laterally to thousands of machines; segmented orgs contained the damage to one zone.
+
+</details>
+
+**Q12.** In the step-by-step traffic journey, a public web server needs data from the internal database. How is that connection handled?
+
+- A. The database is placed in the DMZ for direct internet access
+- B. A narrow connection through the internal firewall on only the exact port/host; the DB is never directly reachable from the internet
+- C. The web server tunnels a VPN straight to the database
+- D. The load balancer forwards internet traffic directly to the DB
+
+<details><summary>Answer</summary>
+
+**B.** The web-to-DB link is a tightly-controlled narrow rule through the internal firewall; the database stays deep in the internal zone, never internet-facing.
+
+</details>
+
+**Q13.** During the lab validation, an nmap scan from the "internet" segment reaches the internal database. What is the most likely cause?
+
+- A. The IDS was placed inline instead of on a tap
+- B. An early `allow` rule shadows a later `deny` — check default-deny rule ordering
+- C. The jump server was misconfigured
+- D. TLS was not terminated at the reverse proxy
+
+<details><summary>Answer</summary>
+
+**B.** The notes say if the DB answers the internet scan, re-check default-deny rule ordering — an early allow can shadow a later deny.
+
+</details>
+
+**Q14.** You need to connect two whole office sites and secure ALL IP traffic between them. Which tunneling choice fits, and in which mode?
+
+- A. TLS VPN over port 443
+- B. IPSec in tunnel mode (site-to-site standard, protects the whole packet)
+- C. IPSec in transport mode (payload only)
+- D. SD-WAN with no encryption
+
+<details><summary>Answer</summary>
+
+**B.** IPSec secures all IP traffic at the network layer; tunnel mode protects the whole packet and is the standard for site-to-site links.
+
+</details>
+
+**Q15.** A recurring breach pattern has RDP on port 3389 exposed to the internet. What is the module's architectural fix?
+
+- A. Switch the firewall to fail-open so RDP always works
+- B. Put admin services in a protected zone, expose nothing administrative to the internet, and require VPN + jump server
+- C. Move the RDP host into the DMZ alongside web servers
+- D. Replace RDP with a Layer 4 firewall rule allowing all inbound
+
+<details><summary>Answer</summary>
+
+**B.** Never expose management directly; protect it in an internal zone and require admins to enter via VPN plus a jump server.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

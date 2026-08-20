@@ -505,3 +505,224 @@ Classify each item as **Policy / Standard / Procedure / Guideline**. For the rol
 **Further reading:** CompTIA Security+ SY0-701 Exam Objectives (Objective 5.1); NIST Cybersecurity Framework 2.0 (Govern function); NIST SP 800-53 Rev. 5; ISO/IEC 27001 and 27002 (ISMS and controls); EU GDPR (controller/processor roles).
 
 > 📝 **Exam tip:** For any 5.1 question, silently scan for the trigger word — "must/required" (policy or standard), "steps" (procedure), "recommended/optional" (guideline) — and for role questions ask "who *decides*" (owner/controller) versus "who *does the hands-on work*" (custodian/steward/processor). Those two habits earn most of the governance points.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** In the governance document ladder, which one is optional (not mandatory)?
+
+- A. Policy
+- B. Standard
+- C. Procedure
+- D. Guideline
+
+<details><summary>Answer</summary>
+
+**D.** A guideline is recommended, optional advice; policies, standards, and procedures are all mandatory.
+
+</details>
+
+**Q2.** What does an Acceptable Use Policy (AUP) define?
+
+- A. Approved encryption algorithms and key lengths
+- B. The permitted and prohibited use of company systems, networks, and data
+- C. The step-by-step onboarding recipe
+- D. How often documents are revised
+
+<details><summary>Answer</summary>
+
+**B.** The AUP is a directive policy telling employees how they may and may not use company systems and data; users usually sign it.
+
+</details>
+
+**Q3.** Which document type is a numbered, step-by-step recipe for a task?
+
+- A. Policy
+- B. Standard
+- C. Procedure
+- D. Guideline
+
+<details><summary>Answer</summary>
+
+**C.** A procedure gives exact, repeatable numbered steps; policies and standards do not contain the step list.
+
+</details>
+
+**Q4.** A data owner is best described as which of the following?
+
+- A. The vendor that processes data on instructions
+- B. The senior person accountable for a dataset who sets its classification and access
+- C. The DBA who runs the day-to-day backups
+- D. The regulator that imposes rules from outside
+
+<details><summary>Answer</summary>
+
+**B.** The data owner is the accountable senior role that sets classification and who may access the dataset.
+
+</details>
+
+**Q5.** GDPR is cited as the classic example of which type of external consideration?
+
+- A. Industry
+- B. Global reach (geographic)
+- C. Local-only
+- D. Contractual/legal only
+
+<details><summary>Answer</summary>
+
+**B.** GDPR is the classic "global reach" example — it applies to anyone handling EU residents' data regardless of where the company sits.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does a standard relate to a policy?
+
+- A. A standard replaces the policy once written
+- B. A standard is optional advice supporting the policy
+- C. A standard takes a vague policy and makes it concrete and measurable
+- D. A standard is broader than the policy
+
+<details><summary>Answer</summary>
+
+**C.** If the policy says "lock the door," the standard says "use the deadbolt" — it makes the policy specific and measurable.
+
+</details>
+
+**Q7.** What is the key difference between a data controller and a data processor?
+
+- A. The controller acts on instructions; the processor decides the purpose
+- B. The controller decides why and how personal data is used; the processor handles it on the controller's behalf
+- C. They are the same role under GDPR
+- D. The processor is always the senior accountable party
+
+<details><summary>Answer</summary>
+
+**B.** Controller decides the purpose; processor acts on the controller's instructions (often a vendor/cloud provider).
+
+</details>
+
+**Q8.** How does BC differ from DR?
+
+- A. BC restores the IT; DR keeps the business running
+- B. BC keeps the business functions running; DR restores the IT systems and data, and is a subset of BC
+- C. They are unrelated plans
+- D. DR is broader and contains BC
+
+<details><summary>Answer</summary>
+
+**B.** BC keeps the business operating; DR restores the technology and lives inside BC.
+
+</details>
+
+**Q9.** What is the trade-off of centralized governance versus decentralized?
+
+- A. Centralized is flexible and fast; decentralized is consistent
+- B. Centralized is consistent and easier to stay compliant but less flexible; decentralized is flexible but inconsistent and harder to audit
+- C. Both are equally flexible and consistent
+- D. Decentralized is always the more compliant choice
+
+<details><summary>Answer</summary>
+
+**B.** Centralized gives uniform control at the cost of local flexibility; decentralized gives autonomy at the cost of consistency.
+
+</details>
+
+**Q10.** Why does the module say a policy nobody has reviewed in five years is nearly as bad as no policy?
+
+- A. Because unreviewed policies are automatically illegal
+- B. Because governance documents are living things that need revision after new threats, laws, audits, or incidents
+- C. Because old policies cost more to store
+- D. Because guidelines expire after five years
+
+<details><summary>Answer</summary>
+
+**B.** Revision keeps documents current; without monitoring and revision they drift out of date and out of compliance.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A company has a written offboarding procedure and access-control standard, but a departing engineer's cloud accounts stayed live and were later used to steal data. What actually failed?
+
+- A. A missing incident response policy
+- B. Missing monitoring/enforcement of an existing procedure, plus an unclear data owner to trigger removal
+- C. The encryption standard was too weak
+- D. Governance was too centralized
+
+<details><summary>Answer</summary>
+
+**B.** The documents existed; the failure was no monitoring/enforcement and an unclear owner — governance is only as strong as its follow-through.
+
+</details>
+
+**Q12.** Classify: "To reset a locked account: 1) verify identity, 2) reset in AD, 3) log the ticket."
+
+- A. Policy
+- B. Standard
+- C. Procedure
+- D. Guideline
+
+<details><summary>Answer</summary>
+
+**C.** Exact numbered executable steps are the tell-tale sign of a procedure.
+
+</details>
+
+**Q13.** A US company with centralized governance expands into the EU and GDPR forces new requirements. What does the module say the security committee should do?
+
+- A. Let the EU office go decentralized with its own policy set
+- B. Update the central policies so one auditable standard still satisfies the new regulatory/legal requirements
+- C. Ignore GDPR since the company is US-based
+- D. Replace all policies with guidelines
+
+<details><summary>Answer</summary>
+
+**B.** The committee revises the central policies rather than fragmenting, keeping one auditable standard while meeting GDPR — outside forces driving revision.
+
+</details>
+
+**Q14.** You are handed a document skeleton with Purpose, Scope, Policy statements, Roles, Compliance, and Review cycle — but NO numbered steps. What is it, and how do you know?
+
+- A. A procedure, because it lists roles
+- B. A policy, because the absence of step-by-step instructions distinguishes it from a procedure
+- C. A playbook, because it has a review cycle
+- D. A guideline, because it is optional
+
+<details><summary>Answer</summary>
+
+**B.** A policy skeleton has no step list; those live in the procedure, which is how you tell them apart on the exam.
+
+</details>
+
+**Q15.** In the NIST CSF 2.0, which function corresponds directly to the subject of this module (policies, roles, oversight)?
+
+- A. Identify
+- B. Protect
+- C. Govern
+- D. Recover
+
+<details><summary>Answer</summary>
+
+**C.** The brand-new Govern function covers policies, roles, and oversight — exactly this module; Recover maps to BC/DR and Detect to monitoring.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

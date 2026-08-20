@@ -357,3 +357,224 @@ The pattern across every protocol: **disable what you don't need, kill anonymous
 - ✅ **Always authorized:** these techniques are legal only against systems you own or are contracted to test.
 
 **Further reading:** OWASP Testing Guide (Information Gathering & Enumeration); NIST SP 800-115 (*Technical Guide to Information Security Testing and Assessment*); MITRE ATT&CK tactic **Discovery (TA0007)** and techniques such as Network Service Discovery; vendor hardening guides for Microsoft Active Directory and SNMPv3.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Enumeration is best described as which activity level?
+
+- A. Mostly passive
+- B. Active and deep
+- C. Purely offline
+- D. Broad but never logged
+
+<details><summary>Answer</summary>
+
+**B.** Enumeration is active and deep — you make real connections to extract named resources, so it's noisier and more likely to be logged.
+
+</details>
+
+**Q2.** On which UDP port does SNMP run?
+
+- A. 25
+- B. 53
+- C. 161
+- D. 389
+
+<details><summary>Answer</summary>
+
+**C.** SNMP runs on UDP 161; 25 is SMTP, 53 is DNS, and 389 is LDAP.
+
+</details>
+
+**Q3.** What are the two default SNMP community strings?
+
+- A. `admin` and `root`
+- B. `public` and `private`
+- C. `read` and `write`
+- D. `open` and `closed`
+
+<details><summary>Answer</summary>
+
+**B.** SNMP ships with defaults `public` (read-only) and `private` (read-write).
+
+</details>
+
+**Q4.** Which SMTP commands can confirm which usernames exist?
+
+- A. `HELO` / `MAIL`
+- B. `GET` / `POST`
+- C. `VRFY` / `EXPN` / `RCPT TO`
+- D. `AXFR` / `IXFR`
+
+<details><summary>Answer</summary>
+
+**C.** `VRFY`, `EXPN`, and `RCPT TO` can validate usernames on an SMTP server.
+
+</details>
+
+**Q5.** What does the acronym MIB stand for in SNMP enumeration?
+
+- A. Machine Identity Base
+- B. Management Information Base
+- C. Master Index Block
+- D. Monitored IP Broadcast
+
+<details><summary>Answer</summary>
+
+**B.** MIB is the Management Information Base — the tree of data an SNMP device exposes.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does enumeration differ from scanning, per the notes?
+
+- A. Enumeration finds which ports are open; scanning reads named resources behind them
+- B. Scanning finds which hosts/ports are open; enumeration extracts named resources behind those services
+- C. They are identical phases
+- D. Enumeration is passive; scanning is active
+
+<details><summary>Answer</summary>
+
+**B.** Scanning answers "which hosts/ports are open"; enumeration goes deeper to extract named users, shares, and details.
+
+</details>
+
+**Q7.** Why is an LDAP anonymous bind dangerous?
+
+- A. It floods the directory with requests
+- B. It lets an attacker query the directory without credentials and harvest every username, email, and group
+- C. It encrypts the directory so admins lose access
+- D. It only reveals the server's OS version
+
+<details><summary>Answer</summary>
+
+**B.** If LDAP allows connecting without credentials, an attacker can dump the whole directory — users, emails, groups.
+
+</details>
+
+**Q8.** What does an NTP `monlist` query reveal, and why is it useful to an attacker?
+
+- A. The server's password hashes
+- B. A list of recently connected hosts, revealing internal IPs
+- C. The DNS zone records
+- D. Open TCP ports on the target
+
+<details><summary>Answer</summary>
+
+**B.** `monlist` returns recently connected hosts, exposing internal IP addresses.
+
+</details>
+
+**Q9.** Why does the module say "defaults are the enemy"?
+
+- A. Default installations are slower
+- B. Default SNMP strings, anonymous LDAP binds, and open DNS zone transfers cause most real-world leaks — and all are free to fix
+- C. Defaults use too much memory
+- D. Defaults disable logging automatically
+
+<details><summary>Answer</summary>
+
+**B.** The three most common real-world leaks (default SNMP strings, anonymous LDAP binds, open zone transfers) all stem from unchanged defaults and are free to fix.
+
+</details>
+
+**Q10.** Because enumeration is active, what advantage does that give defenders?
+
+- A. It's impossible for attackers to attempt
+- B. It generates connections and logs, so good monitoring can catch it
+- C. It only works over encrypted channels
+- D. It never touches the target
+
+<details><summary>Answer</summary>
+
+**B.** Active enumeration produces connections and log entries, so monitoring can detect bursts of failed binds, repeated `VRFY`, or MIB walks.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the lab, `enum4linux -a` returns users `msfadmin` and `user` plus a writable `tmp` share. Why do these two findings matter differently?
+
+- A. Both are harmless
+- B. Usernames feed password attacks; the writable share is a potential foothold
+- C. The share is harmless but usernames crash the server
+- D. Both only reveal the OS version
+
+<details><summary>Answer</summary>
+
+**B.** Recovered usernames become targets for password attacks, while a writable share is a candidate foothold.
+
+</details>
+
+**Q12.** A DNS server permits an unrestricted `AXFR`. What is the single-command danger?
+
+- A. It reveals the SNMP community string
+- B. One `dig axfr` can return every server, mail host, and dev box — a ready-made target list
+- C. It exposes the LDAP base DN only
+- D. It floods the SMTP queue
+
+<details><summary>Answer</summary>
+
+**B.** An open zone transfer hands over the entire hostname map in one request — a ready-made target list.
+
+</details>
+
+**Q13.** In the SMTP sequence diagram, the server replies `250 root exists` to `VRFY root` but `550 unknown user` to `VRFY alice`. What is the attacker building?
+
+- A. A DNS cache
+- B. A validated list of real accounts
+- C. A list of open ports
+- D. A MIB tree
+
+<details><summary>Answer</summary>
+
+**B.** Differing responses for valid vs. invalid users let the attacker build a validated list of real accounts (for password-spraying).
+
+</details>
+
+**Q14.** You want to defend SMTP against `VRFY` enumeration. Which measure fits, per the countermeasures table?
+
+- A. Change the community string to SNMPv3
+- B. Disable `VRFY`/`EXPN` and return identical responses for valid vs. invalid recipients
+- C. Enable anonymous binds
+- D. Allow `AXFR` only to secondaries
+
+<details><summary>Answer</summary>
+
+**B.** Disabling `VRFY`/`EXPN` and returning identical responses (plus rate limiting) defeats SMTP user enumeration.
+
+</details>
+
+**Q15.** In `snmpwalk -v2c -c public 192.168.56.101`, what do the `-v2c` and `-c public` arguments specify?
+
+- A. Verbose level 2 and a capture file named public
+- B. SNMP version and the community string
+- C. A port range and a wordlist
+- D. The scan timing and the output format
+
+<details><summary>Answer</summary>
+
+**B.** `-v2c` sets the SNMP version and `-c public` supplies the community string used to read the MIB.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

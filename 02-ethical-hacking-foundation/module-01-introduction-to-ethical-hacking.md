@@ -375,3 +375,224 @@ flowchart TD
 > 🔑 **Golden rule for the entire course:** never test what you don't own or aren't authorized to test.
 
 **Further reading:** OWASP Top Ten; NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment); MITRE ATT&CK framework; the EC-Council CEH knowledge domains.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** According to the module, what does the "single most important rule of this entire course" state?
+
+- A. Always use Kali Linux for testing
+- B. Authorization is everything
+- C. Never touch port 443
+- D. Always clear your tracks after testing
+
+<details><summary>Answer</summary>
+
+**B.** The module's key idea states "authorization is everything" — scanning or password-guessing is praiseworthy with written permission and a crime without it.
+
+</details>
+
+**Q2.** Which three goals make up the CIA triad?
+
+- A. Control, Integrity, Authorization
+- B. Confidentiality, Investigation, Availability
+- C. Confidentiality, Integrity, Availability
+- D. Cryptography, Integrity, Authentication
+
+<details><summary>Answer</summary>
+
+**C.** The CIA triad is Confidentiality, Integrity, and Availability — the three core goals of information security.
+
+</details>
+
+**Q3.** In the "hat colors" scheme, which type has permission and acts legally to improve security?
+
+- A. Black hat
+- B. Grey hat
+- C. Script kiddie
+- D. White hat
+
+<details><summary>Answer</summary>
+
+**D.** A white hat is authorized (has permission), intends to defend/improve security, and acts legally.
+
+</details>
+
+**Q4.** What does the Nmap flag `-sV` do?
+
+- A. Scans all 65,535 ports
+- B. Detects the version of each service
+- C. Performs a stealth scan
+- D. Runs the scan silently
+
+<details><summary>Answer</summary>
+
+**B.** `-sV` detects the version of each running service; `-F` is the flag that limits the scan to the ~100 most common ports.
+
+</details>
+
+**Q5.** What is a "backdoor" as defined in the Key Terms?
+
+- A. A numbered communication endpoint
+- B. A weakness in a system's design
+- C. A hidden method of regaining access to a system
+- D. The total set of attackable points
+
+<details><summary>Answer</summary>
+
+**C.** A backdoor is a hidden method of regaining access, installed during the Maintaining Access phase.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is a grey hat's activity still illegal even when their intentions are good?
+
+- A. Because they always cause damage
+- B. Because they lack permission, and good intent is not a legal defense
+- C. Because they use black-hat tools
+- D. Because they never disclose findings
+
+<details><summary>Answer</summary>
+
+**B.** The module stresses that "I was only trying to help" is not a legal defense — without authorization, unauthorized access is a crime regardless of intent.
+
+</details>
+
+**Q7.** How does the vocabulary chain in "the anatomy of an attack" fit together in order?
+
+- A. Exploit → Vulnerability → Impact → Attack vector
+- B. Attack vector → Impact → Vulnerability → Exploit
+- C. Vulnerability → Exploit → Attack vector → Impact
+- D. Impact → Exploit → Vulnerability → Attack vector
+
+<details><summary>Answer</summary>
+
+**C.** The chain runs Vulnerability (flaw) → Exploit (method abusing it) → Attack vector (path to the asset) → Impact (the damage).
+
+</details>
+
+**Q8.** What distinguishes an ethical hacker's Clearing Tracks phase from a black hat's?
+
+- A. The ethical hacker deletes logs faster
+- B. The ethical hacker restores the system and documents everything instead of hiding evidence
+- C. The ethical hacker skips this phase entirely
+- D. The ethical hacker installs more backdoors
+
+<details><summary>Answer</summary>
+
+**B.** A black hat deletes logs to hide; the ethical hacker does NOT — they restore the system and document, which is what separates a pen test from a crime.
+
+</details>
+
+**Q9.** What is the relationship between a vulnerability, a threat, and risk in the "unlocked window" analogy?
+
+- A. Vulnerability = the burglar; threat = the unlocked window; risk = the police
+- B. Vulnerability = the unlocked window; threat = a burglar in the neighborhood; risk = likelihood × impact of being robbed
+- C. They are three names for the same thing
+- D. Risk = the unlocked window; threat = the impact; vulnerability = the burglar
+
+<details><summary>Answer</summary>
+
+**B.** The unlocked window is the vulnerability (weakness), the burglar is the threat (potential danger), and risk combines how likely and how bad an exploitation would be.
+
+</details>
+
+**Q10.** Why is "few open ports" described as a good sign after an Nmap scan?
+
+- A. Open ports always mean malware
+- B. Fewer open ports means a smaller attack surface
+- C. Closed ports are illegal to have
+- D. Open ports slow down the scan
+
+<details><summary>Answer</summary>
+
+**B.** Fewer open ports means a smaller attack surface — less for an attacker to find and exploit.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A curious person scans a company's public website without permission, finds an exposed customer-records flaw, and emails the company to report it. Which category and legal status best fits?
+
+- A. White hat — legal, because they reported it
+- B. Black hat — legal, because no data was stolen
+- C. Grey hat — illegal, because there was no permission despite good intent
+- D. Red team — legal, because scanning is always allowed
+
+<details><summary>Answer</summary>
+
+**C.** This is the classic grey-hat scenario: good intent but no authorization, which makes the access illegal — intent alone is not a defense.
+
+</details>
+
+**Q12.** WannaCry spread widely by exploiting a Windows flaw for which a patch already existed. Which countermeasure would most directly have blunted it, and which defensive category does it belong to?
+
+- A. IDS/IPS — a detective control
+- B. Prompt patch management — a preventive control
+- C. Incident response plan — a corrective control
+- D. Anti-social-engineering training — a preventive control
+
+<details><summary>Answer</summary>
+
+**B.** The module states applying available patches promptly would have stopped much of WannaCry; patch management is a preventive measure.
+
+</details>
+
+**Q13.** During an authorized test, after gaining access you install an extra account so you can return later, then note this is possible and move on without deleting logs. Which phase is the extra account, and what makes your action ethical?
+
+- A. Scanning; ethical because you used Nmap
+- B. Maintaining Access; ethical because you document rather than exploit
+- C. Reconnaissance; ethical because it was passive
+- D. Gaining Access; ethical because you had a scope
+
+<details><summary>Answer</summary>
+
+**B.** Installing an extra account/backdoor is Maintaining Access; the ethical hacker documents that it is *possible* rather than abusing it and hiding evidence.
+
+</details>
+
+**Q14.** An organization wants proactive defense that is itself a form of ethical hacking listed under "Respond & Recover." Which option fits?
+
+- A. Deploying a firewall
+- B. Enabling MFA on all accounts
+- C. Running regular penetration tests and vulnerability scans
+- D. Centralizing logs into a SIEM
+
+<details><summary>Answer</summary>
+
+**C.** Regular pen tests and vuln scans are listed under Respond/Recover as proactive ethical hacking that is itself a countermeasure; firewalls and MFA are Prevent, and SIEM is Detect.
+
+</details>
+
+**Q15.** A tester wants to move beyond scanning their own localhost to practicing real exploitation safely. What does the module recommend?
+
+- A. Scan a random company's public IP for practice
+- B. Use a deliberately vulnerable VM like Metasploitable on an isolated network
+- C. Run Metasploit against a friend's laptop
+- D. Attack a bug bounty target without joining the program
+
+<details><summary>Answer</summary>
+
+**B.** The safe next step is a deliberately vulnerable practice VM such as Metasploitable, run inside virtualization on an isolated network — never against real systems.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

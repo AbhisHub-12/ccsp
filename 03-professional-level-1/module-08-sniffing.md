@@ -387,3 +387,224 @@ graph LR
 - Sniffers can be **detected** via ARP, DNS, and latency techniques and by monitoring ARP/DHCP anomalies.
 
 **Further reading:** OWASP Testing Guide (network/transport-layer testing); NIST SP 800-115 (*Technical Guide to Information Security Testing and Assessment*); MITRE ATT&CK techniques **T1557** (*Adversary-in-the-Middle*) and **T1040** (*Network Sniffing*); Cisco docs on Port Security, DHCP Snooping, and Dynamic ARP Inspection.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does promiscuous mode do?
+
+- A. Tells the card to accept every frame on the wire, not just its own
+- B. Encrypts all outgoing frames
+- C. Disables the network card
+- D. Assigns the card a new IP
+
+<details><summary>Answer</summary>
+
+**A.** Promiscuous mode tells the NIC to capture *every* frame on the wire, not just those addressed to it.
+
+</details>
+
+**Q2.** What does a switch's CAM table map?
+
+- A. IP addresses to domain names
+- B. MAC addresses to physical ports
+- C. Ports to services
+- D. Usernames to shares
+
+<details><summary>Answer</summary>
+
+**B.** The CAM (MAC address) table maps MAC addresses to physical ports so the switch forwards frames only out the matching port.
+
+</details>
+
+**Q3.** ARP translates what into what?
+
+- A. A domain name into an IP
+- B. A known IP into the MAC needed to deliver a frame on the LAN
+- C. A MAC into a port number
+- D. A password into a hash
+
+<details><summary>Answer</summary>
+
+**B.** ARP resolves a known IP into the MAC address needed to deliver a frame on the local network.
+
+</details>
+
+**Q4.** Which tool is used to flood a switch's CAM table?
+
+- A. Ettercap
+- B. arpspoof
+- C. macof
+- D. tshark
+
+<details><summary>Answer</summary>
+
+**C.** `macof` (part of dsniff) floods the switch with random source MACs to fill the CAM table.
+
+</details>
+
+**Q5.** DNS poisoning does what to a victim?
+
+- A. Exhausts the DHCP pool
+- B. Feeds the victim a false IP for a name, silently sending them to an attacker-controlled server
+- C. Fills the CAM table
+- D. Encrypts the victim's traffic
+
+<details><summary>Answer</summary>
+
+**B.** DNS poisoning returns a false IP for a domain, misdirecting the victim to an attacker-controlled (often phishing) server.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does plain passive sniffing fail on a switched network?
+
+- A. Switches encrypt every frame
+- B. The switch delivers each frame only to its recipient's port via the CAM table
+- C. Switches block all ARP traffic
+- D. Switches run in promiscuous mode by default
+
+<details><summary>Answer</summary>
+
+**B.** A switch forwards each frame only out the port matching the destination MAC, so an attacker's card never sees others' traffic passively.
+
+</details>
+
+**Q7.** What flaw in ARP makes ARP poisoning possible?
+
+- A. ARP is encrypted but with a weak key
+- B. ARP is stateless and unauthenticated — a host caches a reply even if it never asked
+- C. ARP requires a password
+- D. ARP only works on wireless
+
+<details><summary>Answer</summary>
+
+**B.** ARP is stateless and unauthenticated, so a host accepts and caches forged replies it never requested.
+
+</details>
+
+**Q8.** How does a rogue DHCP server enable a MITM?
+
+- A. It exhausts the IP pool so no one connects
+- B. It answers first and hands victims a config pointing gateway + DNS at the attacker
+- C. It floods the CAM table
+- D. It signs DNS records
+
+<details><summary>Answer</summary>
+
+**B.** A rogue DHCP server answers first and gives victims a config whose gateway/DNS point at the attacker, enabling MITM.
+
+</details>
+
+**Q9.** Why is CAM/MAC flooding described as "an active attack used to enable passive capture"?
+
+- A. It encrypts the attacker's traffic
+- B. Sending flood frames (active) forces the switch to fail open and flood all ports, letting the attacker then sniff passively
+- C. It only listens and sends nothing
+- D. It poisons the DNS cache
+
+<details><summary>Answer</summary>
+
+**B.** The flood is active, but once the switch fails open and floods every port, the attacker can capture everything passively.
+
+</details>
+
+**Q10.** Which defense is called the strongest, and why?
+
+- A. Port security, because it stops CAM flooding
+- B. Encryption (TLS/HTTPS, SSH, VPN), because it doesn't stop capture but makes captured data useless
+- C. DHCP snooping, because it blocks rogue servers
+- D. Static ARP entries, because they ignore forged replies
+
+<details><summary>Answer</summary>
+
+**B.** Encryption is the strongest defense — it can't prevent capture, but it renders captured traffic useless.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the lab, why do you enable IP forwarding *before* poisoning the ARP caches?
+
+- A. To speed up the capture
+- B. So the attacker relays the victim's traffic onward, preserving connectivity and keeping the attack stealthy
+- C. To fill the CAM table faster
+- D. To sign DNS responses
+
+<details><summary>Answer</summary>
+
+**B.** IP forwarding relays the victim's traffic to the real destination, so the victim keeps connectivity and notices nothing; skip it and the victim loses connection.
+
+</details>
+
+**Q12.** During cleanup you press Ctrl+C on both `arpspoof` processes. What happens automatically, per the notes?
+
+- A. The switch reboots
+- B. They send corrective ARP replies to restore the real mappings
+- C. The DHCP pool is flushed
+- D. The DNS cache is signed
+
+<details><summary>Answer</summary>
+
+**B.** Stopping arpspoof sends corrective ARP replies that restore the true IP-to-MAC mappings.
+
+</details>
+
+**Q13.** Which switch defense specifically defeats ARP poisoning, and how?
+
+- A. Port security, by limiting MACs per port
+- B. Dynamic ARP Inspection (DAI), by validating ARP against DHCP-snooping bindings
+- C. IP Source Guard, by filtering spoofed source IPs
+- D. DNSSEC, by signing DNS records
+
+<details><summary>Answer</summary>
+
+**B.** DAI validates ARP replies against DHCP-snooping bindings, so forged ARP replies are dropped.
+
+</details>
+
+**Q14.** A defender wants to detect a host in promiscuous mode using an ARP-based technique. What does the notes suggest?
+
+- A. Send an ARP request to a non-existent IP with a bogus broadcast MAC; only a promiscuous host tends to respond
+- B. Ping every host and measure DNS latency
+- C. Flood the CAM table and watch for replies
+- D. Query the DHCP server for leases
+
+<details><summary>Answer</summary>
+
+**A.** An ARP request to a non-existent IP with a bogus broadcast MAC typically only gets a response from a host in promiscuous mode.
+
+</details>
+
+**Q15.** In the Section 6 lab capture, FTP `USER msfadmin` / `PASS msfadmin` appear in plaintext. What is the teaching point?
+
+- A. FTP hashes its passwords, so this is safe
+- B. Because FTP is unencrypted, credentials appear in plaintext — showing why cleartext protocols are dangerous on a shared network
+- C. The switch failed open
+- D. DNSSEC was misconfigured
+
+<details><summary>Answer</summary>
+
+**B.** FTP is unencrypted, so the username and password are visible in plaintext — the whole point of demonstrating why cleartext protocols are dangerous.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

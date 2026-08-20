@@ -336,3 +336,224 @@ graph LR
 > 🔑 **Remember:** Ethical hacking = the same techniques as the attacker, plus **permission** and a **report that helps the defender win**.
 
 **📚 Further reading:** OWASP Top 10 (web application risks); NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment); MITRE ATT&CK (catalog of real-world attacker tactics); the official Nmap reference guide (nmap.org documentation).
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does the acronym CVE stand for?
+
+- A. Common Vulnerability Exploits
+- B. Common Vulnerabilities and Exposures
+- C. Certified Vulnerability Evaluation
+- D. Cyber Vulnerability Encyclopedia
+
+<details><summary>Answer</summary>
+
+**B.** CVE is Common Vulnerabilities and Exposures, the public ID system/catalog of known flaws.
+
+</details>
+
+**Q2.** According to the module, what is the ONLY thing that separates an ethical hacker from a criminal?
+
+- A. Skill level
+- B. Choice of tools
+- C. Permission
+- D. Which OS they use
+
+<details><summary>Answer</summary>
+
+**C.** The difference is not skill — it's permission (written authorization and defined scope).
+
+</details>
+
+**Q3.** In the malware family, what does a "worm" do?
+
+- A. Attaches to a file and spreads when it runs
+- B. Disguises itself as useful software
+- C. Spreads on its own across a network
+- D. Encrypts files for payment
+
+<details><summary>Answer</summary>
+
+**C.** A worm spreads on its own across a network; a virus attaches to a file, a trojan disguises itself, and ransomware encrypts for payment.
+
+</details>
+
+**Q4.** What is a session token, per the module?
+
+- A. A permanent password stored on the server
+- B. A temporary "wristband" saying the user is already authenticated
+- C. A numbered network port
+- D. A hashed fingerprint of a file
+
+<details><summary>Answer</summary>
+
+**B.** A session token is a temporary credential ("wristband") given at login proving the user is authenticated.
+
+</details>
+
+**Q5.** Which tool is listed as the flagship for the "Wireless" domain?
+
+- A. sqlmap
+- B. Nikto
+- C. Aircrack-ng
+- D. Metasploit
+
+<details><summary>Answer</summary>
+
+**C.** Aircrack-ng is the Wi-Fi security testing suite listed for the wireless domain.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does enumeration differ from scanning?
+
+- A. Enumeration finds live hosts; scanning extracts usernames
+- B. Scanning says "service on port 445"; enumeration extracts detail like accounts and shares
+- C. They are the same step with different names
+- D. Enumeration happens before reconnaissance
+
+<details><summary>Answer</summary>
+
+**B.** Scanning identifies that a service is present; enumeration starts a conversation to extract detailed info like usernames, shares, and versions.
+
+</details>
+
+**Q7.** Why does the module say encryption (e.g., HTTPS) matters for sniffing?
+
+- A. It speeds up packet capture
+- B. Without it, an attacker on the same segment can read unencrypted traffic including passwords in the clear
+- C. It prevents ports from being open
+- D. It stops phishing emails
+
+<details><summary>Answer</summary>
+
+**B.** On misconfigured networks, sniffing reads unencrypted packets — including "in the clear" passwords — so encryption neutralizes it.
+
+</details>
+
+**Q8.** What makes a DDoS harder to block than a plain DoS?
+
+- A. It uses SQL injection
+- B. It comes from many machines at once, often a botnet
+- C. It targets only wireless networks
+- D. It requires a stolen session token
+
+<details><summary>Answer</summary>
+
+**B.** A DDoS (Distributed DoS) attacks from many machines at once — often a botnet of hijacked computers — making it far harder to block.
+
+</details>
+
+**Q9.** In the lifecycle, which step is described as the one that "defines ethical hacking"?
+
+- A. Scanning Networks
+- B. Exploitation
+- C. Covering Tracks
+- D. Reporting (documenting and delivering a fix list)
+
+<details><summary>Answer</summary>
+
+**D.** Reporting — documenting everything and delivering a fix list — is called out as the step that defines ethical hacking.
+
+</details>
+
+**Q10.** What is the difference between hacking a web server and hacking a web application?
+
+- A. There is no difference
+- B. Server hacking targets the server software/config; app hacking targets flaws in custom application code
+- C. Server hacking uses sqlmap; app hacking uses Nmap
+- D. App hacking only targets wireless networks
+
+<details><summary>Answer</summary>
+
+**B.** Web server hacking exploits the server software/config (Apache, Nginx, IIS); web app hacking targets custom code flaws like injection and broken auth.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the Nmap sequence diagram, the target replies "RST" to a SYN probe on port 22. What does this tell the attacker?
+
+- A. Port 22 is open and running SSH
+- B. Port 22 is closed
+- C. Port 22 is filtered by a firewall
+- D. The target is offline
+
+<details><summary>Answer</summary>
+
+**B.** A SYN-ACK indicates open; the RST reply to the port-22 probe indicates the port is closed.
+
+</details>
+
+**Q12.** An app glues user input directly into a database query. An attacker submits input with special characters that become part of the command. Which domain is this, and what is the module's recommended fix?
+
+- A. Session hijacking; rotate tokens
+- B. SQL injection; use parameterized queries / prepared statements
+- C. Sniffing; enforce HTTPS
+- D. Social engineering; awareness training
+
+<details><summary>Answer</summary>
+
+**B.** This is SQL injection; the recommended source-level fix is parameterized queries/prepared statements so input is treated as data, not command.
+
+</details>
+
+**Q13.** The Mirai botnet (2016) tied together several domains. Which combination best describes what it illustrated?
+
+- A. SQL injection, XSS, and phishing
+- B. Scanning, default-credential weakness, malware, and denial of service
+- C. Wireless handshake capture and session hijacking
+- D. TLS downgrade and IP spoofing
+
+<details><summary>Answer</summary>
+
+**B.** Mirai scanned for IoT devices with default passwords, recruited them into a botnet (malware), and launched a massive DDoS against Dyn.
+
+</details>
+
+**Q14.** A tester has a low-power account on a Linux box and wants full control. Which System Hacking phase are they entering, and what is the goal state?
+
+- A. Gaining access; the goal is a session token
+- B. Privilege escalation; the goal is administrator/root superuser
+- C. Clearing logs; the goal is to erase evidence
+- D. Enumeration; the goal is a list of shares
+
+<details><summary>Answer</summary>
+
+**B.** Moving from a low-power account to administrator/root is privilege escalation within System Hacking.
+
+</details>
+
+**Q15.** You join an open café Wi-Fi and want to protect yourself from someone sniffing credentials on the shared segment. Based on the module, what most directly neutralizes that risk?
+
+- A. Using a longer Wi-Fi passphrase
+- B. Ensuring sites use TLS/HTTPS so captured traffic is encrypted
+- C. Closing unused ports on your laptop
+- D. Deploying a honeypot
+
+<details><summary>Answer</summary>
+
+**B.** Encryption neutralizes sniffing — the module says always use TLS/HTTPS so captured packets reveal nothing useful.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

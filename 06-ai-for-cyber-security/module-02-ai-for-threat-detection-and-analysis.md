@@ -367,3 +367,224 @@ The table contrasts what attackers do with how AI-assisted defenses respond:
 - 🧰 Tools like Zeek, Suricata, Wireshark/tshark, YARA, and scikit-learn turn raw data into detections.
 
 > **Further reading:** NIST SP 800-94 (Guide to Intrusion Detection and Prevention Systems); the MITRE ATT&CK framework; the OWASP Machine Learning Security Top 10; and the official scikit-learn docs on outlier/novelty detection.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is an **anomaly** (outlier) as defined in the notes?
+
+- A. A known-bad signature in a database
+- B. A data point that doesn't fit the established/learned normal pattern
+- C. A type of firewall rule
+- D. A confirmed true positive
+
+<details><summary>Answer</summary>
+
+**B.** An anomaly/outlier is a data point that deviates significantly from learned normal.
+
+</details>
+
+**Q2.** What extra capability does an **IPS** have over an **IDS**?
+
+- A. It only logs events
+- B. It can also block the traffic, not just alert
+- C. It runs only on a single host
+- D. It requires no rules
+
+<details><summary>Answer</summary>
+
+**B.** An IPS (Intrusion Prevention System) can block traffic; an IDS only monitors and alerts.
+
+</details>
+
+**Q3.** In malware analysis, what defines **static** analysis?
+
+- A. Running the file in a sandbox and watching behavior
+- B. Examining the file without running it
+- C. Only checking network connections made
+- D. Waiting for a signature update
+
+<details><summary>Answer</summary>
+
+**B.** Static analysis examines the file without running it (byte patterns, imports, strings, entropy). Running it in a sandbox is dynamic analysis.
+
+</details>
+
+**Q4.** Which technique isolates outliers by randomly splitting data, where anomalies get isolated in *fewer* splits?
+
+- A. Autoencoder
+- B. K-Means
+- C. Isolation Forest
+- D. Logistic Regression
+
+<details><summary>Answer</summary>
+
+**C.** Isolation Forest isolates outliers with fewer random splits; anomalies are "easier" to isolate.
+
+</details>
+
+**Q5.** What is a network **flow** in the NTA section?
+
+- A. The full payload of every packet
+- B. A summary of a conversation between two endpoints (IPs/ports, protocol, byte/packet counts, duration)
+- C. A signature of known malware
+- D. A SOC analyst's verdict
+
+<details><summary>Answer</summary>
+
+**B.** A flow summarizes a conversation between two endpoints and is exported in formats like NetFlow or IPFIX.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Which anomaly-detection style is described as the "most common real-world setup," and what is it trained on?
+
+- A. Supervised — labeled normal and attack
+- B. Unsupervised — unlabeled data
+- C. Semi-supervised — "normal" data only
+- D. Signature-based — known-bad patterns
+
+<details><summary>Answer</summary>
+
+**C.** Semi-supervised (trained on "normal" data only) is called the most common real-world setup; it catches unknown attacks with medium false alarms.
+
+</details>
+
+**Q7.** Why does the module say AI increasingly relies on metadata and behavior rather than packet contents?
+
+- A. Packets are too small to analyze
+- B. Much modern traffic is encrypted, so contents can't be read
+- C. Signatures are always more accurate
+- D. Metadata is illegal to collect
+
+<details><summary>Answer</summary>
+
+**B.** Because much modern traffic is encrypted, AI leans on metadata and behavior (timing, sizes, frequency) instead of reading contents.
+
+</details>
+
+**Q8.** How does an **autoencoder** flag an anomaly?
+
+- A. It matches known signatures
+- B. Abnormal data rebuilds poorly, producing a high reconstruction error
+- C. It counts the number of packets
+- D. It requires labeled attack data
+
+<details><summary>Answer</summary>
+
+**B.** An autoencoder compresses and rebuilds normal data; abnormal data reconstructs poorly, giving high reconstruction error.
+
+</details>
+
+**Q9.** Why is the Mirai botnet called a textbook case for behavior-based detection over signature matching?
+
+- A. Each device ran known malware with a clear signature
+- B. Individual devices looked ordinary, but they generated sudden, coordinated, repetitive connections anomaly-based NTA flags
+- C. It only affected encrypted traffic
+- D. It was stopped entirely by keyword filters
+
+<details><summary>Answer</summary>
+
+**B.** Each Mirai device looked ordinary, but the coordinated repetitive connection pattern is exactly what anomaly-based NTA catches.
+
+</details>
+
+**Q10.** What shift does **predictive analytics** aim to enable for the blue team?
+
+- A. From proactive to reactive
+- B. From reactive ("clean up after the breach") to proactive ("harden the likely target first")
+- C. From detection to prevention only
+- D. From supervised to unsupervised learning
+
+<details><summary>Answer</summary>
+
+**B.** Predictive analytics forecasts future risk to move teams from reactive cleanup toward proactive hardening.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A never-before-seen ransomware strain rapidly opens and rewrites large numbers of files. Which detection approach catches it and why?
+
+- A. Signature-based, because a hash exists
+- B. Behavior-based ML HIDS/EDR, because the abnormal file-access burst is the giveaway, not a signature
+- C. A firewall port rule
+- D. Static entropy alone with no behavior monitoring
+
+<details><summary>Answer</summary>
+
+**B.** ML-based HIDS/endpoint tools watch for the abnormal mass file-rewrite behavior and can halt it mid-encryption even without a signature.
+
+</details>
+
+**Q12.** In the lab, you set `contamination=0.1` on the Isolation Forest. What does that parameter tell the model?
+
+- A. To keep only 10% of the features
+- B. That roughly 10% of the data are expected to be anomalies/outliers
+- C. To split the data 90/10 into train/test
+- D. To scale features to a 0–1 range
+
+<details><summary>Answer</summary>
+
+**B.** `contamination` is a rough guess of the fraction of anomalies; 0.1 expects ~10% outliers.
+
+</details>
+
+**Q13.** Two logins for one user occur from distant cities minutes apart. Which pattern/name does the module give, and what class of attack does it catch?
+
+- A. Beaconing — malware phoning home
+- B. Impossible travel — account takeover
+- C. Lateral movement — worm propagation
+- D. Data exfiltration — large outbound transfer
+
+<details><summary>Answer</summary>
+
+**B.** "Impossible travel" (two logins from distant places minutes apart) flags account takeover.
+
+</details>
+
+**Q14.** Your unsupervised detector produces many false alarms and you're pressured to auto-block on its raw score. What does the module advise?
+
+- A. Auto-block immediately on any anomaly score
+- B. Tune thresholds and use human-in-the-loop triage; never auto-block on a raw anomaly score alone
+- C. Disable anomaly detection entirely
+- D. Switch to signature-only detection
+
+<details><summary>Answer</summary>
+
+**B.** The notes say to tune thresholds and keep human-in-the-loop triage, and never auto-block on a raw anomaly score alone.
+
+</details>
+
+**Q15.** You need rich structured features (connections, DNS, HTTP summaries) from a saved capture to feed an ML model. Which tool does the module recommend and why?
+
+- A. YARA, because it matches byte/string rules
+- B. Zeek, because it turns raw traffic into rich structured logs ideal as a feature source
+- C. Hydra, because it brute-forces logins
+- D. clamscan, because it updates signatures
+
+<details><summary>Answer</summary>
+
+**B.** Zeek turns raw traffic into structured logs (conn.log, dns.log) — an ideal feature source for ML. YARA is for malware pattern matching.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

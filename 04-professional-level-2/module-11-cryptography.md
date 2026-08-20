@@ -368,3 +368,224 @@ Attacks rarely break the math — they exploit weak choices, bad implementations
 > 💡 **Tip:** If you remember one thing: *protect the key, not the algorithm.* Almost every real-world crypto failure is a key-management or configuration failure, not broken math.
 
 **Further reading:** NIST SP 800-57 (Key Management) and FIPS 197 (AES); OWASP Cryptographic Storage and Transport Layer Protection Cheat Sheets; MITRE ATT&CK techniques under Credential Access and Collection; the OpenSSL and GnuPG official documentation.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is Kerckhoffs's Principle?
+
+- A. The key should be public and the algorithm secret
+- B. A system should stay secure even if everyone knows the algorithm — only the key must be secret
+- C. Only symmetric ciphers are secure
+- D. Hashing is a form of encryption
+
+<details><summary>Answer</summary>
+
+**B.** Kerckhoffs's Principle: security should rest on the secret key, not on hiding the algorithm — which is why strong crypto uses public, peer-reviewed algorithms.
+
+</details>
+
+**Q2.** Which symmetric algorithm was standardized by NIST in 2001 and encrypts fixed 128-bit blocks?
+
+- A. DES
+- B. RSA
+- C. AES
+- D. RC4
+
+<details><summary>Answer</summary>
+
+**C.** AES (Advanced Encryption Standard), a 128-bit block cipher with 128/192/256-bit keys, was standardized by NIST in 2001.
+
+</details>
+
+**Q3.** Which hash algorithms are marked as broken (collisions found) in the notes?
+
+- A. SHA-256 and SHA-3
+- B. SHA-1 and MD5
+- C. bcrypt and Argon2
+- D. AES and RSA
+
+<details><summary>Answer</summary>
+
+**B.** SHA-1 and MD5 are both broken (collisions found) and must not be used for security; SHA-256/SHA-3 are current.
+
+</details>
+
+**Q4.** What is a "salt" in password hashing?
+
+- A. A slow hashing algorithm
+- B. Random data added to a password before hashing so identical passwords get different hashes
+- C. The private key used to sign a hash
+- D. A mode of operation for block ciphers
+
+<details><summary>Answer</summary>
+
+**B.** A salt is random data mixed into each password so identical passwords produce different hashes, defeating precomputed attacks.
+
+</details>
+
+**Q5.** Which block cipher mode is marked "Preferred" because it encrypts and verifies integrity in one step?
+
+- A. ECB
+- B. CBC
+- C. GCM
+- D. RC4
+
+<details><summary>Answer</summary>
+
+**C.** GCM (Galois/Counter Mode) is authenticated — it encrypts and verifies integrity together; ECB leaks patterns and CBC has no built-in integrity.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why do real systems use hybrid encryption rather than asymmetric encryption alone?
+
+- A. Asymmetric crypto has no key distribution
+- B. Asymmetric crypto is slow, so it's used only to exchange a symmetric session key, then fast AES encrypts the bulk data
+- C. Symmetric crypto cannot encrypt files
+- D. Hybrid encryption avoids using any keys
+
+<details><summary>Answer</summary>
+
+**B.** Asymmetric crypto is slow; hybrid uses it to safely exchange a one-time AES session key, then fast symmetric AES handles the data — exactly what HTTPS does.
+
+</details>
+
+**Q7.** How does a digital signature prove both authenticity and non-repudiation?
+
+- A. The sender encrypts the message with the recipient's public key
+- B. The sender hashes the message and encrypts that hash with their private key; anyone verifies with the sender's public key
+- C. The sender salts the message and hashes it twice
+- D. The sender uses a shared symmetric key
+
+<details><summary>Answer</summary>
+
+**B.** The sender signs by encrypting the message hash with their private key; verification with the public key proves it's authentic, unaltered, and non-repudiable.
+
+</details>
+
+**Q8.** Why is ECC attractive for mobile and IoT devices compared to RSA?
+
+- A. ECC uses no keys at all
+- B. ECC achieves the same security as RSA with much smaller keys (256-bit ECC ≈ 3072-bit RSA), making it faster and lighter
+- C. ECC is a hashing algorithm
+- D. ECC cannot be used for signatures
+
+<details><summary>Answer</summary>
+
+**B.** ECC gives equivalent security with far smaller keys (256-bit ECC ≈ 3072-bit RSA), so it's faster and lighter — ideal for mobile/IoT.
+
+</details>
+
+**Q9.** Why does the notes insist that hashing is NOT encryption?
+
+- A. Hashing uses a longer key
+- B. Hashing has no key and no way to decrypt; it's one-way, used for integrity and password storage
+- C. Hashing is reversible with the public key
+- D. Hashing only works on images
+
+<details><summary>Answer</summary>
+
+**B.** A cryptographic hash is one-way with no key and no decryption path — it's for integrity and password storage, not confidentiality.
+
+</details>
+
+**Q10.** What security property does ECDHE provide during a TLS handshake?
+
+- A. It hides the certificate from the browser
+- B. Forward secrecy — past sessions stay safe even if the server's private key leaks later
+- C. It replaces the need for a Certificate Authority
+- D. It converts AES into an asymmetric cipher
+
+<details><summary>Answer</summary>
+
+**B.** ECDHE (Elliptic Curve Diffie–Hellman Ephemeral) derives a shared session key giving forward secrecy — a later private-key leak doesn't expose past sessions.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** During a TLS handshake, a MITM attacker tries to slip in their own certificate at the server-certificate step. Which step foils this, and how?
+
+- A. The Client Hello, by hiding supported ciphers
+- B. Certificate validation — the browser checks the CA's signature and domain match, so a rogue cert is rejected
+- C. The key exchange, by using a longer AES key
+- D. The integrity check on each record
+
+<details><summary>Answer</summary>
+
+**B.** Certificate validation (checking the CA signature, expiry/revocation, and domain match) foils the MITM unless they forge a CA signature or trick the user into trusting a rogue CA.
+
+</details>
+
+**Q12.** The Flame malware forged a Microsoft certificate by exploiting an MD5 collision. What general lesson does this teach about broken hashes?
+
+- A. That symmetric keys should be longer
+- B. An attacker who manufactures two inputs with the same hash can forge trusted signatures
+- C. That certificates should never expire
+- D. That MD5 is fine for non-security uses only
+
+<details><summary>Answer</summary>
+
+**B.** A collision lets an attacker create two inputs with the same hash, so they can forge a signature that verifies against trusted content — why broken hashes are dangerous.
+
+</details>
+
+**Q13.** Heartbleed (CVE-2014-0160) is highlighted to make which point, and what did remediation require?
+
+- A. The AES algorithm was broken; switch to DES
+- B. Crypto is only as strong as the code running it (an implementation bug, not an algorithm weakness); fixing it required patching OpenSSL AND rotating affected keys/certs
+- C. Certificates should be self-signed
+- D. Hashing should replace encryption
+
+<details><summary>Answer</summary>
+
+**B.** Heartbleed was an OpenSSL implementation bug, not an algorithm flaw; remediation meant patching OpenSSL and rotating potentially exposed keys and certificates.
+
+</details>
+
+**Q14.** In your lab you generate both salted-slow (bcrypt/Argon2) and raw MD5 hashes of the same passwords and run Hashcat against a small wordlist. What outcome does the notes predict?
+
+- A. Both crack instantly
+- B. Raw MD5 falls instantly while salted, slow hashes (bcrypt/Argon2) resist cracking
+- C. Neither cracks because both are one-way
+- D. The salted hashes crack first because salts are public
+
+<details><summary>Answer</summary>
+
+**B.** Raw MD5 falls instantly, but salted, deliberately slow hashes (bcrypt/Argon2) resist cracking — demonstrating why password storage needs both.
+
+</details>
+
+**Q15.** Modern ransomware uses hybrid crypto: a unique AES key per file, each encrypted with the attacker's RSA public key. Why is decryption "mathematically infeasible" without paying, and what defense does the module recommend?
+
+- A. Because AES is reversible; use longer passwords
+- B. Because recovering the per-file AES keys requires the attacker's RSA private key; the recommended defense is offline/immutable backups
+- C. Because the files are hashed; use SHA-3
+- D. Because the keys are stored in a WAF; disable it
+
+<details><summary>Answer</summary>
+
+**B.** Each file's AES key is locked by the attacker's RSA public key, so recovery needs their private key — hence offline, immutable backups matter more than trying to "crack" it.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

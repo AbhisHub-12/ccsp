@@ -379,3 +379,224 @@ Deploying AI defences *well* — and protecting the AI itself — matters as muc
 > 🔑 **Key idea:** Defence in depth for AI security means *layered detection* (signatures + behaviour), *automated but supervised response* (SOAR with humans on high-impact actions), and *protecting the model itself* (against evasion, poisoning, drift).
 
 **Further reading:** NIST SP 800-61 (Computer Security Incident Handling Guide) and the NIST AI Risk Management Framework (AI RMF 100-1); MITRE ATT&CK (adversary techniques) and MITRE ATLAS (adversarial threats to AI systems); OWASP Top 10 for Large Language Model Applications; SANS Institute incident-response resources.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does **SOAR** stand for?
+
+- A. Security Orchestration, Automation and Response
+- B. Signature Orchestration and Analysis Routine
+- C. System Overwatch and Alert Response
+- D. Secure Operations Anomaly Reporting
+
+<details><summary>Answer</summary>
+
+**A.** SOAR = Security Orchestration, Automation and Response — the "dispatcher" layer on top of detection tools.
+
+</details>
+
+**Q2.** In the notes, what is a **signature**?
+
+- A. A learned baseline of normal behaviour
+- B. A fixed fingerprint of a known threat used for exact matching
+- C. A SOAR playbook step
+- D. An NLP model for phishing
+
+<details><summary>Answer</summary>
+
+**B.** A signature is a fixed fingerprint of a known threat (e.g., a known-bad IP or byte pattern) — fast but blind to zero-days.
+
+</details>
+
+**Q3.** What does **EDR** stand for and monitor?
+
+- A. Encrypted Data Routing — network flows
+- B. Endpoint Detection and Response — process behaviour on a device
+- C. Email Defence Rules — inbox filters
+- D. External Denial Response — DDoS traffic
+
+<details><summary>Answer</summary>
+
+**B.** EDR = Endpoint Detection and Response; agents record process behaviour (files, registry, network) and can respond.
+
+</details>
+
+**Q4.** What does an **NGFW** inspect beyond a traditional firewall?
+
+- A. Only source and destination ports
+- B. The content and application of traffic, not just ports
+- C. Only encrypted payloads
+- D. Nothing extra — just faster
+
+<details><summary>Answer</summary>
+
+**B.** A Next-Generation Firewall inspects the content and application of traffic, not just ports.
+
+</details>
+
+**Q5.** What is a **playbook** in the SOAR context?
+
+- A. A list of known-bad signatures
+- B. A predefined, step-by-step recipe for handling a type of incident
+- C. A trained neural network
+- D. A packet capture file
+
+<details><summary>Answer</summary>
+
+**B.** A playbook is a predefined, step-by-step recipe for responding to a specific incident type.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does the module characterize signature-based vs. behavioural detection?
+
+- A. They are rivals; you should pick only one
+- B. They are complementary — signatures catch the obvious instantly, AI catches the unseen
+- C. Behavioural detection has fewer false positives than signatures
+- D. Signatures cover zero-days better than behaviour
+
+<details><summary>Answer</summary>
+
+**B.** They're complementary, not rivals; production stacks run both — signatures for the obvious, AI for novel threats.
+
+</details>
+
+**Q7.** What is AI's main role within SOAR, per the notes?
+
+- A. Replacing all human analysts
+- B. Triage and enrichment — scoring alert severity, grouping related alerts, recommending playbooks
+- C. Writing new firewall signatures
+- D. Encrypting network traffic
+
+<details><summary>Answer</summary>
+
+**B.** AI's role in SOAR is mainly triage and enrichment: scoring severity, grouping alerts into incidents, and recommending/auto-running playbooks.
+
+</details>
+
+**Q8.** In the phishing example, why did the NLP model catch what a keyword filter missed?
+
+- A. It only looked for the word "PayPal"
+- B. It flagged the combination of urgency language + newly-registered look-alike domain + credential-harvesting link
+- C. It blocked all emails from external senders
+- D. It matched a known signature
+
+<details><summary>Answer</summary>
+
+**B.** The NLP model flagged the combination of urgency language, a newly-registered look-alike domain, and a credential-harvesting link — reworded text a keyword filter misses.
+
+</details>
+
+**Q9.** What is the purpose of the feedback loop (step 7 → step 2) in the defence pipeline?
+
+- A. To delete old logs
+- B. To keep the system from going stale as attackers change tactics, using analyst verdicts to retrain/tune models
+- C. To disable signature detection
+- D. To increase network throughput
+
+<details><summary>Answer</summary>
+
+**B.** Analyst verdicts (true vs. false positive) retrain and tune models, keeping the system current as attacker tactics change.
+
+</details>
+
+**Q10.** In the SOAR account-compromise example, what triggers the high-risk score before an analyst reads the alert?
+
+- A. A single failed login
+- B. Correlation of an impossible-travel IDS alert with an EDR alert on the same user's laptop
+- C. A signature match on a known virus
+- D. A scheduled weekly scan
+
+<details><summary>Answer</summary>
+
+**B.** SOAR correlates the impossible-travel login (IDS) with a suspicious process (EDR) on the same laptop, scores it high, and runs a playbook.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the lab's feature-engineering function, which set of signals does it extract from a raw URL?
+
+- A. Sender reputation and email headers
+- B. URL length, dot/hyphen counts, raw-IP host, HTTPS usage, and suspicious login/verify words
+- C. File entropy and imported functions
+- D. Packet timing and byte counts
+
+<details><summary>Answer</summary>
+
+**B.** The URL classifier engineers url_length, num_dots, num_hyphens, has_ip, uses_https, and has_login_word from each URL.
+
+</details>
+
+**Q12.** The sample SOAR playbook isolates a host only `if: edr.alert.confidence >= 0.9`. What design principle does this threshold illustrate?
+
+- A. Always auto-respond regardless of confidence
+- B. Gating high-impact automated actions on high confidence (with human notification) to avoid harmful false actions
+- C. Disabling detection during business hours
+- D. Preferring signatures over behaviour
+
+<details><summary>Answer</summary>
+
+**B.** It encodes a confidence gate for automated action and notifies an analyst — balancing automation against false positives on high-impact actions.
+
+</details>
+
+**Q13.** Ransomware with no existing signature rapidly rewrites files with high entropy and deletes shadow copies. Which defence layer stops it, per the example, and how?
+
+- A. NGFW blocks the outbound port
+- B. EDR's behavioural model recognises the mass-file-modification pattern, kills the process, and isolates the host
+- C. ClamAV signature scan quarantines it
+- D. A keyword filter blocks the phishing email
+
+<details><summary>Answer</summary>
+
+**B.** The EDR behavioural model spots the pattern (mass file modification + shadow-copy deletion), kills the process, and isolates the host — limiting damage to a few files.
+
+</details>
+
+**Q14.** An attacker tweaks malware/URLs slightly to slip past your classifier. Which AI-specific threat is this and what mitigation does the module list?
+
+- A. Data poisoning — provenance tracking
+- B. Model theft — rate-limiting queries
+- C. Evasion — adversarial training (perturbed examples) and ensemble models harder to fool at once
+- D. Model drift — retraining
+
+<details><summary>Answer</summary>
+
+**C.** Slightly tweaking inputs to bypass a classifier is evasion; mitigations include adversarial training and ensemble models.
+
+</details>
+
+**Q15.** Your SOAR is about to auto-disable an executive's account and quarantine a production server. What does the module advise for such high-impact automated actions?
+
+- A. Always execute automatically for speed
+- B. Keep a human in the loop / require approval before high-impact actions, and log every automated action for audit and rollback
+- C. Skip logging to save storage
+- D. Remove signature detection to reduce noise
+
+<details><summary>Answer</summary>
+
+**B.** The notes advise keeping a human in the loop for high-impact actions (e.g., executives' accounts, production servers) and logging every automated action for audit/rollback.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

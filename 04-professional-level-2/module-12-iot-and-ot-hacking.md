@@ -374,3 +374,224 @@ Defense is **layered** — no single control is enough. The table pairs each com
 - Detection must be **validated**: every offensive action in a lab should map to a working alert before you call a control effective.
 
 **Further reading:** OWASP IoT Top 10 and OWASP Firmware Security Testing Methodology; NIST SP 800-82 (Guide to Operational Technology Security); MITRE ATT&CK for ICS; CISA ICS advisories and the Purdue Enterprise Reference Architecture.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does "OT" stand for?
+
+- A. Online Technology
+- B. Operational Technology
+- C. Open Telemetry
+- D. Object Transfer
+
+<details><summary>Answer</summary>
+
+**B.** OT is Operational Technology — the technology that monitors and controls physical processes in the real world.
+
+</details>
+
+**Q2.** Which industrial protocol runs on port 502 and is described as simple master/slave read/write?
+
+- A. DNP3
+- B. S7comm
+- C. Modbus
+- D. EtherNet/IP
+
+<details><summary>Answer</summary>
+
+**C.** Modbus (port 502) is a simple master/slave read/write protocol — anyone who can reach it can usually command it.
+
+</details>
+
+**Q3.** In the IoT device model, what is firmware?
+
+- A. The cloud server the device reports to
+- B. The permanent software baked onto a chip that makes the device work
+- C. The Wi-Fi radio
+- D. The mobile app that controls the device
+
+<details><summary>Answer</summary>
+
+**B.** Firmware is the embedded software baked onto a chip — effectively the device's operating system.
+
+</details>
+
+**Q4.** What is a PLC?
+
+- A. A protocol for cloud messaging
+- B. A rugged little industrial computer that directly controls a machine
+- C. A password-cracking tool
+- D. A layer of the Purdue Model
+
+<details><summary>Answer</summary>
+
+**B.** A PLC (Programmable Logic Controller) is a rugged industrial computer that directly drives a machine — "the muscle that touches the physical world."
+
+</details>
+
+**Q5.** Which tool is used to extract and inspect firmware images for hardcoded secrets?
+
+- A. Nmap
+- B. Shodan
+- C. Binwalk
+- D. Mosquitto
+
+<details><summary>Answer</summary>
+
+**C.** Binwalk extracts embedded filesystems/keys from a firmware blob (`-e`) so you can hunt for hardcoded passwords or keys.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the notes say "reachability often equals control" in OT?
+
+- A. Because OT devices auto-encrypt all traffic
+- B. Because most OT protocols have no authentication or encryption by default, so network access is the prize
+- C. Because PLCs require a password for every command
+- D. Because the Purdue Model blocks all remote access
+
+<details><summary>Answer</summary>
+
+**B.** OT protocols were designed for reliability, not security — most lack auth/encryption, so whoever reaches the device can usually command it.
+
+</details>
+
+**Q7.** What is the purpose of the Purdue Model?
+
+- A. To encrypt Modbus traffic
+- B. To organize an OT network into layers so segmentation keeps an attacker in office IT from reaching a PLC
+- C. To rank IoT vulnerabilities by severity
+- D. To assign IP addresses to sensors
+
+<details><summary>Answer</summary>
+
+**B.** The Purdue Model is a layered reference architecture; segmentation keeps layers separated so an office-email intruder can't reach a PLC. The IT/OT DMZ is the key boundary.
+
+</details>
+
+**Q8.** Why is MQTT flagged as a watch-out in the protocol table?
+
+- A. It encrypts everything by default, slowing devices
+- B. It often allows anyone to connect with no password if misconfigured
+- C. It only works over cellular
+- D. It cannot use a broker
+
+<details><summary>Answer</summary>
+
+**B.** MQTT often allows anyone to connect with no password when misconfigured — devices publish to topics that a central broker routes.
+
+</details>
+
+**Q9.** What key lesson does the Mirai botnet (2016) teach?
+
+- A. OT is reachable and physically consequential
+- B. Default passwords at scale are catastrophic
+- C. Firmware should never be signed
+- D. UPnP is always safe
+
+<details><summary>Answer</summary>
+
+**B.** Mirai tried built-in lists of default credentials to hijack hundreds of thousands of devices for DDoS — proving default passwords at scale are catastrophic.
+
+</details>
+
+**Q10.** In an IoT/OT engagement, what does the "attack surface mapping" step enumerate?
+
+- A. Only the device's Wi-Fi password
+- B. Every entry point: web/admin interfaces, mobile app, cloud API, radio, and physical ports like UART/JTAG
+- C. Only open TCP ports
+- D. Only the firmware version
+
+<details><summary>Answer</summary>
+
+**B.** Attack surface mapping enumerates all entry points — web/admin, mobile app, cloud API, radio (Bluetooth/Zigbee), and physical debug ports (UART, JTAG).
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Stuxnet (2010) is cited as a landmark. What made it historically significant?
+
+- A. It was the first DDoS botnet
+- B. It was widely cited as the first malware to cause real physical destruction of industrial equipment (Iranian centrifuges)
+- C. It cracked WPA2 handshakes
+- D. It exploited an MD5 collision
+
+<details><summary>Answer</summary>
+
+**B.** Stuxnet altered Siemens PLC-controlled centrifuge speeds while feeding operators normal readings — the first malware to physically destroy industrial equipment.
+
+</details>
+
+**Q12.** In your lab you subscribe to a broker with `mosquitto_sub -h <ip> -t '#' -v` and it accepts you with no credentials. What have you demonstrated?
+
+- A. The broker uses TLS correctly
+- B. The `#` wildcard subscribed to every topic, proving the broker is unauthenticated and exposed
+- C. The Modbus port is open
+- D. The firmware is signed
+
+<details><summary>Answer</summary>
+
+**B.** The `#` wildcard subscribes to all topics; if it works with no credentials, the broker is unauthenticated — a clear exposure.
+
+</details>
+
+**Q13.** During a Modbus lab step, the notes instruct you to run `modbus-discover` to read holding registers but to STOP before writing. Why stop there?
+
+- A. Writing is technically impossible on Modbus
+- B. A write would change a simulated "valve" value — you reason about the physical impact rather than performing destructive actions
+- C. The IDS blocks all reads
+- D. Reads require a password but writes do not
+
+<details><summary>Answer</summary>
+
+**B.** Reads are non-destructive, but a write would alter a simulated valve value; you note where physical impact would occur rather than performing it.
+
+</details>
+
+**Q14.** The Ukraine power grid attack (2015) is summarized with which root-cause lesson?
+
+- A. Default IoT passwords enabled a botnet
+- B. IT compromise plus poor IT/OT segmentation led to grid-level impact
+- C. A firmware update was unsigned
+- D. An MQTT broker was left open
+
+<details><summary>Answer</summary>
+
+**B.** Attackers compromised IT networks, pivoted into SCADA across a weak boundary, and opened breakers — IT compromise + poor IT/OT segmentation = grid-level impact.
+
+</details>
+
+**Q15.** Given that OT protocols rarely authenticate, which defense does the module call the one that "does the job the protocols can't"?
+
+- A. Rotating device firmware weekly
+- B. Segmentation and the IT/OT DMZ, so the network itself becomes the access control
+- C. Enabling UPnP for discovery
+- D. Using longer Modbus register addresses
+
+<details><summary>Answer</summary>
+
+**B.** Because OT protocols rarely authenticate, the network *is* the access control — segmentation and the IT/OT DMZ do the job the protocols can't.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

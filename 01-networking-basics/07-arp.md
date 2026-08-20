@@ -332,3 +332,224 @@ flowchart LR
 - **Wikipedia — Address Resolution Protocol:** https://en.wikipedia.org/wiki/Address_Resolution_Protocol (defined in RFC 826; good field/opcode reference)
 - **Cisco / Cloudflare Learning Center** — search their docs for "ARP" and "Dynamic ARP Inspection" for the security mitigations.
 - **Hands-on idea:** Open **Wireshark**, filter on `arp`, and ping a device on your LAN — you'll see the broadcast request and the unicast reply live. Then run `arp -a` (Windows/macOS) or `ip neigh` (Linux) to view your ARP cache. In **Packet Tracer**, use Simulation mode to watch an ARP frame flood a switch.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does ARP resolve?
+
+- A. Hostname → IP address
+- B. Known IPv4 address → MAC address
+- C. MAC address → IP address
+- D. Port number → service name
+
+<details><summary>Answer</summary>
+
+**B.** ARP maps a known IPv4 address to its MAC address on the local network.
+
+</details>
+
+**Q2.** Is an ARP request sent as broadcast or unicast, and the reply?
+
+- A. Request unicast, reply broadcast
+- B. Both broadcast
+- C. Request broadcast, reply unicast
+- D. Both unicast
+
+<details><summary>Answer</summary>
+
+**C.** The request is broadcast to everyone; the reply comes back as a unicast to the requester.
+
+</details>
+
+**Q3.** What EtherType identifies an ARP frame?
+
+- A. 0x0800
+- B. 0x0806
+- C. 0x86DD
+- D. 0x8100
+
+<details><summary>Answer</summary>
+
+**B.** ARP uses EtherType 0x0806; 0x0800 is IPv4.
+
+</details>
+
+**Q4.** What ARP opcode marks a request versus a reply?
+
+- A. Request = 2, reply = 1
+- B. Request = 0, reply = 1
+- C. Request = 1, reply = 2
+- D. Request = 6, reply = 8
+
+<details><summary>Answer</summary>
+
+**C.** Opcode 1 = request, opcode 2 = reply.
+
+</details>
+
+**Q5.** What does IPv6 use instead of ARP?
+
+- A. DHCPv6
+- B. NDP (Neighbor Discovery Protocol) over ICMPv6
+- C. RARP
+- D. DNS
+
+<details><summary>Answer</summary>
+
+**B.** IPv6 uses NDP with ICMPv6 messages instead of ARP.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does an ARP request already include the sender's own IP and MAC?
+
+- A. To pad the frame to minimum size
+- B. So the target can learn the sender's mapping and reply directly by unicast without broadcasting
+- C. Because IP requires it
+- D. To encrypt the exchange
+
+<details><summary>Answer</summary>
+
+**B.** Carrying the sender's IP/MAC lets the target cache the mapping and unicast its reply back directly.
+
+</details>
+
+**Q7.** How does a host reach a device on a different subnet — does it ARP for that remote host?
+
+- A. Yes, it ARPs for the remote host directly
+- B. No, it ARPs for the default gateway's MAC and lets the router forward it
+- C. It uses DNS to find the MAC
+- D. It broadcasts to the remote subnet
+
+<details><summary>Answer</summary>
+
+**B.** ARP only resolves the next hop on the local link, so off-subnet traffic resolves the gateway's MAC.
+
+</details>
+
+**Q8.** What is the difference between a dynamic and a static ARP cache entry?
+
+- A. Dynamic entries never expire; static ones do
+- B. Dynamic entries are learned via ARP and time out; static entries are manually pinned and don't expire
+- C. Static entries are broadcast; dynamic are unicast
+- D. There is no difference
+
+<details><summary>Answer</summary>
+
+**B.** Dynamic entries are learned and expire after a timeout; static entries are manually set and persist.
+
+</details>
+
+**Q9.** Why is ARP said to be carried "directly in an Ethernet frame"?
+
+- A. Because it uses TCP port 53
+- B. Because it has no IP header, no ports, and no TCP/UDP — it is a Layer-2 payload
+- C. Because it runs inside an IP packet
+- D. Because it only works over Wi-Fi
+
+<details><summary>Answer</summary>
+
+**B.** ARP has no IP header or ports; it rides directly in Ethernet (EtherType 0x0806) as a Layer-2 payload.
+
+</details>
+
+**Q10.** What is the fundamental design weakness that enables ARP spoofing?
+
+- A. ARP uses weak encryption
+- B. ARP has no authentication — a host trusts any reply, even one it never requested
+- C. ARP caches never expire
+- D. ARP only works on IPv6
+
+<details><summary>Answer</summary>
+
+**B.** ARP blindly trusts any reply with no authentication, so forged replies poison the cache.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** Users suddenly lose Internet, and everyone's ARP table shows the gateway IP mapped to a new, unexpected MAC. What is happening and how do you stop it?
+
+- A. DNS poisoning; fix with DNSSEC
+- B. ARP poisoning / MITM; mitigate with Dynamic ARP Inspection + DHCP snooping, pin a static gateway entry, isolate the port, and encrypt sensitive traffic
+- C. A broadcast storm; enable spanning tree
+- D. DHCP exhaustion; restart the DHCP server
+
+<details><summary>Answer</summary>
+
+**B.** A gateway MAC that suddenly changes is classic ARP poisoning; defend with DAI, DHCP snooping, static entries, port isolation, and encryption.
+
+</details>
+
+**Q12.** Dynamic ARP Inspection (DAI) drops forged ARP packets by validating them against a trusted table. What builds that table?
+
+- A. DNS zone transfers
+- B. DHCP snooping (which builds the trusted IP↔MAC↔port binding table)
+- C. Gratuitous ARP announcements
+- D. Proxy ARP
+
+<details><summary>Answer</summary>
+
+**B.** DHCP snooping builds the trusted binding table that DAI relies on to validate ARP packets.
+
+</details>
+
+**Q13.** An attacker has achieved an ARP-poisoning MITM position but the victim's traffic to a banking site stays confidential and tamper-evident. Why?
+
+- A. ARP poisoning failed
+- B. The banking traffic is encrypted (TLS/HTTPS), so even in the middle the attacker can't read or alter it
+- C. DAI blocked the attacker
+- D. The victim used a static ARP entry
+
+<details><summary>Answer</summary>
+
+**B.** Encryption (TLS/HTTPS) keeps intercepted traffic confidential and tamper-evident even when an attacker is on-path.
+
+</details>
+
+**Q14.** You see a host announcing its own IP→MAC mapping unprompted right after booting. What is this called and what legitimate purposes does it serve?
+
+- A. Proxy ARP; to relay traffic for another host
+- B. Gratuitous ARP; to update others' caches and detect duplicate IPs
+- C. Reverse ARP; to get an IP from a MAC
+- D. Cache poisoning; malicious only
+
+<details><summary>Answer</summary>
+
+**B.** An unprompted self-announcement is gratuitous ARP, used to refresh others' caches (e.g. after an IP change) and detect duplicate IPs.
+
+</details>
+
+**Q15.** A colleague claims "ARP can find a device's MAC anywhere on the Internet." Correct them precisely.
+
+- A. True, ARP works globally
+- B. False — ARP only resolves addresses on the local link; for remote destinations you ARP for the gateway, not the far host
+- C. False — ARP resolves hostnames, not MACs
+- D. True, but only over TCP
+
+<details><summary>Answer</summary>
+
+**B.** ARP is local-link only; remote destinations are reached by resolving the gateway's MAC and letting routers forward onward.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

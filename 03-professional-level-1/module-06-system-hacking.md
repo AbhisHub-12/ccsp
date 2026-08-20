@@ -376,3 +376,224 @@ graph LR
 > 🔑 **Key idea:** The best single defense across all phases is **least privilege + patching + centralized logging + MFA.**
 
 **Further reading:** MITRE ATT&CK (Privilege Escalation, Persistence, Defense Evasion tactics); OWASP Testing Guide; NIST SP 800-63B (Digital Identity / password guidance); NIST SP 800-86 (Guide to Integrating Forensic Techniques into Incident Response).
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is a shell in the context of gaining access?
+
+- A. A one-way scramble of a password
+- B. Interactive command-line access to a system
+- C. A network mode that isolates a VM
+- D. A precomputed hash lookup table
+
+<details><summary>Answer</summary>
+
+**B.** A shell is interactive command-line access to the target — the prize of gaining access.
+
+</details>
+
+**Q2.** What does salting do to passwords?
+
+- A. Encrypts them reversibly
+- B. Adds random data before hashing so identical passwords hash differently, defeating rainbow tables
+- C. Compresses them for storage
+- D. Converts them to plaintext
+
+<details><summary>Answer</summary>
+
+**B.** Salting adds random data before hashing, so identical passwords hash differently — which defeats rainbow tables.
+
+</details>
+
+**Q3.** What is a SUID binary?
+
+- A. A Windows scheduled task
+- B. A Linux program that runs with its owner's privileges rather than the caller's
+- C. A type of rootkit
+- D. A password hash format
+
+<details><summary>Answer</summary>
+
+**B.** A SUID binary runs with its owner's privileges, making it a common privilege-escalation vector on Linux.
+
+</details>
+
+**Q4.** Which Hashcat flag selects NTLM hash mode?
+
+- A. `-a 0`
+- B. `-m 1000`
+- C. `-l admin`
+- D. `-sf`
+
+<details><summary>Answer</summary>
+
+**B.** `-m 1000` selects NTLM; `-a 0` chooses a straight dictionary attack.
+
+</details>
+
+**Q5.** Steganography hides what, according to the key idea?
+
+- A. The content of a secret (you know it exists but can't read it)
+- B. The existence of the secret entirely
+- C. The attacker's IP address
+- D. The password hash
+
+<details><summary>Answer</summary>
+
+**B.** Cryptography hides content; steganography hides the very existence of the secret (e.g., in an image's least significant bits).
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does a reverse shell slip past many firewalls?
+
+- A. It uses encryption the firewall can't read
+- B. The target connects *outbound* to the attacker, bypassing rules that block inbound connections
+- C. It runs entirely in memory
+- D. It spoofs the attacker's MAC address
+
+<details><summary>Answer</summary>
+
+**B.** In a reverse shell the target initiates an outbound connection to the attacker, slipping past firewalls that block inbound connections.
+
+</details>
+
+**Q7.** What is the difference between vertical and horizontal privilege escalation?
+
+- A. Vertical moves sideways to another user; horizontal goes up to root
+- B. Vertical goes up in privilege (user → root); horizontal moves sideways to another account at the same level
+- C. Both mean becoming root
+- D. Vertical is on Windows; horizontal is on Linux
+
+<details><summary>Answer</summary>
+
+**B.** Vertical escalation raises privilege level (user → root/SYSTEM); horizontal moves sideways to another same-level account.
+
+</details>
+
+**Q8.** Why does the module say passwords are "cracked, not reversed"?
+
+- A. Because hashes can be decrypted with the right key
+- B. Because hashing is one-way, so attackers guess candidates, hash each, and compare
+- C. Because passwords are stored in plaintext
+- D. Because salting reverses the hash
+
+<details><summary>Answer</summary>
+
+**B.** Hashes are one-way, so cracking means guessing candidates, hashing each guess, and comparing — never reversing the hash.
+
+</details>
+
+**Q9.** Why should logs be shipped off-host to a SIEM in real time?
+
+- A. To speed up the target machine
+- B. Because you can't tamper with a record that has already left the host
+- C. To reduce disk usage on the SIEM
+- D. To encrypt the local logs
+
+<details><summary>Answer</summary>
+
+**B.** If logs leave the host in real time, an attacker clearing the local log only destroys a copy — the evidence already left the building.
+
+</details>
+
+**Q10.** How does a rainbow-table attack differ from a dictionary attack?
+
+- A. Rainbow tables try every possible combination
+- B. Rainbow tables use precomputed hash→password lookups and are defeated by salting
+- C. Dictionary attacks are defeated by salting; rainbow tables are not
+- D. They are identical
+
+<details><summary>Answer</summary>
+
+**B.** Rainbow tables are precomputed hash→password lookups (defeated by salting); a dictionary attack hashes wordlist entries on the fly.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** In the lab, after running the vsftpd backdoor exploit, `id` returns `uid=0(root)`. What does this tell you about the next step?
+
+- A. You must still escalate privileges
+- B. The exploit already landed as root, so you can skip escalation and proceed
+- C. The exploit failed
+- D. You need to crack a password first
+
+<details><summary>Answer</summary>
+
+**B.** `uid=0(root)` means the exploit already lands as root, so no separate escalation is needed on this foothold.
+
+</details>
+
+**Q12.** In a Windows breach an attacker grabs a password *hash* and reuses it directly to authenticate elsewhere without cracking it. What is this technique called?
+
+- A. Rainbow tabling
+- B. Pass-the-hash
+- C. Credential stuffing
+- D. Timestomping
+
+<details><summary>Answer</summary>
+
+**B.** Pass-the-hash reuses a stolen hash directly to authenticate, blending privilege escalation and lateral movement (often via Mimikatz).
+
+</details>
+
+**Q13.** You land as a low-privilege user and run `./linpeas.sh`. What is its purpose?
+
+- A. To crack captured hashes offline
+- B. To surface likely escalation paths — writable files, SUID binaries, weak service configs
+- C. To ship logs to a SIEM
+- D. To embed data in an image
+
+<details><summary>Answer</summary>
+
+**B.** LinPEAS scans a Linux host and highlights escalation paths (writable files, SUID binaries, weak configs) in color-coded output.
+
+</details>
+
+**Q14.** A defender wants to detect the *log-clearing* phase on Windows. Which specific signal does the notes recommend?
+
+- A. Windows Event ID 1102 (log clear)
+- B. A rise in SYN packets
+- C. Repeated `VRFY` commands
+- D. A full SNMP MIB walk
+
+<details><summary>Answer</summary>
+
+**A.** Alerting on Windows Event ID 1102 catches log clears; the other signals belong to scanning/enumeration modules.
+
+</details>
+
+**Q15.** You capture `/etc/shadow` entries starting with `$1$`. What does that prefix tell you, and what do you do next?
+
+- A. It's an NTLM hash; use `-m 1000` in Hashcat
+- B. It's an MD5-crypt hash; crack it offline (e.g., `john --format=md5crypt`)
+- C. It's plaintext; no cracking needed
+- D. It's a bcrypt hash immune to cracking
+
+<details><summary>Answer</summary>
+
+**B.** The `$1$` marker indicates an MD5-crypt hash, which you copy off and crack offline with John (`--format=md5crypt`).
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

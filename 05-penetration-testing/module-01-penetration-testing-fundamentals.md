@@ -339,3 +339,224 @@ Strong programs layer **prevention**, **detection**, and **response**. Map each 
 - Strong defenses combine **prevention** (patching, MFA, segmentation, least privilege), **detection** (SIEM, IDS/IPS, EDR), and **response** (incident plans, training, re-testing).
 
 **Further reading:** OWASP Top 10 and the OWASP Web Security Testing Guide; NIST SP 800-115 ("Technical Guide to Information Security Testing and Assessment"); the Penetration Testing Execution Standard (PTES); and the MITRE ATT&CK knowledge base of adversary tactics and techniques.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** According to the notes, what is the single most important word in the definition of a penetration test?
+
+- A. Simulated
+- B. Authorized
+- C. Exploit
+- D. Reconnaissance
+
+<details><summary>Answer</summary>
+
+**B.** "Authorized" is highlighted as the most important word — doing the same thing without written permission is a crime in almost every country.
+
+</details>
+
+**Q2.** In the "box" engagement models, how much does a **black box** tester know up front?
+
+- A. Full source code and credentials
+- B. A normal user login and basic architecture
+- C. Nothing — only a name or IP range
+- D. Network diagrams but no credentials
+
+<details><summary>Answer</summary>
+
+**C.** Black box gives the tester no insider info (only a name or IP range), simulating an outside attacker. Full knowledge is white box; partial is grey box.
+
+</details>
+
+**Q3.** Which tool is described as a login brute-forcer used to demonstrate weak-password risk?
+
+- A. Nikto
+- B. Wireshark
+- C. Hydra
+- D. Burp Suite
+
+<details><summary>Answer</summary>
+
+**C.** Hydra tests authentication strength by trying passwords from a wordlist. Nikto scans web servers, Wireshark analyzes packets, Burp is a web proxy.
+
+</details>
+
+**Q4.** In the notes, what is a **payload**?
+
+- A. A weakness in a system
+- B. The technique or code that takes advantage of a vulnerability
+- C. What runs after exploitation (e.g., a remote shell)
+- D. The explicit list of what may be tested
+
+<details><summary>Answer</summary>
+
+**C.** A payload is what runs after exploitation, such as a remote shell. Option B describes an exploit; option D describes scope.
+
+</details>
+
+**Q5.** Which two frameworks does the module say professionals align their methodology with?
+
+- A. PTES and NIST SP 800-115
+- B. ISO 27001 and SOC 2
+- C. PCI DSS and HIPAA
+- D. OWASP ZAP and Metasploit
+
+<details><summary>Answer</summary>
+
+**A.** The methodology is aligned with PTES and NIST SP 800-115. ISO 27001, SOC 2, PCI DSS, and HIPAA are compliance regimes, not testing methodologies.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does a penetration test differ from a vulnerability assessment, per the notes?
+
+- A. A pentest only produces a list of potential weaknesses
+- B. A pentest exploits selected weaknesses to show real impact
+- C. A vulnerability assessment always tests physical security
+- D. A vulnerability assessment is stealthier and objective-based
+
+<details><summary>Answer</summary>
+
+**B.** A pentest exploits weaknesses to prove real impact, while a vulnerability assessment only lists what *might* be wrong without proving exploitability.
+
+</details>
+
+**Q7.** Why is a pentest described as usually "narrower and noisier" than a red-team engagement?
+
+- A. Red teaming only tests web applications
+- B. A pentest aims for thorough coverage, while red teaming is about evading detection over a long period
+- C. A pentest never involves exploitation
+- D. Red teaming excludes people and physical security
+
+<details><summary>Answer</summary>
+
+**B.** Red teaming is broad, stealthy, and objective-based (evading detection); a pentest focuses on thorough coverage and is comparatively noisier.
+
+</details>
+
+**Q8.** In the phase diagram, what does the dotted line from Post-Exploitation back to Scanning represent?
+
+- A. Re-writing the final report
+- B. Pivoting — restarting the cycle from a newly compromised vantage point
+- C. Getting written authorization again
+- D. Deleting all collected evidence
+
+<details><summary>Answer</summary>
+
+**B.** Once you compromise one machine you often restart the cycle from it — pivoting — as long as it stays inside the agreed scope.
+
+</details>
+
+**Q9.** Why does the TJX/TJ Maxx breach appear as the textbook reason wireless testing matters?
+
+- A. An unpatched web framework exposed 147 million records
+- B. Employees clicked a phishing email and gave up credentials
+- C. Weak WEP Wi-Fi at a store became a doorway to the entire corporate network
+- D. A permissive cloud storage bucket leaked payment data
+
+<details><summary>Answer</summary>
+
+**C.** Attackers exploited outdated WEP wireless security at store locations to reach the corporate network. The 147-million-record unpatched-framework case is Equifax.
+
+</details>
+
+**Q10.** In the defense table, centralized logging plus a **SIEM** is mapped to which layer?
+
+- A. Prevent
+- B. Detect
+- C. Respond
+- D. Remediate
+
+<details><summary>Answer</summary>
+
+**B.** SIEM/centralized logging is a Detect-layer control that catches all active phases. Patching and MFA are Prevent; incident response is Respond.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A client authorizes a test but the RoE explicitly prohibits denial-of-service and data destruction. During scanning you find a fragile service likely to crash under an exploit. What should you do?
+
+- A. Run the exploit anyway since scanning was allowed
+- B. Respect the RoE, avoid the destructive action, and escalate to the emergency contact if unsure
+- C. Silently note it and move on without telling anyone
+- D. Expand scope to include a DoS test to confirm the risk
+
+<details><summary>Answer</summary>
+
+**B.** RoE defines allowed techniques and stop conditions; a likely-destructive action outside those limits must be avoided and escalated to the named emergency contact.
+
+</details>
+
+**Q12.** You are hired to test a company's application hosted on a third-party cloud provider. Beyond the client's sign-off, what does the module say you must also consider?
+
+- A. Nothing — the client's authorization covers everything they use
+- B. The cloud provider's rules of engagement, since authorization extends to the provider too
+- C. Only the OWASP Top 10 list
+- D. Whether the tester owns a Kali license
+
+<details><summary>Answer</summary>
+
+**B.** For cloud pentests, providers impose rules of engagement, so authorization extends to the provider — you can only authorize what you own/control.
+
+</details>
+
+**Q13.** During an engagement you gain a low-privilege shell on one server, then use it to reach and compromise a database server that was not directly reachable from outside. Which two concepts does this illustrate?
+
+- A. Reconnaissance and enumeration
+- B. Privilege escalation only
+- C. Pivoting (and the value assessment done in post-exploitation)
+- D. Vulnerability assessment and reporting
+
+<details><summary>Answer</summary>
+
+**C.** Using one compromised machine as a stepping-stone to reach others is pivoting; determining what further access/data is reachable is post-exploitation.
+
+</details>
+
+**Q14.** A model scan reports an "outdated software" finding but you cannot show it leads to any real access. In pentest terms, how should this be characterized?
+
+- A. A confirmed exploit with a working payload
+- B. A vulnerability-assessment-style finding — a potential weakness not proven exploitable
+- C. Successful privilege escalation
+- D. A red-team objective achieved
+
+<details><summary>Answer</summary>
+
+**B.** A list of potential weaknesses without proven exploitation is what a vulnerability assessment produces; a pentest would need to exploit it to prove impact.
+
+</details>
+
+**Q15.** Your lab work is done and you must decide what the client actually pays for. According to the notes, what is the real deliverable?
+
+- A. The remote shell you obtained
+- B. The Metasploit module you ran
+- C. The report — clear evidence, business impact, severity, and prioritized remediation
+- D. A copy of the compromised database
+
+<details><summary>Answer</summary>
+
+**C.** The report is repeatedly called the actual product the client pays for; the exploit itself is not the deliverable.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

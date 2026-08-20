@@ -423,3 +423,224 @@ This table collects every term from the module in one place — use it for last-
 **Further reading:** CompTIA SY0-701 Objective 1.4; NIST SP 800-57 (key management); NIST SP 800-175B (guideline for using cryptographic standards); RFC 8446 (TLS 1.3); RFC 5280 (X.509 certificates / PKI).
 
 > 📝 **Exam tip:** Match the tool to the goal — confidentiality = encryption, integrity = hashing, authenticity/non-repudiation = digital signatures, and trust at scale = PKI/certificates.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Which algorithm is the modern symmetric encryption standard?
+
+- A. RSA
+- B. AES
+- C. ECC
+- D. Diffie-Hellman
+
+<details><summary>Answer</summary>
+
+**B.** AES is the modern symmetric standard (128/192/256-bit keys). RSA and ECC are asymmetric; Diffie-Hellman is key exchange.
+
+</details>
+
+**Q2.** What does hashing produce?
+
+- A. A reversible ciphertext
+- B. A shared symmetric key
+- C. A fixed-length one-way digest (fingerprint)
+- D. A public/private key pair
+
+<details><summary>Answer</summary>
+
+**C.** Hashing runs data through a one-way function to produce a fixed-length digest; it can't be reversed.
+
+</details>
+
+**Q3.** Which two hash algorithms does the module say are broken and should not be used?
+
+- A. SHA-256 and SHA-3
+- B. AES and RSA
+- C. MD5 and SHA-1
+- D. bcrypt and Argon2
+
+<details><summary>Answer</summary>
+
+**C.** MD5 and SHA-1 are broken. SHA-256 and SHA-3 are the recommended hashes; bcrypt/Argon2 are key-stretching algorithms.
+
+</details>
+
+**Q4.** What is a CSR?
+
+- A. Certificate Signing Request — public key plus identity sent to a CA
+- B. Certificate Status Report
+- C. Cryptographic Salt Register
+- D. Certificate Storage Repository
+
+<details><summary>Answer</summary>
+
+**A.** A CSR (Certificate Signing Request) bundles your public key and identity and is sent to a CA to be signed into a certificate.
+
+</details>
+
+**Q5.** What does a TPM do?
+
+- A. Manages the full lifecycle of keys in the cloud
+- B. A motherboard chip that securely stores keys for one specific machine
+- C. Signs certificates as a trusted authority
+- D. Hides a message inside an image
+
+<details><summary>Answer</summary>
+
+**B.** A TPM (Trusted Platform Module) is a chip on the motherboard that stores keys and is tied to that one machine.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** In asymmetric cryptography, which key do you encrypt with to give the recipient confidentiality?
+
+- A. Your own private key
+- B. Your own public key
+- C. The recipient's public key
+- D. A shared symmetric key
+
+<details><summary>Answer</summary>
+
+**C.** Encrypt with the recipient's public key so only their private key can open it. You sign with your own private key.
+
+</details>
+
+**Q7.** Why does salting defeat rainbow tables?
+
+- A. It makes the hash reversible
+- B. It adds unique random data so identical passwords produce different hashes
+- C. It repeats the hash thousands of times
+- D. It encrypts the password with AES first
+
+<details><summary>Answer</summary>
+
+**B.** A unique salt makes two identical passwords hash differently, so precomputed lookup tables no longer match.
+
+</details>
+
+**Q8.** How can a 256-bit AES key and a 3072-bit RSA key be "roughly equal in strength" despite the very different numbers?
+
+- A. Both use the same underlying math
+- B. Key length is meaningless
+- C. The underlying math differs between families, so lengths can't be compared directly across them
+- D. RSA keys are always weaker
+
+<details><summary>Answer</summary>
+
+**C.** You can't compare key lengths across symmetric and asymmetric families because the underlying math is completely different.
+
+</details>
+
+**Q9.** How does obfuscation differ from encryption?
+
+- A. Obfuscation always uses a longer key
+- B. Obfuscation isn't always reversible with a key and doesn't provide real cryptographic protection
+- C. Obfuscation is stronger than encryption
+- D. Obfuscation only works on databases
+
+<details><summary>Answer</summary>
+
+**B.** Obfuscation (steganography, tokenization, masking) hides data but isn't a substitute for encryption; a masked value can sometimes be reversed or guessed.
+
+</details>
+
+**Q10.** What is the purpose of key stretching (e.g. bcrypt, Argon2, PBKDF2)?
+
+- A. To make each password hash slow and repeated so brute-forcing is too expensive
+- B. To exchange a symmetric key over an untrusted network
+- C. To hide data inside an image
+- D. To revoke a certificate quickly
+
+<details><summary>Answer</summary>
+
+**A.** Key stretching deliberately makes hashing slow/repeated, barely noticeable at one login but far too costly for millions of guesses.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** When you visit `https://yourbank.com`, in what order does the cryptography operate?
+
+- A. Symmetric session first, then certificate check
+- B. Certificate check + asymmetric key exchange, then fast symmetric encryption for the session
+- C. Hashing the whole session, then asymmetric encryption
+- D. Only symmetric encryption throughout
+
+<details><summary>Answer</summary>
+
+**B.** The browser uses slow public-key trust to verify the cert and agree a key, then switches to fast symmetric encryption for the actual traffic.
+
+</details>
+
+**Q12.** A hospital laptop encrypted with BitLocker backed by a TPM is stolen from a car. Why might this not be a reportable breach?
+
+- A. The laptop had no data on it
+- B. The thief sees only ciphertext, so under many breach-notification laws encrypted-and-lost data isn't reportable
+- C. The TPM erased the disk remotely
+- D. BitLocker notified the CA to revoke access
+
+<details><summary>Answer</summary>
+
+**B.** Full-disk encryption renders the data unreadable, and many laws treat encrypted-and-lost data as not a reportable breach.
+
+</details>
+
+**Q13.** The 2011 DigiNotar breach let attackers issue fake Google certificates. What two crypto concepts does the module say this illustrates the importance of?
+
+- A. Salting and key stretching
+- B. Steganography and tokenization
+- C. The root of trust and prompt revocation
+- D. Symmetric and asymmetric key length
+
+<details><summary>Answer</summary>
+
+**C.** One compromised CA undermines trust for millions, showing why the root of trust and prompt revocation (CRL/OCSP) matter.
+
+</details>
+
+**Q14.** A developer needs to protect a large video stream in real time and also securely hand the decryption key to a remote partner. Which combination fits?
+
+- A. RSA for the stream, AES for the key
+- B. AES (symmetric) for the bulk stream, asymmetric/Diffie-Hellman to exchange the key
+- C. Hashing for the stream, salting for the key
+- D. Steganography for both
+
+<details><summary>Answer</summary>
+
+**B.** Symmetric (AES) is fast for bulk data; asymmetric/DH handles the key exchange — exactly how TLS combines them.
+
+</details>
+
+**Q15.** A blockchain participant secretly edits a record in an old block. What happens, per the module?
+
+- A. Nothing — old blocks are freely editable
+- B. Only that block changes and no one notices
+- C. The block's hash changes, breaking every link after it, and other participants' copies disagree
+- D. The whole chain is deleted automatically
+
+<details><summary>Answer</summary>
+
+**C.** Each block is stamped with the previous block's hash, so a change breaks all following links, and the distributed copies expose the tampering.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -316,3 +316,224 @@ flowchart LR
 - **Study-CCNA — Unicast, Multicast, and Broadcast Addresses:** https://study-ccna.com/unicast-multicast-and-broadcast-addresses/
 - **Cloudflare Learning Center** — search "anycast" and "what is a MAC address" for concise explainers.
 - **Hands-on idea:** In **Wireshark**, capture on your LAN and filter `eth.dst == ff:ff:ff:ff:ff:ff` to watch broadcast frames (like DHCP Discover), then inspect a normal unicast frame's source/destination MAC fields. In **Packet Tracer**, build a 3-PC + switch topology and watch the switch's MAC table populate.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How long is a MAC address and how is it usually written?
+
+- A. 32 bits, in dotted decimal
+- B. 48 bits (6 bytes), in hexadecimal
+- C. 64 bits, in binary
+- D. 128 bits, in hexadecimal
+
+<details><summary>Answer</summary>
+
+**B.** A MAC address is 48 bits (6 bytes) written in hex, e.g. 00:1A:2B:3C:4D:5E.
+
+</details>
+
+**Q2.** What is the broadcast MAC address?
+
+- A. 00:00:00:00:00:00
+- B. 01:00:5E:00:00:00
+- C. FF:FF:FF:FF:FF:FF
+- D. FE:80:00:00:00:00
+
+<details><summary>Answer</summary>
+
+**C.** FF:FF:FF:FF:FF:FF is the broadcast MAC (every bit set to 1).
+
+</details>
+
+**Q3.** At which OSI layer does a MAC address operate?
+
+- A. Layer 1 (Physical)
+- B. Layer 2 (Data Link)
+- C. Layer 3 (Network)
+- D. Layer 4 (Transport)
+
+<details><summary>Answer</summary>
+
+**B.** MAC addresses operate at Layer 2, the Data Link layer.
+
+</details>
+
+**Q4.** What does the first 24 bits of a MAC address represent?
+
+- A. The NIC-specific device ID
+- B. The OUI (Organizationally Unique Identifier / vendor ID)
+- C. The subnet mask
+- D. The I/G and U/L bits only
+
+<details><summary>Answer</summary>
+
+**B.** The first 24 bits are the OUI, the manufacturer's vendor ID; the last 24 bits are the NIC-specific device portion.
+
+</details>
+
+**Q5.** Which cast type is described as "one-to-nearest" and is IPv6 only?
+
+- A. Unicast
+- B. Multicast
+- C. Broadcast
+- D. Anycast
+
+<details><summary>Answer</summary>
+
+**D.** Anycast is one-to-nearest delivery, supported only in IPv6.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What does the I/G bit in a MAC address indicate?
+
+- A. Whether the address is factory-burned or locally set
+- B. Whether the address is individual (unicast) or group (multicast/broadcast)
+- C. The vendor's identity
+- D. Whether IPv4 or IPv6 is in use
+
+<details><summary>Answer</summary>
+
+**B.** The I/G bit flags individual (0 = unicast) vs group (1 = multicast/broadcast); the U/L bit is the one that flags universal vs locally administered.
+
+</details>
+
+**Q7.** Why must the source MAC in a frame always be a unicast address?
+
+- A. Because switches reject group frames outright
+- B. A source is a single specific card; only the destination can legitimately be multicast or broadcast
+- C. Because IPv6 requires it
+- D. Because the FCS depends on it
+
+<details><summary>Answer</summary>
+
+**B.** The frame originates from one card, so the source is always unicast; only the destination can be a group or broadcast address.
+
+</details>
+
+**Q8.** How does a switch handle a broadcast frame differently from a unicast frame?
+
+- A. It drops the broadcast; forwards the unicast everywhere
+- B. Broadcast is flooded out every port except the incoming one; unicast is forwarded out the single learned port
+- C. Both are flooded to all ports
+- D. Broadcast is forwarded to one port; unicast is flooded
+
+<details><summary>Answer</summary>
+
+**B.** A switch floods broadcasts out all ports except the arrival port, but sends unicast out only the matching learned port.
+
+</details>
+
+**Q9.** What is promiscuous mode, and why does it matter for security?
+
+- A. A mode that spoofs the MAC; used to bypass filtering
+- B. A NIC mode that accepts all frames regardless of destination MAC — the basis of packet sniffing
+- C. A switch feature that limits MACs per port
+- D. A routing mode for anycast
+
+<details><summary>Answer</summary>
+
+**B.** Normally a NIC drops frames not addressed to it; promiscuous mode accepts everything, enabling packet sniffing.
+
+</details>
+
+**Q10.** Why does multicast scale better than sending unicast copies for a video stream to 500 viewers?
+
+- A. Multicast encrypts the stream
+- B. One multicast stream is sent once and delivered only to joined group members, instead of 500 separate unicast copies
+- C. Multicast uses broadcast under the hood
+- D. Unicast cannot carry video
+
+<details><summary>Answer</summary>
+
+**B.** Multicast sends a single stream that reaches only subscribers, avoiding the load of 500 duplicate unicast streams.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A device just booted and has no IP address. How does it request one and what cast type does it use?
+
+- A. Unicast to the DHCP server's known MAC
+- B. Broadcast DHCP Discover to FF:FF:FF:FF:FF:FF, because it doesn't yet know the server's address
+- C. Multicast to the 01:00:5E group
+- D. Anycast to the nearest server
+
+<details><summary>Answer</summary>
+
+**B.** With no IP and no knowledge of the server, it broadcasts a DHCP Discover to FF:FF:FF:FF:FF:FF; only the DHCP server answers.
+
+</details>
+
+**Q12.** An attacker floods a switch with thousands of fake source MACs. What attack is this, what is the effect, and what defends against it?
+
+- A. ARP poisoning; encrypts traffic; defended by TLS
+- B. MAC flooding; overflows the MAC table so the switch floods frames like a hub, exposing traffic; defended by port security
+- C. MAC spoofing; changes the vendor ID; defended by DHCP
+- D. Broadcast storm; loops frames; defended by anycast
+
+<details><summary>Answer</summary>
+
+**B.** MAC flooding overflows the switch's address table, forcing hub-like flooding that exposes traffic; port security (limiting MACs per port) defends against it.
+
+</details>
+
+**Q13.** A network admin relies solely on MAC filtering to control access. Why is this weak, and what concept undermines it?
+
+- A. MAC filtering blocks legitimate users; use broadcast instead
+- B. Because the OS can override the burned-in MAC (spoofing), an attacker can clone a trusted MAC to bypass the filter
+- C. MAC filtering only works on IPv6
+- D. Switches ignore MAC filters during broadcasts
+
+<details><summary>Answer</summary>
+
+**B.** Since software can override the factory MAC, an attacker spoofs a trusted MAC and defeats MAC filtering, so it's weak as a sole control.
+
+</details>
+
+**Q14.** You capture a frame whose destination MAC starts with `01:00:5E`. What kind of traffic is this and how will an IGMP-snooping switch treat it?
+
+- A. Broadcast; flood all ports
+- B. IPv4 multicast; the switch forwards only to interested/joined ports instead of flooding
+- C. Unicast; forward out one port
+- D. Anycast; route to nearest node
+
+<details><summary>Answer</summary>
+
+**B.** 01:00:5E is the IPv4 multicast MAC prefix; with IGMP snooping the switch forwards only to ports that joined the group.
+
+</details>
+
+**Q15.** Why can't a MAC address be used to route a packet across the Internet, and what happens to it at each router hop?
+
+- A. MACs are too long to route; they are dropped entirely
+- B. MACs are non-routable and only work within a local segment; routers rewrite the source/destination MAC at each hop
+- C. MACs are encrypted so routers can't read them
+- D. MACs change automatically with each IP change
+
+<details><summary>Answer</summary>
+
+**B.** A MAC is a local Layer-2 identity, not routable; each router rewrites the Layer-2 MAC framing for the next local hop while the IP stays end-to-end.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -404,3 +404,224 @@ mindmap
 - 🧭 Learning the *map* of tools matters more right now than mastering any one — depth comes later.
 
 > **Further reading:** OWASP Testing Guide and OWASP Top 10; NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment); MITRE ATT&CK framework; the official Nmap Reference Guide and Metasploit documentation.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Who maintains Kali Linux, according to the module?
+
+- A. The Parrot Project
+- B. Offensive Security
+- C. Red Hat
+- D. Greenbone
+
+<details><summary>Answer</summary>
+
+**B.** Kali Linux is maintained by Offensive Security; the Parrot Project maintains Parrot Security OS.
+
+</details>
+
+**Q2.** What is a "payload" as defined in the key vocabulary?
+
+- A. A numbered channel where a service listens
+- B. The action that runs after a successful break-in (e.g., a remote shell)
+- C. A complete packaged version of Linux
+- D. A flaw catalogued as a CVE
+
+<details><summary>Answer</summary>
+
+**B.** A payload is what runs after a successful exploit — for example, a remote shell.
+
+</details>
+
+**Q3.** Which tool is described as an "OSINT / link analysis" tool used in reconnaissance?
+
+- A. John the Ripper
+- B. Nikto
+- C. Maltego
+- D. OpenVAS
+
+<details><summary>Answer</summary>
+
+**C.** Maltego is the OSINT/link-analysis tool that maps relationships using "transforms."
+
+</details>
+
+**Q4.** What does DAST stand for?
+
+- A. Dynamic Application Security Testing
+- B. Direct Access Security Tool
+- C. Data Analysis Scanning Technique
+- D. Distributed Attack Simulation Test
+
+<details><summary>Answer</summary>
+
+**A.** DAST is Dynamic Application Security Testing — testing a running application from the outside; Netsparker is the example.
+
+</details>
+
+**Q5.** According to the module, which tool is "no longer maintained and considered legacy"?
+
+- A. Nmap
+- B. Wireshark
+- C. Metasploit
+- D. Cain & Abel
+
+<details><summary>Answer</summary>
+
+**D.** Cain & Abel is legacy and unmaintained — mentioned for context only.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the module recommend running Kali or Parrot inside a virtual machine for beginners?
+
+- A. VMs make the tools run faster
+- B. They stay isolated and safe
+- C. The tools only work inside a VM
+- D. It is legally required
+
+<details><summary>Answer</summary>
+
+**B.** Running them in a VM (VirtualBox/VMware) keeps testing isolated and safe.
+
+</details>
+
+**Q7.** In the tool families, what distinguishes a vulnerability scanner (OpenVAS/Nikto) from an exploitation framework (Metasploit)?
+
+- A. Vuln scanners break in; frameworks only report
+- B. Vuln scanners check for known weaknesses; frameworks attempt to break in
+- C. They are two names for the same category
+- D. Vuln scanners are GUI-only; frameworks are always CLI
+
+<details><summary>Answer</summary>
+
+**B.** Vulnerability scanners check for known weaknesses; exploitation frameworks like Metasploit attempt to actually break in.
+
+</details>
+
+**Q8.** In the Wireshark real-world example, what makes plain HTTP dangerous compared to HTTPS?
+
+- A. HTTP uses too many ports
+- B. The username and password appear in plain text in captured packets
+- C. HTTP cannot be captured at all
+- D. HTTP disables the firewall
+
+<details><summary>Answer</summary>
+
+**B.** With plain HTTP, testers can watch the username and password appear in plain text in the capture — the argument for HTTPS everywhere.
+
+</details>
+
+**Q9.** In the step-by-step engagement, which tool is used at the reconnaissance stage and which at exploitation?
+
+- A. Recon: Metasploit; Exploitation: Maltego
+- B. Recon: Maltego; Exploitation: Metasploit
+- C. Recon: Nikto; Exploitation: Nmap
+- D. Recon: John the Ripper; Exploitation: OpenVAS
+
+<details><summary>Answer</summary>
+
+**B.** Maltego maps public info in reconnaissance; Metasploit is used at exploitation to safely demonstrate a confirmed weakness.
+
+</details>
+
+**Q10.** What does the Wireshark display filter `http.request.method == "POST"` accomplish?
+
+- A. Blocks all POST requests
+- B. Shows only HTTP POST requests — handy for spotting form submissions/credentials
+- C. Captures 10 packets then stops
+- D. Encrypts the traffic
+
+<details><summary>Answer</summary>
+
+**B.** It narrows the view to only HTTP POST requests, useful for spotting form submissions and exposed credentials.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A tester runs `nmap 127.0.0.1` and sees `631/tcp open ipp`. What is the correct interpretation?
+
+- A. A firewall is blocking port 631
+- B. Nothing is listening on port 631
+- C. A printing service (ipp) is actively listening on port 631
+- D. The scan failed because you can't scan yourself
+
+<details><summary>Answer</summary>
+
+**C.** `open` means a service is listening, and `ipp` is Nmap's guess of a printing service on TCP port 631.
+
+</details>
+
+**Q12.** The module cites EternalBlue (CVE-2017-0144). What is the intended defensive lesson of running its Metasploit module against patched-vs-unpatched lab machines?
+
+- A. That criminals are smarter than defenders
+- B. That the same weakness criminals abuse is what ethical hackers safely demonstrate to drive fixes (timely patching matters)
+- C. That SMB should never be used
+- D. That Wireshark is better than Metasploit
+
+<details><summary>Answer</summary>
+
+**B.** It shows defenders why timely patching matters — the same weakness criminals abuse is safely demonstrated to drive fixes.
+
+</details>
+
+**Q13.** An organization keeps getting hit by fast bursts of connection attempts across many ports. Which detection approach from the module fits, and which specific tools are named?
+
+- A. Watch auth failures with John the Ripper
+- B. Detect port-scan patterns with IDS/IPS such as Snort or Suricata
+- C. Enforce HTTPS with a WAF
+- D. Rate-limit with account lockout
+
+<details><summary>Answer</summary>
+
+**B.** Many rapid connection attempts across ports is a port-scan pattern; the module names IDS/IPS such as Snort or Suricata to detect it.
+
+</details>
+
+**Q14.** A tester legally recovers password hashes in scope and wants to prove they are weak. Which command matches the module, and why is it an offline attack?
+
+- A. `nmap -sV` — because it probes ports
+- B. `john --wordlist=/usr/share/wordlists/rockyou.txt hashes.txt` — it tries a candidate list against the hashes locally
+- C. `nikto -h` — because it scans a web server
+- D. `msfconsole` — because it launches exploits
+
+<details><summary>Answer</summary>
+
+**B.** John the Ripper tries candidate passwords from a wordlist against the hash file locally, so no online guessing traffic is generated.
+
+</details>
+
+**Q15.** To make Wireshark-style sniffing on your network "reveal nothing useful," which prevention does the module prescribe?
+
+- A. Close all ports permanently
+- B. Enforce HTTPS/encryption everywhere
+- C. Install Kali on every machine
+- D. Run OpenVAS daily
+
+<details><summary>Answer</summary>
+
+**B.** Enforcing HTTPS/encryption everywhere ensures sniffed traffic reveals nothing useful.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

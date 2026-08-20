@@ -345,3 +345,224 @@ flowchart TB
 - Defense is layered: protect the token *in transit*, *in the browser*, and *at rest on the server*, and watch for reuse.
 
 **Further reading:** OWASP Session Management Cheat Sheet and OWASP Testing Guide (session management / fixation); OWASP Top 10 (Identification and Authentication Failures); NIST SP 800-63B (Digital Identity / session management guidance); MITRE ATT&CK techniques for "Steal Web Session Cookie" and "Session Hijacking."
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** The notes describe a session token as what kind of credential?
+
+- A. A hashed password
+- B. A bearer credential — possession equals authority
+- C. A one-time MFA code
+- D. A public key
+
+<details><summary>Answer</summary>
+
+**B.** The token is a bearer credential: anyone holding a valid, unexpired token is treated as the authenticated user.
+
+</details>
+
+**Q2.** Which cookie flag blocks JavaScript from reading a cookie?
+
+- A. Secure
+- B. SameSite
+- C. HttpOnly
+- D. Domain
+
+<details><summary>Answer</summary>
+
+**C.** HttpOnly stops JavaScript (and thus XSS) from accessing the cookie via `document.cookie`.
+
+</details>
+
+**Q3.** According to the notes, HTTP is described as what?
+
+- A. Stateful and encrypted by default
+- B. Stateless — each request carries no memory of the previous one
+- C. Peer-to-peer
+- D. Connectionless UDP
+
+<details><summary>Answer</summary>
+
+**B.** HTTP is stateless, which is why apps create sessions and issue session identifiers to link requests.
+
+</details>
+
+**Q4.** In session fixation, what does the attacker do?
+
+- A. Steals the token after login via XSS
+- B. Sets/pins a known session ID onto the victim before they log in
+- C. Guesses the TCP sequence numbers
+- D. Sniffs the cookie off open Wi-Fi
+
+<details><summary>Answer</summary>
+
+**B.** In fixation the attacker plants a known pre-auth session ID and reuses it after the victim authenticates.
+
+</details>
+
+**Q5.** What does the notes say TLS/HTTPS does to a network sniffer's view of your cookie?
+
+- A. Nothing — cookies are always plaintext
+- B. The sniffer sees only ciphertext, not the cookie
+- C. It exposes the cookie faster
+- D. It converts the cookie to a bearer token
+
+<details><summary>Answer</summary>
+
+**B.** On a properly configured HTTPS site a sniffer sees only encrypted bytes, neutralizing most network-level theft.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does the notes warn that TLS does NOT stop XSS-based token theft?
+
+- A. TLS only encrypts login pages
+- B. The malicious script runs inside the victim's trusted browser after decryption
+- C. XSS operates at the TCP layer below TLS
+- D. TLS certificates can be forged
+
+<details><summary>Answer</summary>
+
+**B.** XSS code executes in the browser after TLS decrypts the traffic, so encryption in transit doesn't help.
+
+</details>
+
+**Q7.** What is the direct, decisive fix for session fixation?
+
+- A. Marking cookies Secure
+- B. Regenerating (issuing a brand-new) session ID at login
+- C. Randomizing TCP initial sequence numbers
+- D. Enabling HSTS
+
+<details><summary>Answer</summary>
+
+**B.** Regenerating the session ID on login makes the attacker's pre-known ID useless.
+
+</details>
+
+**Q8.** How does blind hijacking differ from ordinary TCP session hijacking?
+
+- A. Blind hijacking targets Layer 7 only
+- B. In blind hijacking the attacker cannot see the traffic and must guess sequence numbers
+- C. Blind hijacking requires ARP spoofing
+- D. Blind hijacking works only over HTTPS
+
+<details><summary>Answer</summary>
+
+**B.** Blind hijacking means the attacker can't observe the traffic and must guess sequence numbers — harder now due to randomized initial sequence numbers.
+
+</details>
+
+**Q9.** What was the key lesson of the Firesheep (2010) incident?
+
+- A. USB drives should be disabled
+- B. Securing only the login page is not the same as securing the whole session — HTTPS everywhere is needed
+- C. MFA defeats all sniffing
+- D. Session IDs must be short
+
+<details><summary>Answer</summary>
+
+**B.** Sites used HTTPS only for login then dropped to HTTP, letting anyone hijack the session; it pushed "HTTPS everywhere."
+
+</details>
+
+**Q10.** Why are XSS and session hijacking commonly taught together?
+
+- A. Both require physical access
+- B. XSS is a common delivery mechanism for stealing the session token
+- C. They are the same OWASP category
+- D. Both are network-layer attacks
+
+<details><summary>Answer</summary>
+
+**B.** XSS is the delivery mechanism that ships the cookie off-site, so it feeds application-level hijacking.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** During a pentest you notice the same session token being used from two different IP addresses simultaneously. Per the notes, what is this the signature of, and what should fire?
+
+- A. Normal load balancing; no action
+- B. Token replay; an anomaly/reuse alert (and possible forced re-auth)
+- C. A SYN flood; enable SYN cookies
+- D. Session fixation; regenerate the ID
+
+<details><summary>Answer</summary>
+
+**B.** The same token from two locations at once signals replay/reuse; logging and reuse alerts are the recommended detection.
+
+</details>
+
+**Q12.** In the lab, you set the session cookie `HttpOnly` and repeat the XSS attack. What is the expected result?
+
+- A. The cookie is only sent over HTTPS now
+- B. `document.cookie` no longer contains the token, so the payload fails
+- C. The token is regenerated on every request
+- D. The attacker sees only encrypted TLS records
+
+<details><summary>Answer</summary>
+
+**B.** HttpOnly removes the token from `document.cookie`, so the XSS exfiltration script fails.
+
+</details>
+
+**Q13.** You want to demonstrate that a stolen/altered token is accepted and audit whether the cookie carries `Secure`/`HttpOnly`. Which tool does the notes point to?
+
+- A. Wireshark
+- B. bettercap
+- C. Burp Suite (Repeater)
+- D. theHarvester
+
+<details><summary>Answer</summary>
+
+**C.** Burp Suite intercepts and replays requests (Repeater) to confirm token reuse and inspect cookie flags.
+
+</details>
+
+**Q14.** An app runs entirely over HTTPS, yet an attacker still steals a session cookie. Which attack class remains viable, and what layered defenses address it?
+
+- A. Network sniffing; HTTPS + Secure flag
+- B. Application-level XSS token theft; HttpOnly + output encoding + CSP
+- C. Blind TCP hijacking; randomized sequence numbers
+- D. DNS amplification; egress filtering
+
+<details><summary>Answer</summary>
+
+**B.** TLS doesn't stop XSS (runs in-browser after decryption); the defenses are HttpOnly cookies plus XSS prevention (encoding, CSP).
+
+</details>
+
+**Q15.** On a shared open Wi-Fi network an attacker ARP-spoofs to read a victim's traffic. Under what condition does this expose the session cookie, and what neutralizes it?
+
+- A. Always exposed; nothing can stop it
+- B. Only cleartext HTTP exposes the cookie; HTTPS/TLS (with the Secure flag) neutralizes it
+- C. Only HTTPS traffic exposes it; downgrade to HTTP to fix
+- D. It exposes only HttpOnly cookies; remove that flag
+
+<details><summary>Answer</summary>
+
+**B.** ARP-spoofed MITM reads cleartext HTTP cookies; HTTPS/TLS renders traffic as ciphertext and the Secure flag keeps the cookie off plain HTTP.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

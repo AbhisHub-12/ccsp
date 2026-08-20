@@ -401,3 +401,224 @@ fi
 **Further reading:** CompTIA Security+ SY0-701 Objective 4.7; NIST SP 800-53 (control automation concepts) and NIST SP 800-137 (Information Security Continuous Monitoring, ISCM); OWASP API Security Top 10; the SANS "Security Automation" guidance.
 
 > 📝 **Exam tip:** When a question describes coordinating a response across multiple security tools with predefined playbooks, the answer is **SOAR** — and remember guard rails are *preventive*, not detective.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** How does the module define automation versus orchestration?
+
+- A. They are the same thing
+- B. Automation does one task automatically; orchestration coordinates many automated tasks across systems into one workflow
+- C. Automation coordinates workflows; orchestration runs one script
+- D. Orchestration only applies to cloud
+
+<details><summary>Answer</summary>
+
+**B.** Automation = one task; orchestration = many automated tasks stitched into one coordinated workflow.
+
+</details>
+
+**Q2.** What does SOAR stand for?
+
+- A. Secure Orchestration and Automated Reporting
+- B. Security Operations And Response
+- C. Security Orchestration, Automation, and Response
+- D. System Orchestration And Recovery
+
+<details><summary>Answer</summary>
+
+**C.** SOAR = Security Orchestration, Automation, and Response — its three jobs are in the name.
+
+</details>
+
+**Q3.** What is a "playbook" in a SOAR platform?
+
+- A. A list of firewall rules
+- B. A predefined, step-by-step automated response workflow for a specific type of event
+- C. A directory of user accounts
+- D. A cloud storage bucket
+
+<details><summary>Answer</summary>
+
+**B.** A playbook is a predefined, ordered response workflow the SOAR runs.
+
+</details>
+
+**Q4.** What is a guard rail?
+
+- A. A detection control that alerts after an incident
+- B. An automated preventive check that blocks or corrects policy-breaking actions before harm
+- C. A log-aggregation feature
+- D. A backup of the orchestration server
+
+<details><summary>Answer</summary>
+
+**B.** A guard rail is *preventive* — it stops a bad action before it causes exposure (e.g., "no public S3 buckets").
+
+</details>
+
+**Q5.** What makes an API "secure" per the module?
+
+- A. It runs only on weekends
+- B. It uses authentication (keys/OAuth tokens), encryption in transit (TLS/HTTPS), input checking, and rate limiting
+- C. It is written in Python
+- D. It never returns data
+
+<details><summary>Answer</summary>
+
+**B.** A secure API adds authentication, TLS encryption, input validation, and rate limiting so the automation channel can't be abused.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How do scripting, automation, and orchestration relate?
+
+- A. Scripting is the whole house; orchestration is the brick
+- B. Scripting is the ingredient/brick, automation is one dish cooking itself, orchestration is the kitchen running the full menu
+- C. They are three names for the same activity
+- D. Automation requires no scripts
+
+<details><summary>Answer</summary>
+
+**B.** Scripting is the raw building block; automation runs it on a trigger; orchestration coordinates many across tools.
+
+</details>
+
+**Q7.** Why does the module say automating de-provisioning off the HR system is one of the biggest wins?
+
+- A. It saves licensing costs
+- B. Forgotten/orphaned accounts are a classic way in for attackers, and automation removes access reliably
+- C. It speeds up onboarding
+- D. It reduces cloud spend
+
+<details><summary>Answer</summary>
+
+**B.** Tying deprovisioning to HR means access is pulled automatically, closing the forgotten-account attack path.
+
+</details>
+
+**Q8.** Why is "single point of failure" listed as a trade-off of automation?
+
+- A. Automation always uses one script
+- B. If the automation/orchestration engine breaks, everything it runs breaks with it
+- C. Guard rails create failures
+- D. APIs can only connect two tools
+
+<details><summary>Answer</summary>
+
+**B.** A central orchestration engine that everything depends on becomes a SPOF — its failure cascades.
+
+</details>
+
+**Q9.** What is the difference between SOAR and SIEM per the exam tip?
+
+- A. SOAR collects logs; SIEM runs playbooks
+- B. SOAR = orchestration/response for the SOC; SIEM = log collection, correlation, alerting — SOAR often consumes SIEM alerts
+- C. They are the same platform
+- D. SIEM only works in the cloud
+
+<details><summary>Answer</summary>
+
+**B.** SIEM detects/alerts; SOAR orchestrates the response, often acting on SIEM alerts.
+
+</details>
+
+**Q10.** How does Infrastructure as Code (Terraform, Ansible) deliver "enforced baselines"?
+
+- A. By deleting non-compliant servers
+- B. By defining config in version-controlled files so every host ends up in the same secure state
+- C. By encrypting all traffic
+- D. By opening tickets for each change
+
+<details><summary>Answer</summary>
+
+**B.** IaC builds environments identically from versioned files, keeping reality from drifting off the baseline.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A misconfigured workflow mass-disables thousands of legitimate accounts in seconds. What does the module say exists specifically to prevent this?
+
+- A. SIEM correlation rules
+- B. Guard rails, testing, and approval gates
+- C. Longer TOTP codes
+- D. Federation
+
+<details><summary>Answer</summary>
+
+**B.** Guard rails, testing, and approval gates prevent damage at machine speed from a bad automated workflow.
+
+</details>
+
+**Q12.** A SOC playbook fires on a reported phishing click. In what order does a typical SOAR playbook operate, per the summary?
+
+- A. contain → enrich → decide → log → ticket
+- B. enrich → decide → contain → ticket → escalate → log
+- C. ticket → escalate → enrich → contain → decide
+- D. decide → log → contain → enrich → ticket
+
+<details><summary>Answer</summary>
+
+**B.** The module's pattern is enrich → decide → contain → tickets → escalate → logs.
+
+</details>
+
+**Q13.** In the hands-on lab script, `set -euo pipefail` and the Step 1 check for "root/admin" serve what two purposes?
+
+- A. They speed up the script and log output
+- B. `set -euo pipefail` stops on any error so a half-finished workflow can't leave a weird state; the Step 1 check is a guard rail refusing protected accounts
+- C. They both encrypt the audit log
+- D. They validate the account is locked
+
+<details><summary>Answer</summary>
+
+**B.** The safety net halts on failure; the guard rail refuses to act on protected accounts — how automation prevents catastrophic mistakes.
+
+</details>
+
+**Q14.** A company connects Workday to its IdP so a termination triggers account disable, VPN/SaaS revocation, license reclaim, and a laptop-collection ticket in minutes. Which use case and benefit best describe this?
+
+- A. Guard rails; enforcing baselines
+- B. JML (user provisioning/deprovisioning) automation; a workforce multiplier and reaction-time win
+- C. CI/CD testing; secure scaling
+- D. Security groups; employee retention
+
+<details><summary>Answer</summary>
+
+**B.** This is Joiner-Mover-Leaver deprovisioning automation, replacing a days-long manual process that often forgot accounts.
+
+</details>
+
+**Q15.** A script has an API key written directly into its code and is committed to Git. Why is this a serious pitfall, and what's the fix?
+
+- A. It slows the script; use compiled code
+- B. Anyone reading the script or its Git history gets the secret; store secrets in a vault/secrets manager injected at runtime
+- C. It breaks the guard rail; add more approval gates
+- D. It causes a single point of failure; add a backup server
+
+<details><summary>Answer</summary>
+
+**B.** Hardcoded secrets leak via source and Git history; the fix is a secrets manager/vault with runtime injection, preferring rotated tokens.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

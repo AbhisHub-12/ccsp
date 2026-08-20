@@ -370,3 +370,224 @@ flowchart LR
 - All offensive techniques here are for authorized, lawful testing and education only — the point is to build defenses you've actually proven.
 
 **Further reading:** Ptacek & Newsham, *"Insertion, Evasion, and Denial of Service: Eluding Network Intrusion Detection"* (1998); NIST SP 800-94, *Guide to Intrusion Detection and Prevention Systems (IDPS)*; MITRE ATT&CK tactic **Defense Evasion (TA0005)** and technique **Protocol Tunneling (T1572)**; OWASP guidance on WAF evasion and SQL injection prevention; Suricata and Snort official documentation.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** In the building analogy, which network device is the "CCTV that raises an alarm but doesn't stop the intruder"?
+
+- A. Firewall
+- B. IDS
+- C. IPS
+- D. Honeypot
+
+<details><summary>Answer</summary>
+
+**B.** An IDS watches and reports (alerts) but does not block, unlike an IPS which actively stops threats.
+
+</details>
+
+**Q2.** A decoy system with no legitimate purpose, where any interaction is suspicious by definition, is a what?
+
+- A. WAF
+- B. Honeypot
+- C. NGFW
+- D. SPAN port
+
+<details><summary>Answer</summary>
+
+**B.** A honeypot is a decoy with no real use, so any touch is inherently suspicious — a low-false-positive detector.
+
+</details>
+
+**Q3.** What distinguishes an IPS from an IDS?
+
+- A. An IPS only runs on hosts
+- B. An IPS sits inline and can drop/block traffic in real time
+- C. An IPS only uses anomaly detection
+- D. An IPS cannot generate alerts
+
+<details><summary>Answer</summary>
+
+**B.** An IPS is inline (traffic flows through it) so it can act — drop packets, reset connections — whereas IDS observes off to the side.
+
+</details>
+
+**Q4.** Signature-based detection is best described as:
+
+- A. Modeling normal behavior and flagging deviations
+- B. Matching traffic against known-bad patterns, like antivirus
+- C. Dropping all fragmented packets
+- D. Encrypting outbound DNS
+
+<details><summary>Answer</summary>
+
+**B.** Signature (misuse) detection matches known-bad patterns — accurate for known threats but blind to novel attacks.
+
+</details>
+
+**Q5.** What is the aim of an attacker's evasion technique in IDS terms?
+
+- A. To produce a false positive
+- B. To produce a false negative — a real attack passing unnoticed
+- C. To increase alert fatigue
+- D. To trigger the honeypot
+
+<details><summary>Answer</summary>
+
+**B.** Evasion aims to create a false negative: the real attack slips past detection unrecognized.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does fragmentation defeat naive signature matching?
+
+- A. It encrypts each fragment
+- B. No single piece matches a signature, yet the target reassembles them into the attack
+- C. It spoofs the source IP of each fragment
+- D. It slows the scan below detection thresholds
+
+<details><summary>Answer</summary>
+
+**B.** Splitting a payload means no fragment matches the signature; the host reassembles it while the IDS may not (or reassembles differently).
+
+</details>
+
+**Q7.** In the Ptacek-Newsham model, what is the difference between "insertion" and "evasion"?
+
+- A. Insertion drops the connection; evasion opens it
+- B. Insertion feeds the IDS packets the host will reject; evasion sends packets the IDS rejects but the host accepts
+- C. Insertion is Layer 7; evasion is Layer 3
+- D. They are synonyms
+
+<details><summary>Answer</summary>
+
+**B.** Insertion = IDS accepts packets the host discards; evasion = host accepts packets the IDS rejects — either way the IDS reconstructs a different stream than the host sees.
+
+</details>
+
+**Q8.** Why is DNS a favored covert channel for tunneling/exfiltration?
+
+- A. DNS replies are always encrypted
+- B. DNS (port 53) is almost always allowed outbound, and firewalls often trust it while scrutinizing HTTP
+- C. DNS cannot carry arbitrary data
+- D. DNS traffic is never logged
+
+<details><summary>Answer</summary>
+
+**B.** Because outbound DNS is nearly always permitted and trusted, attackers encode stolen data into query names to slip past firewalls.
+
+</details>
+
+**Q9.** Why do modern WAFs normalize (decode) input before matching signatures?
+
+- A. To speed up the connection
+- B. Because attackers encode payloads (URL/double encoding, mixed case, Unicode) so the literal signature misses but the backend still decodes and executes it
+- C. To convert HTTPS to HTTP
+- D. To add latency deliberately
+
+<details><summary>Answer</summary>
+
+**B.** Encoding bypasses naive signatures; normalizing before matching ensures the WAF sees what the backend will actually execute.
+
+</details>
+
+**Q10.** In the honeypot table, what is the trade-off of a high-interaction honeypot vs a low-interaction one?
+
+- A. High-interaction is safer but shallow
+- B. High-interaction gives richer intelligence but is riskier and must be tightly contained
+- C. Low-interaction requires the most operational effort
+- D. Low-interaction is a full network of decoys
+
+<details><summary>Answer</summary>
+
+**B.** High-interaction is a real system giving rich intel but more risk (needs containment); low-interaction is safe and easy but shallow.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** You run `nmap -f -D RND:5 -T1 -p 80,443 192.0.2.10`. Which three evasion techniques are you combining?
+
+- A. Encryption, tunneling, and spoofing
+- B. Fragmentation (`-f`), decoy source IPs (`-D RND:5`), and slow timing (`-T1`)
+- C. Signature bypass, normalization, and reassembly
+- D. ARP spoofing, DNS tunneling, and case randomization
+
+<details><summary>Answer</summary>
+
+**B.** `-f` fragments packets, `-D RND:5` adds five random decoy sources, and `-T1` slows the scan to dodge rate-based alerts.
+
+</details>
+
+**Q12.** An attacker sends the IDS a packet with a low TTL that expires before reaching the host, plus overlapping fragments the host and IDS reassemble differently. What is the outcome the notes describe?
+
+- A. The IDS and host see identical streams
+- B. The IDS logs benign content while the host executes the attack (insertion + evasion)
+- C. The firewall blocks both packets
+- D. The honeypot captures the payload
+
+<details><summary>Answer</summary>
+
+**B.** Low-TTL insertion plus overlapping-fragment evasion makes the IDS reconstruct benign data while the host runs the real attack — an IDS false negative.
+
+</details>
+
+**Q13.** During a WAF test, `%2553ELECT` slips through but is executed by the backend. Why does double encoding work here?
+
+- A. The backend rejects encoded input
+- B. The WAF decodes once and the app decodes again, revealing `SELECT` only at the backend
+- C. Mixed case confuses the parser
+- D. Inline comments are stripped before SQL runs
+
+<details><summary>Answer</summary>
+
+**B.** With double encoding the WAF's single decode still doesn't reveal the keyword, but the app's second decode does — so it executes.
+
+</details>
+
+**Q14.** As the blue team in the lab, which specific IDS setting most directly counters fragmentation-based evasion?
+
+- A. Lowering the scan timing threshold
+- B. Enabling full stream/IP defragmentation and reassembly so the IDS sees the same data as the host
+- C. Adding a honeypot on an unused port
+- D. Applying BCP 38 ingress filtering
+
+<details><summary>Answer</summary>
+
+**B.** Enabling reassembly (and normalization) forces the IDS to reconstruct traffic exactly as the host would, closing the fragmentation gap.
+
+</details>
+
+**Q15.** You suspect DNS tunneling for exfiltration. Which combination of signals does the notes recommend monitoring?
+
+- A. SYN-without-ACK counts and half-open connections
+- B. High DNS query volume, high entropy, and unusually long subdomain labels
+- C. 404 spikes and scanner user-agents
+- D. TCP sequence-number randomization
+
+<details><summary>Answer</summary>
+
+**B.** Defenders counter DNS tunneling by watching query volume, entropy, and abnormally long/high-entropy subdomain labels.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

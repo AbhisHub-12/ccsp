@@ -412,5 +412,224 @@ This table collects every term from the module in one place. Skim it before the 
 **Further reading:** CompTIA Security+ SY0-701 Objective 2.2; MITRE ATT&CK (Initial Access tactic); NIST SP 800-53 (security & privacy controls); NIST SP 800-61 (incident handling); OWASP "Attack Surface Analysis" Cheat Sheet.
 
 > 📝 **Exam tip:** When a question describes *how* an attacker got in, it wants a **threat vector**. When it asks *what* could be targeted or *how big* the exposure is, it wants the **attack surface**. And remember: **client-based = installed agent, agentless = no local agent.**
-</content>
-</invoke>
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What is a threat vector (attack vector)?
+
+- A. The total set of all points an attacker could target
+- B. The specific path or method an attacker uses to reach a target and deliver a payload
+- C. A list of banned IP addresses
+- D. A framework for scoring vulnerabilities
+
+<details><summary>Answer</summary>
+
+**B.** A threat vector is the one route actually used; the attack surface is everything that could be targeted.
+
+</details>
+
+**Q2.** Which message-based vector is described as the single most-used entry point in real breaches?
+
+- A. SMS
+- B. Instant messaging
+- C. Email
+- D. Bluetooth
+
+<details><summary>Answer</summary>
+
+**C.** Email is the classic vector and the single most-used entry point in real breaches.
+
+</details>
+
+**Q3.** What is the term for phishing done over SMS text messages?
+
+- A. Vishing
+- B. Smishing
+- C. Pretexting
+- D. Typosquatting
+
+<details><summary>Answer</summary>
+
+**B.** Smishing is phishing over SMS; vishing is over a voice call.
+
+</details>
+
+**Q4.** What does "client-based" software mean for the exam?
+
+- A. No local agent; browser-based or remotely managed
+- B. A dedicated agent is installed on each device
+- C. Software that only runs in the cloud
+- D. Software that is end-of-life
+
+<details><summary>Answer</summary>
+
+**B.** Client-based means an agent is installed locally; agentless means no local agent.
+
+</details>
+
+**Q5.** What is typosquatting?
+
+- A. Faking a trusted brand's emails
+- B. Registering misspelled/look-alike domains to catch mistyped addresses
+- C. Compromising a website the target visits often
+- D. Inventing a backstory to justify a request
+
+<details><summary>Answer</summary>
+
+**B.** Typosquatting registers misspelled domains (like `gooogle.com`, `paypa1.com`) to catch typos.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** How does "reducing the attack surface" relate to threat vectors?
+
+- A. It creates new vectors for monitoring
+- B. It removes vectors before an attacker can ever reach for them
+- C. It converts vectors into attack surfaces
+- D. It has no effect on vectors
+
+<details><summary>Answer</summary>
+
+**B.** Turning off unused services or deleting old accounts deletes whole future vectors before an attacker can use them.
+
+</details>
+
+**Q7.** What is "transitive trust" in the supply-chain context?
+
+- A. Trusting only certificates from a root CA
+- B. You trust a vendor, so their compromise becomes your compromise
+- C. Trust that expires after one session
+- D. Trusting internal users but not external ones
+
+<details><summary>Answer</summary>
+
+**B.** Transitive trust means if you trust a vendor and they get compromised, the attacker reaches you too.
+
+</details>
+
+**Q8.** What is the difference between misinformation and disinformation?
+
+- A. They are identical terms
+- B. Misinformation is deliberately false; disinformation is accidental
+- C. Misinformation is false but not necessarily on purpose; disinformation is deliberately false to manipulate
+- D. Misinformation only spreads by email
+
+<details><summary>Answer</summary>
+
+**C.** Misinformation isn't necessarily intentional; disinformation is deliberately false and meant to deceive.
+
+</details>
+
+**Q9.** According to the module, nearly every human-vector attack pulls on which four levers?
+
+- A. Speed, stealth, scale, and skill
+- B. Urgency, authority, fear, and trust
+- C. Money, ideology, revenge, and war
+- D. Ports, protocols, patches, and passwords
+
+<details><summary>Answer</summary>
+
+**B.** Social-engineering attacks manufacture urgency, authority, fear, and trust — spot the feeling and you've spotted the attack.
+
+</details>
+
+**Q10.** Why is an EOL (end-of-life) system a growing hole in the attack surface?
+
+- A. It uses too many ports
+- B. New flaws keep being found but the vendor never patches them
+- C. It cannot run any software
+- D. It is always agentless
+
+<details><summary>Answer</summary>
+
+**B.** Once a vendor stops shipping security patches, newly found flaws are never fixed, so the exposure only grows.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A finance clerk gets an urgent email that appears to be from the traveling CFO asking to wire $58,000 to a new supplier "today." No malware is involved. What is this, and which levers does it stack?
+
+- A. Watering hole; scale and speed
+- B. Business Email Compromise; authority, urgency, and pretexting
+- C. Typosquatting; fear and trust
+- D. Vishing; authority and money
+
+<details><summary>Answer</summary>
+
+**B.** This is BEC — a pure human vector stacking authority (the boss), urgency (today), and a plausible pretext.
+
+</details>
+
+**Q12.** In the SolarWinds (2020) attack, ~18,000 organizations were breached even though they "did everything right" by patching. Which vector class does this illustrate?
+
+- A. Removable device
+- B. Open service port
+- C. Supply-chain / vendor (a trusted signed update was the weapon)
+- D. Wireless evil twin
+
+<details><summary>Answer</summary>
+
+**C.** Attackers poisoned a legitimate signed update, so the trusted vendor update itself was the supply-chain vector.
+
+</details>
+
+**Q13.** An Nmap scan shows port 23 open running Telnet. Which vector class does this most directly represent, and what's the fix?
+
+- A. Default credentials; change the password
+- B. Unsecure network protocol (credentials in plaintext); disable Telnet and use SSH
+- C. Supply chain; vet the vendor
+- D. Client-based agent; patch the agent
+
+<details><summary>Answer</summary>
+
+**B.** Telnet is unencrypted so credentials travel in plaintext — an unsecure-network vector; the fix is to disable Telnet and use SSH.
+
+</details>
+
+**Q14.** In authorized red-team tests, testers scatter USB drives in a parking lot and a drive pretends to be a keyboard to type commands on insertion. Which vector is demonstrated, and why is it notable?
+
+- A. Phishing; it needs an email server
+- B. Removable device; it skips the network entirely, coming in via a person's pocket
+- C. Watering hole; it compromises a shared site
+- D. Agentless software; it runs from a browser
+
+<details><summary>Answer</summary>
+
+**B.** This is the removable-device vector, notable because it walks past network defenses physically.
+
+</details>
+
+**Q15.** A question asks "how big is the exposure if we have 200 open ports, 5,000 employees, and 3 vendor APIs?" Is it asking about the attack surface or a threat vector?
+
+- A. A threat vector, because ports are involved
+- B. The attack surface, because it describes everything that could be targeted / the size of exposure
+- C. Neither — it describes a mitigation
+- D. Both equally
+
+<details><summary>Answer</summary>
+
+**B.** Asking *what* could be targeted or *how big* the exposure is means the attack surface; asking *how* an attacker got in means a vector.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

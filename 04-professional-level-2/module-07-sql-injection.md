@@ -359,3 +359,224 @@ graph TD
 > 🔑 **Key idea:** Separate code from data. Everything in this module is one application of that single rule.
 
 **Further reading:** OWASP Top 10 and the OWASP SQL Injection Prevention Cheat Sheet; NIST SP 800-115 (Technical Guide to Information Security Testing and Assessment); MITRE CWE-89 (Improper Neutralization of Special Elements used in an SQL Command) and the MITRE ATT&CK technique for Exploitation of Public-Facing Applications; PortSwigger Web Security Academy SQL injection materials.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does the abbreviation SQL stand for?
+
+- A. Standard Query Logic
+- B. Structured Query Language
+- C. Sequential Query Layer
+- D. Secure Query Language
+
+<details><summary>Answer</summary>
+
+**B.** SQL stands for Structured Query Language, the language websites use to talk to their relational database.
+
+</details>
+
+**Q2.** According to the notes, what is the single simplest probe an attacker sends to test for injectability?
+
+- A. A semicolon `;`
+- B. The string `admin`
+- C. A single quote character `'`
+- D. The word `SELECT`
+
+<details><summary>Answer</summary>
+
+**C.** A single unescaped quote character is all it takes; the simplest probe is literally `'`.
+
+</details>
+
+**Q3.** Which tool is described as the best-known open-source tool for automated SQL injection detection and exploitation?
+
+- A. Burp Suite
+- B. sqlmap
+- C. mysql CLI
+- D. ModSecurity
+
+<details><summary>Answer</summary>
+
+**B.** sqlmap is the automated exploiter; Burp Suite is a manual/semi-auto intercepting proxy.
+
+</details>
+
+**Q4.** In the classic auth-bypass payload `' OR '1'='1`, why does the WHERE filter match every row?
+
+- A. Because the quote deletes the users table
+- B. Because `'1'='1'` is always true
+- C. Because `OR` disables the password check
+- D. Because the database ignores WHERE clauses
+
+<details><summary>Answer</summary>
+
+**B.** Since `'1'='1'` is always true, the `WHERE` filter matches every row, returning all users.
+
+</details>
+
+**Q5.** The notes name which single defensive principle as the most important in software?
+
+- A. Always encrypt the database
+- B. Never mix untrusted data with executable commands
+- C. Always use a WAF
+- D. Never allow user input at all
+
+<details><summary>Answer</summary>
+
+**B.** The key idea is: never mix untrusted data with executable commands — separate code from data.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why does string concatenation make a query vulnerable to injection?
+
+- A. It makes queries run more slowly
+- B. The database sees one blended string and can't tell the developer's command from the attacker's data
+- C. It encrypts the input incorrectly
+- D. It stores the query in plaintext
+
+<details><summary>Answer</summary>
+
+**B.** With concatenation the database receives one final string and cannot see the boundary between intended command and injected data — the code/data confusion is the whole vulnerability.
+
+</details>
+
+**Q7.** How does a parameterized query prevent SQL injection?
+
+- A. It rejects all special characters
+- B. It sends the query structure and the data separately so data is never treated as code
+- C. It runs the query as a lower-privileged user
+- D. It hides SQL errors from the attacker
+
+<details><summary>Answer</summary>
+
+**B.** Prepared statements send structure and data separately, so the database never confuses input for a command — the single most effective fix.
+
+</details>
+
+**Q8.** What distinguishes blind SQL injection from in-band injection?
+
+- A. Blind injection returns data directly in the response; in-band does not
+- B. In-band travels over the same channel as results, while blind returns no direct data and the attacker infers it
+- C. Blind injection only works on login pages
+- D. In-band injection uses DNS callbacks
+
+<details><summary>Answer</summary>
+
+**B.** In-band (error-based, UNION-based) returns results over the same channel; blind (boolean/time-based) returns no direct data, so the attacker infers it.
+
+</details>
+
+**Q9.** The notes say least privilege for the DB account shrinks the "blast radius." Why?
+
+- A. It makes queries execute faster
+- B. If injection still occurs, a limited account can't perform admin actions like reading files or running OS commands
+- C. It encrypts the stolen data
+- D. It prevents the attacker from finding an injection point
+
+<details><summary>Answer</summary>
+
+**B.** The blast radius depends on the DB user's permissions; a least-privilege account can't read files or run OS commands even if injection succeeds.
+
+</details>
+
+**Q10.** Why are WAFs described as a supplementary control rather than the primary fix?
+
+- A. They are too expensive to run
+- B. They can be evaded via case changes, inline comments, encoding, and split payloads
+- C. They block all legitimate traffic
+- D. They only work on internal networks
+
+<details><summary>Answer</summary>
+
+**B.** Attackers slip past WAFs with tricks like `UnIoN`, `UN/**/ION`, and hex encoding, so the real fix lives in the code via parameterized queries.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A tester enters `widget' UNION SELECT username, password_hash FROM users-- ` into a product search box and the page now lists usernames and hashes. What role does the trailing `-- ` play?
+
+- A. It escapes the quote characters
+- B. It comments out the rest of the original query so it doesn't cause a syntax error
+- C. It tells the database to sleep
+- D. It grants admin privileges
+
+<details><summary>Answer</summary>
+
+**B.** The trailing `-- ` comments out the remainder of the original query, letting the injected UNION run cleanly.
+
+</details>
+
+**Q12.** You test an endpoint that returns no data and no visible errors. Which technique from the notes best confirms injectability here?
+
+- A. UNION-based extraction
+- B. Error-based extraction
+- C. A time-based (blind) test using a DB sleep and observing the response delay
+- D. Reading the CA certificate
+
+<details><summary>Answer</summary>
+
+**C.** When no data is returned, a time-based blind test tells the DB to sleep N seconds and confirms injection by matching the response delay.
+
+</details>
+
+**Q13.** During confirmation, you compare `id=10 AND 1=1` (loads normally) with `id=10 AND 1=2` (page empties). What has this proven?
+
+- A. That the database is encrypted
+- B. That you have logical control over the query — a true condition loads, a false one changes the result
+- C. That the WAF is active
+- D. That the column count is 2
+
+<details><summary>Answer</summary>
+
+**B.** Comparing a true vs false condition and seeing the page change proves you control the query logic (boolean-based confirmation).
+
+</details>
+
+**Q14.** During a lab, you patch the app to use parameterized queries and re-run the previously successful `' OR '1'='1` payload. What is the expected result?
+
+- A. The payload still logs you in as admin
+- B. The input is now treated as literal data, so the login fails
+- C. The database returns a fatal error and crashes
+- D. The WAF silently rewrites the payload
+
+<details><summary>Answer</summary>
+
+**B.** With parameterization the injected string is treated purely as data, so the previously successful payload now fails to bypass authentication.
+
+</details>
+
+**Q15.** An attacker cannot use in-band or time-based methods against a heavily filtered target. Which SQLi family exfiltrates data through a separate attacker-controlled channel such as DNS or HTTP callbacks?
+
+- A. UNION-based injection
+- B. Boolean-based blind injection
+- C. Out-of-band (OOB) injection
+- D. Error-based injection
+
+<details><summary>Answer</summary>
+
+**C.** Out-of-band injection exfiltrates via a separate channel (e.g., DNS/HTTP callbacks) when in-band and blind methods are impractical.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

@@ -280,3 +280,224 @@ graph LR
 - **Cloudflare Learning Center** — "What is a network switch? vs. router" and networking fundamentals: https://www.cloudflare.com/learning/network-layer/what-is-a-network-switch/
 - **Cisco Networking Basics** — Cisco Skills for All (free): https://skillsforall.com/
 - **Hands-on idea (Packet Tracer):** In Cisco Packet Tracer, build a star (PCs into one switch), then a tree (two switches into a third), and pull a cable to watch which nodes lose connectivity. Compare that with wiring three switches in a ring and observing a loop — then enable STP.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** Which are the six classic network topologies?
+
+- A. Bus, Star, Ring, Mesh, Tree, Hybrid
+- B. Star, Ring, Grid, Mesh, Tree, Cloud
+- C. Bus, Star, Loop, Mesh, Branch, Hybrid
+- D. Point-to-point, Star, Ring, Mesh, Tree, Hybrid
+
+<details><summary>Answer</summary>
+
+**A.** The six classic topologies are Bus, Star, Ring, Mesh, Tree, and Hybrid.
+
+</details>
+
+**Q2.** In a bus topology, what device sits at each end of the cable to prevent signal reflection?
+
+- A. A repeater
+- B. A terminator
+- C. A switch
+- D. A router
+
+<details><summary>Answer</summary>
+
+**B.** Terminators at each end absorb the signal so it doesn't reflect back down the bus.
+
+</details>
+
+**Q3.** Which topology is by far the most common in modern LANs?
+
+- A. Bus
+- B. Ring
+- C. Star
+- D. Mesh
+
+<details><summary>Answer</summary>
+
+**C.** The star (devices into a central switch) dominates homes, offices, and enterprises today.
+
+</details>
+
+**Q4.** In a ring topology, each node connects to how many other nodes?
+
+- A. One
+- B. Exactly two
+- C. Three
+- D. All others
+
+<details><summary>Answer</summary>
+
+**B.** Each node connects to exactly two others, forming a closed circular structure.
+
+</details>
+
+**Q5.** Which topology combines a star and a bus into a hierarchical, branching layout?
+
+- A. Mesh
+- B. Hybrid
+- C. Tree
+- D. Ring
+
+<details><summary>Answer</summary>
+
+**C.** A tree topology connects smaller star networks via a central bus/backbone.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** What is the difference between physical and logical topology?
+
+- A. Physical is how data flows; logical is the cabling
+- B. Physical is the cabling layout; logical is how data actually flows
+- C. They are always identical
+- D. Logical applies only to wireless networks
+
+<details><summary>Answer</summary>
+
+**B.** Physical topology is how cables run; logical topology is how data flows — a hub-based physical star behaves as a logical bus.
+
+</details>
+
+**Q7.** Why did the star topology largely replace the bus?
+
+- A. Stars use less cable overall
+- B. In a bus, one cable fault or a sniffer affects everyone; a switched star isolates faults and traffic per port
+- C. Stars have no single point of failure
+- D. Buses cannot carry Ethernet
+
+<details><summary>Answer</summary>
+
+**B.** A single bus fault (or sniffer) hits all nodes, whereas a switched star confines a cable fault to one node and isolates traffic per port.
+
+</details>
+
+**Q8.** How many links does a full mesh of n nodes require?
+
+- A. n
+- B. n − 1
+- C. n(n−1)/2
+- D. 2n
+
+<details><summary>Answer</summary>
+
+**C.** A full mesh needs n(n−1)/2 links, which grows very quickly with node count.
+
+</details>
+
+**Q9.** With a hub at its center, why is a star still a single collision domain?
+
+- A. Because the hub routes at Layer 3
+- B. Because the hub just repeats bits to all ports, sharing one medium
+- C. Because hubs use 802.1Q tagging
+- D. Because the star has terminators
+
+<details><summary>Answer</summary>
+
+**B.** A hub repeats bits to every port, so all ports share one collision domain; only a switch gives each link its own domain.
+
+</details>
+
+**Q10.** Which topology's failure model is "one break disrupts the whole network," addressed with mechanisms like dual rings?
+
+- A. Star
+- B. Mesh
+- C. Ring
+- D. Tree
+
+<details><summary>Answer</summary>
+
+**C.** In a ring, a single node/link break can disrupt the entire ring, so dual rings add fault tolerance.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** A data center must survive any single link failure between core routers. Which topology fits best?
+
+- A. Bus
+- B. Star
+- C. Mesh (at least partial)
+- D. Ring
+
+<details><summary>Answer</summary>
+
+**C.** A mesh provides multiple/alternate paths so traffic reroutes when one link drops — ideal for high-redundancy critical systems.
+
+</details>
+
+**Q12.** A campus wants each building isolated from others' faults but all connected to a core. Which topology?
+
+- A. Full mesh
+- B. Tree (building stars on a shared backbone)
+- C. Single bus
+- D. Ring
+
+<details><summary>Answer</summary>
+
+**B.** A tree gives each building its own local star on a shared backbone; one building's switch failure doesn't take down the others.
+
+</details>
+
+**Q13.** Adding redundant links (mesh/ring/dual backbones) introduces which risk, and what protocol prevents it?
+
+- A. Native VLAN mismatch; fixed by DTP
+- B. Switching loops / broadcast storms; prevented by Spanning Tree Protocol (STP)
+- C. MAC flooding; prevented by port security
+- D. IP conflicts; prevented by DHCP
+
+<details><summary>Answer</summary>
+
+**B.** Redundant Layer 2 links can form switching loops that cause broadcast storms; STP exists precisely to prevent them.
+
+</details>
+
+**Q14.** From a CIA-triad view, how does a mesh's redundancy act as a security control?
+
+- A. It provides confidentiality by encrypting links
+- B. It defends availability against link failures and targeted DoS via alternate paths
+- C. It guarantees integrity of data
+- D. It authenticates every node
+
+<details><summary>Answer</summary>
+
+**B.** Alternate paths keep the network reachable during failures or DoS, defending availability (the "A" in the CIA triad).
+
+</details>
+
+**Q15.** On a shared-media segment (bus or hub-based star), what eavesdropping risk exists and what mitigates it?
+
+- A. None; shared media is inherently private
+- B. A node in promiscuous mode can sniff all traffic; a switched star limits this (attackers may still try MAC flooding)
+- C. Only routers can sniff; use ACLs
+- D. Tagging with 802.1Q prevents sniffing
+
+<details><summary>Answer</summary>
+
+**B.** On shared media every device sees all traffic, so a promiscuous node can sniff; switching confines unicast per port, though MAC flooding can force a switch back to hub-like behavior.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

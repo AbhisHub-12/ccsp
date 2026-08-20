@@ -412,3 +412,224 @@ Findings come ranked by severity, so you fix the HIGH items first.
 **Further reading:** CompTIA Security+ SY0-701 Objective 4.4; NIST SP 800-92 (*Guide to Computer Security Log Management*); NIST SP 800-137 (*Information Security Continuous Monitoring*); NIST SP 800-126 (the SCAP specification); CIS Benchmarks.
 
 > 📝 **Exam tip:** If a question describes cutting down false alarms without missing real attacks, the answer is **alert tuning**. If it describes isolating a threat while you investigate, it's **quarantine**. If it describes confirming a fix worked, it's **validation**.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does log aggregation do?
+
+- A. Encrypts logs before they are stored
+- B. Collects scattered logs into one place and normalizes them into a common format
+- C. Deletes old logs to save space
+- D. Blocks sensitive data from leaving the network
+
+<details><summary>Answer</summary>
+
+**B.** Aggregation gathers all the scattered "diaries" into one searchable store and normalizes their formats.
+
+</details>
+
+**Q2.** What is the SIEM's role in the monitoring pipeline?
+
+- A. It physically isolates infected laptops
+- B. It is the central platform that aggregates, correlates, alerts, and reports on security data
+- C. It signs outgoing email
+- D. It overwrites disks before disposal
+
+<details><summary>Answer</summary>
+
+**B.** The SIEM is the "security desk" that ties collection, correlation, alerting, and reporting together.
+
+</details>
+
+**Q3.** What does NetFlow capture?
+
+- A. The full contents of every packet
+- B. Flow records (source IP, dest IP, ports, bytes, duration) without packet contents
+- C. Encryption keys used in a session
+- D. The physical location of each device
+
+<details><summary>Answer</summary>
+
+**B.** NetFlow is "the phone bill, not the recorded call" — metadata about conversations, not their contents.
+
+</details>
+
+**Q4.** What is a false negative?
+
+- A. An alert that fires when there was no attack
+- B. A real attack that did not set off an alert
+- C. Correctly staying quiet on harmless activity
+- D. Correctly alerting on a real event
+
+<details><summary>Answer</summary>
+
+**B.** A false negative is a missed real attack — a dangerous blind spot.
+
+</details>
+
+**Q5.** What does quarantine do?
+
+- A. Permanently deletes a suspicious file
+- B. Isolates a suspicious file, email, or device so it can't do harm while you investigate
+- C. Encrypts the whole endpoint
+- D. Rotates scan credentials
+
+<details><summary>Answer</summary>
+
+**B.** Quarantine is the "sick-bay" that contains a threat without deleting evidence or letting it spread.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why is scanning described as point-in-time while log monitoring is continuous?
+
+- A. Scanning uses more CPU than monitoring
+- B. Scanning is scheduled and takes a snapshot of state, whereas monitoring runs as a live feed
+- C. Monitoring only works on network devices
+- D. Scanning cannot be automated
+
+<details><summary>Answer</summary>
+
+**B.** Scanning actively pokes systems on a schedule (a snapshot); log monitoring is a continuous live feed.
+
+</details>
+
+**Q7.** Why does the module say correlation turns "three unrelated blips" into a story?
+
+- A. Because it deletes duplicate events
+- B. Because a real attack leaves footprints across systems, apps, and infrastructure that only make sense when stitched together
+- C. Because it only watches one resource layer at a time
+- D. Because it archives events for retention
+
+<details><summary>Answer</summary>
+
+**B.** Correlation links related events across layers/time (port scan → brute-force → privilege escalation) into one meaningful detection.
+
+</details>
+
+**Q8.** How do agent-based and agentless collection differ?
+
+- A. Agent-based needs no software; agentless installs software on each host
+- B. Agent-based installs software on each host for deep continuous data; agentless reaches out over the network for shallower point-in-time data
+- C. They are identical except in name
+- D. Agentless only works when the host is offline
+
+<details><summary>Answer</summary>
+
+**B.** Agent = resident nurse (deep, continuous, needs deployment); agentless = visiting doctor (faster rollout, shallower, needs network access + creds).
+
+</details>
+
+**Q9.** What is the trade-off that alert tuning manages?
+
+- A. Storage cost versus scan frequency
+- B. Fewer false positives against the risk of more false negatives
+- C. Agent-based versus agentless collection
+- D. Encryption strength versus performance
+
+<details><summary>Answer</summary>
+
+**B.** Tuning cuts noise (false positives) but, if overdone, risks creating blind spots (false negatives).
+
+</details>
+
+**Q10.** Why does the module warn against archiving or deleting logs too soon?
+
+- A. It wastes hot storage
+- B. It may destroy the only proof of an attacker's activity when a breach surfaces months later
+- C. It breaks the SIEM's correlation engine
+- D. It causes alert fatigue
+
+<details><summary>Answer</summary>
+
+**B.** Retention is a security decision — archived logs are often the only evidence of how a breach started.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** An attacker replays millions of stolen credentials; each failed login looks harmless alone. What monitoring capability turns this into one high-severity alert?
+
+- A. DLP pattern matching
+- B. SNMP traps
+- C. A SIEM correlation rule spotting the pattern across many accounts from a small set of IPs
+- D. A benchmark scan
+
+<details><summary>Answer</summary>
+
+**C.** Correlation stitches thousands of scattered failures + a success into one credential-stuffing alert; without it the activity stays invisible.
+
+</details>
+
+**Q12.** In the 2013 Target breach post-mortem, the tools *did* generate alerts about the intrusion. What lesson does the module draw?
+
+- A. More data sources would have prevented it
+- B. Collecting data isn't enough — you must tune, prioritize, and actually respond, or alerts get buried
+- C. The org should have used agentless collection
+- D. Archiving logs longer would have blocked the attack
+
+<details><summary>Answer</summary>
+
+**B.** The alerts existed but were buried among thousands and never acted on — which is why alert tuning is an exam objective.
+
+</details>
+
+**Q13.** You see a flow record showing `10.0.0.5 → 198.51.100.7 TCP 4444 900M` bytes. Why is this suspicious even if the traffic is encrypted?
+
+- A. Encryption always means an attack
+- B. NetFlow reveals a machine quietly shipping gigabytes to a strange host on an odd port, regardless of payload encryption
+- C. Port 4444 is a standard HTTPS port
+- D. The SIEM cannot read encrypted flows
+
+<details><summary>Answer</summary>
+
+**B.** NetFlow shows who-talked-to-whom and how much; large volume to an odd port/host is a data-exfil red flag even when contents are encrypted.
+
+</details>
+
+**Q14.** During the hands-on lab, step 4 raises dozens of raw events instead of one correlated alert. What does the module tell you the problem is?
+
+- A. The archive is full
+- B. Your rule wasn't correlating — fix the rule, not just the noise
+- C. The blocked IP reconnected
+- D. SCAP content is missing
+
+<details><summary>Answer</summary>
+
+**B.** A flood of raw events means the detection failed to correlate; the fix is the rule itself.
+
+</details>
+
+**Q15.** An analyst remediates an incident, then immediately closes the ticket. According to the module, what critical step was skipped and why does it matter?
+
+- A. Archiving, because logs must be kept
+- B. Quarantine, because the file should have been deleted
+- C. Validation, because the fix may have failed silently (malware reinstalls, patch never applied)
+- D. Reporting, because managers need KPIs
+
+<details><summary>Answer</summary>
+
+**C.** Validation confirms the fix actually worked (rescan / re-check); skipping it risks a silent failure.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.

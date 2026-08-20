@@ -437,3 +437,224 @@ flowchart LR
 - **VLSM** = different prefixes per segment; always allocate **largest-first** to avoid overlap.
 - Bigger prefix number → **smaller** network. `/24` = 254 usable, `/26` = 62, `/30` = 2.
 - Subnets are security and broadcast boundaries — the foundation for VLANs, ACLs, and segmentation.
+
+---
+
+## 🧪 Self-Test — Check Your Readiness
+
+> Answer each question, then expand **Answer** to check. Track your score in the card at the bottom.
+> **🟢 Easy** = recall · **🟡 Medium** = understanding · **🔴 Difficult** = applied/scenario.
+
+### 🟢 Easy
+
+**Q1.** What does the CIDR abbreviation stand for?
+
+- A. Classful Internet Domain Routing
+- B. Classless Inter-Domain Routing
+- C. Classified Internal Data Routing
+- D. Common Internet Directory Registry
+
+<details><summary>Answer</summary>
+
+**B.** CIDR is Classless Inter-Domain Routing, which removes fixed A/B/C boundaries.
+
+</details>
+
+**Q2.** What subnet mask does `/24` correspond to?
+
+- A. 255.255.0.0
+- B. 255.0.0.0
+- C. 255.255.255.0
+- D. 255.255.255.192
+
+<details><summary>Answer</summary>
+
+**C.** /24 means 24 network bits = 255.255.255.0.
+
+</details>
+
+**Q3.** How is the number of usable hosts calculated from a prefix?
+
+- A. 2^(32−n)
+- B. 2^(32−n) − 2
+- C. 2^n − 2
+- D. 256 − n
+
+<details><summary>Answer</summary>
+
+**B.** Usable hosts = 2^(32−n) − 2 (subtracting the network and broadcast addresses), except the /31 and /32 special cases.
+
+</details>
+
+**Q4.** In a subnet block, which address has all host bits set to 0?
+
+- A. The broadcast address
+- B. The default gateway
+- C. The network address
+- D. The first usable host
+
+<details><summary>Answer</summary>
+
+**C.** The network address has all host bits 0; the broadcast address has all host bits 1.
+
+</details>
+
+**Q5.** What is the block size formula for the interesting octet?
+
+- A. 256 − mask octet value
+- B. mask octet value − 256
+- C. 32 − prefix
+- D. mask octet value / 2
+
+<details><summary>Answer</summary>
+
+**A.** Block size (magic number) = 256 − the mask value of the interesting octet.
+
+</details>
+
+### 🟡 Medium
+
+**Q6.** Why was classful addressing wasteful?
+
+- A. Classes required binary math routers couldn't do
+- B. A 300-host need forced a whole Class B (65,000+ addresses) because a Class C (254) was too small
+- C. Classes couldn't be summarized into routes
+- D. Every class needed its own DHCP server
+
+<details><summary>Answer</summary>
+
+**B.** Fixed class sizes stranded huge blocks — 300 hosts jumped to a Class B — which CIDR/subnetting fixed by right-sizing.
+
+</details>
+
+**Q7.** When a host decides whether a destination is local or remote, what operation does it perform?
+
+- A. It compares MAC addresses directly
+- B. It ANDs its own IP and the destination IP with the mask and compares the results
+- C. It queries the DHCP server
+- D. It checks the broadcast address
+
+<details><summary>Answer</summary>
+
+**B.** The host ANDs both its own and the destination IP with its mask; matching networks mean local delivery, otherwise send to the gateway.
+
+</details>
+
+**Q8.** In a routing table, why does a `/26` route win over a `/24` route when both match a destination?
+
+- A. Lower prefixes always win
+- B. Longest-prefix match — more network bits is more specific and wins
+- C. /26 routes are added first
+- D. /24 routes are only for classful networks
+
+<details><summary>Answer</summary>
+
+**B.** Routers use longest-prefix match; the more specific (longer prefix) route is chosen.
+
+</details>
+
+**Q9.** How does a `/31` prefix differ from the classic "usable = 2^h − 2" rule?
+
+- A. It gives 0 usable addresses always
+- B. RFC 3021 allows both addresses on point-to-point links, giving 2 usable
+- C. It gives 4 usable addresses
+- D. It cannot be used at all
+
+<details><summary>Answer</summary>
+
+**B.** RFC 3021 lets a /31 use both of its two addresses on point-to-point links (no broadcast needed), so it yields 2 usable.
+
+</details>
+
+**Q10.** What is the difference between subnetting and supernetting/aggregation?
+
+- A. They are the same operation
+- B. Subnetting splits one network into smaller ones (longer prefix); supernetting combines many into one bigger prefix (shorter prefix)
+- C. Subnetting shortens the prefix; supernetting lengthens it
+- D. Supernetting only works on IPv6
+
+<details><summary>Answer</summary>
+
+**B.** Subnetting lengthens the prefix to split networks; supernetting shortens it to aggregate many networks and shrink routing tables.
+
+</details>
+
+### 🔴 Difficult
+
+**Q11.** For `192.168.1.200/26`, what are the network and broadcast addresses?
+
+- A. Network 192.168.1.192, broadcast 192.168.1.255
+- B. Network 192.168.1.128, broadcast 192.168.1.191
+- C. Network 192.168.1.200, broadcast 192.168.1.255
+- D. Network 192.168.1.192, broadcast 192.168.1.223
+
+<details><summary>Answer</summary>
+
+**A.** Block size 64 gives blocks 0/64/128/192; .200 falls in the .192 block, so network = .192 and broadcast = .255.
+
+</details>
+
+**Q12.** You own `192.168.5.0/24` and must fit Sales (100), Engineering (50), Management (25), and a router link (2 hosts) using VLSM. What is the correct largest-first prefix choice?
+
+- A. /25, /26, /27, /30
+- B. /24, /25, /26, /27
+- C. /26, /26, /27, /31
+- D. /25, /25, /26, /30
+
+<details><summary>Answer</summary>
+
+**A.** Sales needs /25 (126), Engineering /26 (62), Management /27 (30), router link /30 (2), allocated largest-first.
+
+</details>
+
+**Q13.** For `172.16.20.75/20`, what is the network address and usable host count?
+
+- A. Network 172.16.20.0, 254 hosts
+- B. Network 172.16.16.0, 4094 hosts
+- C. Network 172.16.0.0, 65534 hosts
+- D. Network 172.16.32.0, 4094 hosts
+
+<details><summary>Answer</summary>
+
+**B.** /20 mask 255.255.240.0, block size 16 in the 3rd octet; 20 sits in the 16 block, so network = 172.16.16.0 with 2^12 − 2 = 4094 hosts.
+
+</details>
+
+**Q14.** A guest device on `192.168.10.192/27` tries to ARP-scan the staff LAN on `192.168.10.0/25`. Why does the scan fail, and what actually controls guest-to-staff traffic?
+
+- A. ARP works fine across subnets; nothing controls it
+- B. A broadcast (ARP) never crosses a subnet boundary, so the router and its ACLs control inter-subnet traffic
+- C. The switch blocks all ARP
+- D. The guest subnet has no broadcast address
+
+<details><summary>Answer</summary>
+
+**B.** ARP broadcasts stay within a subnet, so guests can't ARP-scan staff; the router/ACLs decide what's permitted between subnets.
+
+</details>
+
+**Q15.** A department needs exactly 2 hosts on a router-to-router link and wants the most efficient allocation. Which prefix(es) are appropriate?
+
+- A. /24 only
+- B. /28, because it rounds up nicely
+- C. /30 (2 usable, classic) or /31 (2 usable via RFC 3021 if the gear supports it)
+- D. /29, to leave room for growth
+
+<details><summary>Answer</summary>
+
+**C.** A /30 gives exactly 2 usable hosts (classic answer); /31 also gives 2 usable on point-to-point links per RFC 3021 and is the most efficient.
+
+</details>
+
+---
+
+### 📊 Readiness Score
+
+| Tier | Score |
+|------|-------|
+| 🟢 Easy | ___ / 5 |
+| 🟡 Medium | ___ / 5 |
+| 🔴 Difficult | ___ / 5 |
+| **Total** | **___ / 15** |
+
+**How ready are you?** 13–15 = exam-ready · 10–12 = solid, review weak spots · 7–9 = revisit this module · below 7 = re-read before moving on.
