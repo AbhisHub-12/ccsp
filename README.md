@@ -10,6 +10,12 @@
 > — a separate, self-contained set of 28 modules covering all 5 exam domains,
 > built from the official SY0-701 objectives in the same 9-section style.
 
+> 🏛️ **Also in this repo:** [**CompTIA SecurityX (CAS-005) — GRC Deep Notes**](casp-securityx-grc/)
+> — a self-contained set of 21 modules on **Governance, Risk & Compliance**
+> (governance, risk management, third-party risk, compliance, audit workflow),
+> anchored to CASP+/SecurityX Domain 1 and going deeper than the Security+
+> governance modules. Same 9-section style, with per-module self-tests.
+
 ---
 
 ## ⚠️ Ethics & Legal Notice (read first)
